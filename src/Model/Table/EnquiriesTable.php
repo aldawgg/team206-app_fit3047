@@ -9,9 +9,9 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * Enquiry Model
+ * Enquiries Model
  *
- * @property \App\Model\Table\UserTable&\Cake\ORM\Association\BelongsTo $Users
+ * @property \App\Model\Table\UsersTable&\Cake\ORM\Association\BelongsTo $Users
  *
  * @method \App\Model\Entity\Enquiry newEmptyEntity()
  * @method \App\Model\Entity\Enquiry newEntity(array $data, array $options = [])
@@ -29,7 +29,7 @@ use Cake\Validation\Validator;
  *
  * @mixin \Cake\ORM\Behavior\TimestampBehavior
  */
-class EnquiryTable extends Table
+class EnquiriesTable extends Table
 {
     /**
      * Initialize method
@@ -41,7 +41,7 @@ class EnquiryTable extends Table
     {
         parent::initialize($config);
 
-        $this->setTable('enquiry');
+        $this->setTable('enquiries');
         $this->setDisplayField('email');
         $this->setPrimaryKey('id');
 
@@ -49,7 +49,6 @@ class EnquiryTable extends Table
 
         $this->belongsTo('Users', [
             'foreignKey' => 'user_id',
-            'className' => 'User',
             'joinType' => 'INNER',
         ]);
     }

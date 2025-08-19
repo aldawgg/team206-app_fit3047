@@ -1,19 +1,18 @@
 <?php
 /**
  * @var \App\View\AppView $this
- * @var iterable<\App\Model\Entity\Admin> $admin
+ * @var iterable<\App\Model\Entity\Admin> $admins
  */
 ?>
-<div class="admin index content">
+<div class="admins index content">
     <?= $this->Html->link(__('New Admin'), ['action' => 'add'], ['class' => 'button float-right']) ?>
-    <h3><?= __('Admin') ?></h3>
+    <h3><?= __('Admins') ?></h3>
     <div class="table-responsive">
-        <table>
+        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
             <thead>
                 <tr>
                     <th><?= $this->Paginator->sort('admin_id') ?></th>
                     <th><?= $this->Paginator->sort('email') ?></th>
-                    <th><?= $this->Paginator->sort('admin_password') ?></th>
                     <th><?= $this->Paginator->sort('first_name') ?></th>
                     <th><?= $this->Paginator->sort('last_name') ?></th>
                     <th><?= $this->Paginator->sort('created') ?></th>
@@ -22,11 +21,10 @@
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($admin as $admin): ?>
+                <?php foreach ($admins as $admin): ?>
                 <tr>
                     <td><?= h($admin->admin_id) ?></td>
                     <td><?= h($admin->email) ?></td>
-                    <td><?= h($admin->admin_password) ?></td>
                     <td><?= h($admin->first_name) ?></td>
                     <td><?= h($admin->last_name) ?></td>
                     <td><?= h($admin->created) ?></td>
@@ -58,4 +56,10 @@
         </ul>
         <p><?= $this->Paginator->counter(__('Page {{page}} of {{pages}}, showing {{current}} record(s) out of {{count}} total')) ?></p>
     </div>
+
+    <script>
+        $(document).ready(function() {
+            $('#dataTable').DataTable();
+        });
+    </script>
 </div>

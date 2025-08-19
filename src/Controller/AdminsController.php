@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Admin Controller
+ * Admins Controller
  *
- * @property \App\Model\Table\AdminTable $Admin
+ * @property \App\Model\Table\AdminsTable $Admins
  */
-class AdminController extends AppController
+class AdminsController extends AppController
 {
     /**
      * Index method
@@ -17,10 +17,10 @@ class AdminController extends AppController
      */
     public function index()
     {
-        $query = $this->Admin->find();
-        $admin = $this->paginate($query);
+        $query = $this->Admins->find();
+        $admins = $this->paginate($query);
 
-        $this->set(compact('admin'));
+        $this->set(compact('admins'));
     }
 
     /**
@@ -32,7 +32,7 @@ class AdminController extends AppController
      */
     public function view($id = null)
     {
-        $admin = $this->Admin->get($id, contain: []);
+        $admin = $this->Admins->get($id, contain: []);
         $this->set(compact('admin'));
     }
 
@@ -43,10 +43,10 @@ class AdminController extends AppController
      */
     public function add()
     {
-        $admin = $this->Admin->newEmptyEntity();
+        $admin = $this->Admins->newEmptyEntity();
         if ($this->request->is('post')) {
-            $admin = $this->Admin->patchEntity($admin, $this->request->getData());
-            if ($this->Admin->save($admin)) {
+            $admin = $this->Admins->patchEntity($admin, $this->request->getData());
+            if ($this->Admins->save($admin)) {
                 $this->Flash->success(__('The admin has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
@@ -65,10 +65,10 @@ class AdminController extends AppController
      */
     public function edit($id = null)
     {
-        $admin = $this->Admin->get($id, contain: []);
+        $admin = $this->Admins->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $admin = $this->Admin->patchEntity($admin, $this->request->getData());
-            if ($this->Admin->save($admin)) {
+            $admin = $this->Admins->patchEntity($admin, $this->request->getData());
+            if ($this->Admins->save($admin)) {
                 $this->Flash->success(__('The admin has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
@@ -88,8 +88,8 @@ class AdminController extends AppController
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $admin = $this->Admin->get($id);
-        if ($this->Admin->delete($admin)) {
+        $admin = $this->Admins->get($id);
+        if ($this->Admins->delete($admin)) {
             $this->Flash->success(__('The admin has been deleted.'));
         } else {
             $this->Flash->error(__('The admin could not be deleted. Please, try again.'));

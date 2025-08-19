@@ -11,13 +11,13 @@ use Cake\ORM\Entity;
  *
  * @property string $id
  * @property string $email
- * @property string $user_password
+ * @property string $password
  * @property string $first_name
  * @property string $last_name
  * @property \Cake\I18n\DateTime $created
  * @property \Cake\I18n\DateTime $modified
  *
- * @property \App\Model\Entity\Enquiry[] $enquiry
+ * @property \App\Model\Entity\Enquiry[] $enquiries
  */
 class User extends Entity
 {
@@ -32,22 +32,28 @@ class User extends Entity
      */
     protected array $_accessible = [
         'email' => true,
-        'user_password' => true,
+        'password' => true,
         'first_name' => true,
         'last_name' => true,
         'created' => true,
         'modified' => true,
-        'enquiry' => true,
+        'enquiries' => true,
     ];
 
-        /**
-         * This method hashes the user's password
-         */
-        protected function _setPassword(string $password) : ?string
-        {
-            if (strlen($password) > 0) {
-                return (new DefaultPasswordHasher())->hash($password);
-            }
-            return null;
+    /**
+     * Fields that are excluded from JSON versions of the entity.
+     *
+     * @var list<string>
+     */
+    protected array $_hidden = [
+        'password',
+    ];
+
+    protected function _setPassword(string $password) : ?string
+    {
+        if (strlen($password) > 0) {
+            return (new DefaultPasswordHasher())->hash($password);
         }
+        return null;
+    }
 }

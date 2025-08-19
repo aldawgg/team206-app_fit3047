@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Enquiry Controller
+ * Enquiries Controller
  *
- * @property \App\Model\Table\EnquiryTable $Enquiry
+ * @property \App\Model\Table\EnquiriesTable $Enquiries
  */
-class EnquiryController extends AppController
+class EnquiriesController extends AppController
 {
     /**
      * Index method
@@ -17,11 +17,11 @@ class EnquiryController extends AppController
      */
     public function index()
     {
-        $query = $this->Enquiry->find()
+        $query = $this->Enquiries->find()
             ->contain(['Users']);
-        $enquiry = $this->paginate($query);
+        $enquiries = $this->paginate($query);
 
-        $this->set(compact('enquiry'));
+        $this->set(compact('enquiries'));
     }
 
     /**
@@ -33,7 +33,7 @@ class EnquiryController extends AppController
      */
     public function view($id = null)
     {
-        $enquiry = $this->Enquiry->get($id, contain: ['Users']);
+        $enquiry = $this->Enquiries->get($id, contain: ['Users']);
         $this->set(compact('enquiry'));
     }
 
@@ -44,17 +44,17 @@ class EnquiryController extends AppController
      */
     public function add()
     {
-        $enquiry = $this->Enquiry->newEmptyEntity();
+        $enquiry = $this->Enquiries->newEmptyEntity();
         if ($this->request->is('post')) {
-            $enquiry = $this->Enquiry->patchEntity($enquiry, $this->request->getData());
-            if ($this->Enquiry->save($enquiry)) {
+            $enquiry = $this->Enquiries->patchEntity($enquiry, $this->request->getData());
+            if ($this->Enquiries->save($enquiry)) {
                 $this->Flash->success(__('The enquiry has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
             }
             $this->Flash->error(__('The enquiry could not be saved. Please, try again.'));
         }
-        $users = $this->Enquiry->Users->find('list', limit: 200)->all();
+        $users = $this->Enquiries->Users->find('list', limit: 200)->all();
         $this->set(compact('enquiry', 'users'));
     }
 
@@ -67,17 +67,17 @@ class EnquiryController extends AppController
      */
     public function edit($id = null)
     {
-        $enquiry = $this->Enquiry->get($id, contain: []);
+        $enquiry = $this->Enquiries->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $enquiry = $this->Enquiry->patchEntity($enquiry, $this->request->getData());
-            if ($this->Enquiry->save($enquiry)) {
+            $enquiry = $this->Enquiries->patchEntity($enquiry, $this->request->getData());
+            if ($this->Enquiries->save($enquiry)) {
                 $this->Flash->success(__('The enquiry has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
             }
             $this->Flash->error(__('The enquiry could not be saved. Please, try again.'));
         }
-        $users = $this->Enquiry->Users->find('list', limit: 200)->all();
+        $users = $this->Enquiries->Users->find('list', limit: 200)->all();
         $this->set(compact('enquiry', 'users'));
     }
 
@@ -91,8 +91,8 @@ class EnquiryController extends AppController
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $enquiry = $this->Enquiry->get($id);
-        if ($this->Enquiry->delete($enquiry)) {
+        $enquiry = $this->Enquiries->get($id);
+        if ($this->Enquiries->delete($enquiry)) {
             $this->Flash->success(__('The enquiry has been deleted.'));
         } else {
             $this->Flash->error(__('The enquiry could not be deleted. Please, try again.'));

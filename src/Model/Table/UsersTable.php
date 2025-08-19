@@ -9,9 +9,9 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * User Model
+ * Users Model
  *
- * @property \App\Model\Table\EnquiryTable&\Cake\ORM\Association\HasMany $Enquiry
+ * @property \App\Model\Table\EnquiriesTable&\Cake\ORM\Association\HasMany $Enquiries
  *
  * @method \App\Model\Entity\User newEmptyEntity()
  * @method \App\Model\Entity\User newEntity(array $data, array $options = [])
@@ -29,7 +29,7 @@ use Cake\Validation\Validator;
  *
  * @mixin \Cake\ORM\Behavior\TimestampBehavior
  */
-class UserTable extends Table
+class UsersTable extends Table
 {
     /**
      * Initialize method
@@ -41,13 +41,13 @@ class UserTable extends Table
     {
         parent::initialize($config);
 
-        $this->setTable('user');
+        $this->setTable('users');
         $this->setDisplayField('email');
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 
-        $this->hasMany('Enquiry', [
+        $this->hasMany('Enquiries', [
             'foreignKey' => 'user_id',
         ]);
     }
@@ -66,10 +66,10 @@ class UserTable extends Table
             ->notEmptyString('email');
 
         $validator
-            ->scalar('user_password')
-            ->maxLength('user_password', 96)
-            ->requirePresence('user_password', 'create')
-            ->notEmptyString('user_password');
+            ->scalar('password')
+            ->maxLength('password', 96)
+            ->requirePresence('password', 'create')
+            ->notEmptyString('password');
 
         $validator
             ->scalar('first_name')
@@ -84,5 +84,19 @@ class UserTable extends Table
             ->notEmptyString('last_name');
 
         return $validator;
+    }
+
+    /**
+     * Returns a rules checker object that will be used for validating
+     * application integrity.
+     *
+     * @param \Cake\ORM\RulesChecker $rules The rules object to be modified.
+     * @return \Cake\ORM\RulesChecker
+     */
+    public function buildRules(RulesChecker $rules): RulesChecker
+    {
+        $rules->add($rules->isUnique(['email']), ['errorField' => 'email']);
+
+        return $rules;
     }
 }

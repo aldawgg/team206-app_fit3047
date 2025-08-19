@@ -9,7 +9,7 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * Admin Model
+ * Admins Model
  *
  * @method \App\Model\Entity\Admin newEmptyEntity()
  * @method \App\Model\Entity\Admin newEntity(array $data, array $options = [])
@@ -27,7 +27,7 @@ use Cake\Validation\Validator;
  *
  * @mixin \Cake\ORM\Behavior\TimestampBehavior
  */
-class AdminTable extends Table
+class AdminsTable extends Table
 {
     /**
      * Initialize method
@@ -39,7 +39,7 @@ class AdminTable extends Table
     {
         parent::initialize($config);
 
-        $this->setTable('admin');
+        $this->setTable('admins');
         $this->setDisplayField('email');
         $this->setPrimaryKey('admin_id');
 
@@ -60,10 +60,10 @@ class AdminTable extends Table
             ->notEmptyString('email');
 
         $validator
-            ->scalar('admin_password')
-            ->maxLength('admin_password', 96)
-            ->requirePresence('admin_password', 'create')
-            ->notEmptyString('admin_password');
+            ->scalar('password')
+            ->maxLength('password', 96)
+            ->requirePresence('password', 'create')
+            ->notEmptyString('password');
 
         $validator
             ->scalar('first_name')

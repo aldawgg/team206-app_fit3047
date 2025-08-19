@@ -10,7 +10,7 @@ use Cake\ORM\Entity;
  *
  * @property string $admin_id
  * @property string $email
- * @property string $admin_password
+ * @property string $password
  * @property string $first_name
  * @property string $last_name
  * @property \Cake\I18n\DateTime $created
@@ -29,10 +29,19 @@ class Admin extends Entity
      */
     protected array $_accessible = [
         'email' => true,
-        'admin_password' => true,
+        'password' => true,
         'first_name' => true,
         'last_name' => true,
         'created' => true,
         'modified' => true,
+    ];
+
+    /**
+     * Fields that are excluded from JSON versions of the entity.
+     *
+     * @var list<string>
+     */
+    protected array $_hidden = [
+        'password',
     ];
 }

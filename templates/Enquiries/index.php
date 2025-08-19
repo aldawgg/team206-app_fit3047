@@ -1,12 +1,12 @@
 <?php
 /**
  * @var \App\View\AppView $this
- * @var iterable<\App\Model\Entity\Enquiry> $enquiry
+ * @var iterable<\App\Model\Entity\Enquiry> $enquiries
  */
 ?>
-<div class="enquiry index content">
+<div class="enquiries index content">
     <?= $this->Html->link(__('New Enquiry'), ['action' => 'add'], ['class' => 'button float-right']) ?>
-    <h3><?= __('Enquiry') ?></h3>
+    <h3><?= __('Enquiries') ?></h3>
     <div class="table-responsive">
         <table>
             <thead>
@@ -23,7 +23,7 @@
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($enquiry as $enquiry): ?>
+                <?php foreach ($enquiries as $enquiry): ?>
                 <tr>
                     <td><?= h($enquiry->id) ?></td>
                     <td><?= h($enquiry->email) ?></td>

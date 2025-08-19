@@ -3,6 +3,9 @@
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Admin $admin
  */
+echo $this->Html->css('/vendor/datatables/dataTables.bootstrap4.min.css', ['block' => true]);
+echo $this->Html->script('/vendor/datatables/jquery.dataTables.min.js', ['block' => true]);
+echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['block' => true]);
 ?>
 <div class="row">
     <aside class="column">
@@ -10,12 +13,12 @@
             <h4 class="heading"><?= __('Actions') ?></h4>
             <?= $this->Html->link(__('Edit Admin'), ['action' => 'edit', $admin->admin_id], ['class' => 'side-nav-item']) ?>
             <?= $this->Form->postLink(__('Delete Admin'), ['action' => 'delete', $admin->admin_id], ['confirm' => __('Are you sure you want to delete # {0}?', $admin->admin_id), 'class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('List Admin'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
+            <?= $this->Html->link(__('List Admins'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
             <?= $this->Html->link(__('New Admin'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
         </div>
     </aside>
     <div class="column column-80">
-        <div class="admin view content">
+        <div class="admins view content">
             <h3><?= h($admin->email) ?></h3>
             <table>
                 <tr>
@@ -25,10 +28,6 @@
                 <tr>
                     <th><?= __('Email') ?></th>
                     <td><?= h($admin->email) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Admin Password') ?></th>
-                    <td><?= h($admin->admin_password) ?></td>
                 </tr>
                 <tr>
                     <th><?= __('First Name') ?></th>
