@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use Cake\Core\Configure;
+use Cake\Http\Client; 
+use Cake\Event\EventInterface;
 
 /**
  * Users Controller
@@ -124,26 +127,28 @@ class UsersController extends AppController
      *
      * @return \Cake\Http\Response|null|void Redirects on successful login, renders view otherwise.
      */
-    public function login()
+     public function login()
     {
-        $this->request->allowMethod(['get', 'post']);
-        $result = $this->Authentication->getResult();
-        if ($result && $result->isValid()) {
-            $this->Flash->success(__('Login successful'));
-            $redirect = $this->request->getQuery(
-                'redirect', [
-                    'controller' => 'Users',
-                    'action' => 'index'
-                ]
-            );
-            if ($redirect) {
-                return $this->redirect($redirect);
+        $this->request->allowMethod(['get','post']);
+
+        if ($this->request->is('post')) {
+            // 1) Verify reCAPTCHA BEFORE attempting auth
+            $token = (string)($this->request->getData('g-recaptcha-response') ?? '');
+            if (!$this->verifyRecaptcha($token)) {
+                $this->Flash->error('Captcha verification failed. Please try again.');
+                return; 
             }
         }
 
-        // Display error if user submitted and authentication failed
-        if ($this->request->is('post')) {
-            $this->Flash->error(__('Invalid username or password'));
+        // 2) Only try to authenticate after captcha passes
+        $result = $this->Authentication->getResult();
+        if ($this->request->is('post') && $result->isValid()) {
+            $target = $this->request->getQuery('redirect', '/');
+            return $this->redirect($target);
+        }
+
+        if ($this->request->is('post') && !$result->isValid()) {
+            $this->Flash->error('Invalid email or password');
         }
     }
 
@@ -156,5 +161,26 @@ class UsersController extends AppController
 
             return $this->redirect(['controller' => 'Users', 'action' => 'login']);
         }
+    }
+     private function verifyRecaptcha(string $token): bool
+    {
+        $secret = (string)(Configure::read('Security.recaptcha.secret') ?? '');
+        if ($secret === '' || $token === '') {
+            return false; // fail closed
+        }
+
+        $http = new Client(['timeout' => 5]);
+        $response = $http->post('https://www.google.com/recaptcha/api/siteverify', [
+            'secret'   => $secret,
+            'response' => $token,
+            
+        ]);
+
+        if (!$response->isOk()) {
+            return false;
+        }
+
+        $json = $response->getJson();
+        return !empty($json['success']);
     }
 }
