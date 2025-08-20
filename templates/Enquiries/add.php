@@ -21,7 +21,6 @@
                     echo $this->Form->control('email');
                     echo $this->Form->control('body');
                     echo $this->Form->control('full_name');
-                    echo $this->Form->control('is_read');
                     echo $this->Form->control('user_id', ['options' => $users]);
                 ?>
             </fieldset>

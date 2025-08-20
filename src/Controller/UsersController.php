@@ -132,7 +132,7 @@ class UsersController extends AppController
             $this->Flash->success(__('Login successful'));
             $redirect = $this->request->getQuery(
                 'redirect', [
-                    'controller' => 'Admins',
+                    'controller' => 'Users',
                     'action' => 'index'
                 ]
             );
