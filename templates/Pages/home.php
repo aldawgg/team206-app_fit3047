@@ -97,7 +97,7 @@ endif;
                         <div class="col-lg-8 col-xl-7 col-xxl-6">
                             <div class="my-5 text-center text-xl-start">
                                 <h1 class="display-5 fw-bolder text-white mb-2">We care for those affected by COPD</h1>
-                                <p class="lead fw-normal text-white-50 mb-4">Leading Clinic in COPD research</p>
+                                <p class="lead fw-normal text-white-50 mb-4">Leading clinic in COPD research</p>
                                 <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
                                     <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#features">Get Started</a>
                                     <a class="btn btn-outline-light btn-lg px-4" href="#!">Learn More</a>
@@ -118,7 +118,7 @@ endif;
                             <div class="text-center">
                                 <div class="fs-4 mb-4 fst-italic">"Working with Zenith Telehealth has minimized my hospital visits and eased my breathing!"</div>
                                 <div class="d-flex align-items-center justify-content-center">
-                                    <img class="rounded-circle me-3" src="https://dummyimage.com/40x40/ced4da/6c757d" alt="..." />
+                                    <img class="rounded-circle me-3" src="webroot/img/daniel_icon.jpg" alt="Daniel" width="40" height="40" />
                                     <div class="fw-bold">
                                         Daniel Regondola
                                         <span class="fw-bold text-primary mx-1">/</span>
@@ -142,18 +142,18 @@ endif;
                         </div>
                     </div>
                     <div class="row gx-5">
-                        <div class="col-lg-4 mb-5">
+                        <div class="col-lg-4 mb-5 d-flex">
                             <div class="card h-100 shadow border-0">
-                                <img class="card-img-top" src="https://dummyimage.com/600x350/ced4da/6c757d" alt="..." />
+                                <img class="card-img-top" src="webroot/img/treatments.jpg" alt="COPD Treatments"/>
                                 <div class="card-body p-4">
                                     <div class="badge bg-primary bg-gradient rounded-pill mb-2">News</div>
-                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">Treatments</h5></a>
-                                    <p class="card-text mb-0">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">2025 Treatments</h5></a>
+                                    <p class="card-text mb-0">The latest COPD treatments that have taken the medicine world by storm. Global initative for lung disease reports major management breakthroughs.</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-end justify-content-between">
                                         <div class="d-flex align-items-center">
-                                            <img class="rounded-circle me-3" src="https://dummyimage.com/40x40/ced4da/6c757d" alt="..." />
+                                            <img class="rounded-circle me-3" src="webroot/img/kelly_icon.jpg" alt="Kelly" width="40" height="40" />
                                             <div class="small">
                                                 <div class="fw-bold">Kelly Rowan</div>
                                                 <div class="text-muted">March 12, 2023 &middot; 6 min read</div>
@@ -163,18 +163,18 @@ endif;
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-4 mb-5">
+                        <div class="col-lg-4 mb-5 d-flex">
                             <div class="card h-100 shadow border-0">
-                                <img class="card-img-top" src="https://dummyimage.com/600x350/adb5bd/495057" alt="..." />
+                                <img class="card-img-top" src="webroot/img/revolutionary_diagnosis.jpg" alt="Revolutionary Diagnosis" />
                                 <div class="card-body p-4">
                                     <div class="badge bg-primary bg-gradient rounded-pill mb-2">Diagnosis</div>
-                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">Another blog post title</h5></a>
-                                    <p class="card-text mb-0">This text is a bit longer to illustrate the adaptive height of each card. Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">Revolutionary Diagnosis</h5></a>
+                                    <p class="card-text mb-0">Advanced imaging techniques show that COPD can be more easily identified allowing patients to recover quicker.</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-end justify-content-between">
                                         <div class="d-flex align-items-center">
-                                            <img class="rounded-circle me-3" src="https://dummyimage.com/40x40/ced4da/6c757d" alt="..." />
+                                            <img class="rounded-circle me-3" src="webroot/img/josiah_icon.jpg" alt="Josiah" width="40" height="40" />
                                             <div class="small">
                                                 <div class="fw-bold">Josiah Barclay</div>
                                                 <div class="text-muted">March 23, 2023 &middot; 4 min read</div>
@@ -184,18 +184,18 @@ endif;
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-4 mb-5">
+                        <div class="col-lg-4 mb-5 d-flex">
                             <div class="card h-100 shadow border-0">
-                                <img class="card-img-top" src="https://dummyimage.com/600x350/6c757d/343a40" alt="..." />
+                                <img class="card-img-top" src="webroot/img/mental_health.jpg" alt="Mental Health" />
                                 <div class="card-body p-4">
                                     <div class="badge bg-primary bg-gradient rounded-pill mb-2">Articles</div>
-                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">The last blog post title is a little bit longer than the others</h5></a>
-                                    <p class="card-text mb-0">Some more quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">Self-care and Mental Health</h5></a>
+                                    <p class="card-text mb-0">Studies show that alleviating mental issues can help in the fight against COPD. Experts suggest deep sleep techniques as a form of mental recovery.</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-end justify-content-between">
                                         <div class="d-flex align-items-center">
-                                            <img class="rounded-circle me-3" src="https://dummyimage.com/40x40/ced4da/6c757d" alt="..." />
+                                            <img class="rounded-circle me-3" src="webroot/img/evelyn_icon.jpg" alt="Evelyn" width="40" height="40" />
                                             <div class="small">
                                                 <div class="fw-bold">Evelyn Martinez</div>
                                                 <div class="text-muted">April 2, 2023 &middot; 10 min read</div>
