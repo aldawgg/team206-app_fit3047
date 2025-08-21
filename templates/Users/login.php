@@ -17,21 +17,24 @@ $siteKey = (string)(Configure::read('Security.recaptcha.site') ?? '');
 </div> -->
 
 
-<div class="users form">
+<div class="d-flex justify-content-center align-items-start" style="min-height: 100vh;">
+      <div class="bg-white shadow p-4 rounded" style="width: 100%; max-width: 500px;">
     <?= $this->Flash->render() ?>
-    <h3>Login</h3>
+    <h3 class= "text-center">Login</h3>
     <?= $this->Form->create() ?>
     <fieldset>
-        <legend><?= __('Please enter your username and password') ?></legend>
-        <?= $this->Form->control('email', ['required' => true]) ?>
-        <?= $this->Form->control('password', ['required' => true]) ?>
+        <h6 class="mb-3 text-center"><?= __('Welcome to Zenith Telehealth') ?></h6>
+    <?= $this->Form->control('email', ['required' => true,'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]) ?>
+
+    <?= $this->Form->control('password', ['required' => true,'class' => 'form-control mb-3 w-100','label' => ['class' => 'form-label']]) ?>
+
     </fieldset>
      <? if ($siteKey !== ''): ?>
         <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-        <div class="g-recaptcha" data-sitekey="<?= h($siteKey) ?>"></div>
+        <div class="g-recaptcha mb-3" data-sitekey="<?= h($siteKey) ?>"></div>
       <? endif; ?>
-    <?= $this->Form->submit(__('Login')); ?>
+    <?= $this->Form->button(__('Login'), ['class' => 'btn btn-primary w-100 mb-3']) ?>
     <?= $this->Form->end() ?>
 
-    <?= $this->Html->link("Add User", ['action' => 'add']) ?>
+    <?= $this->Html->link("Don't have an account? Create one here.", ['class' => 'mb-3'], ['action' => 'add']) ?>
 </div>
