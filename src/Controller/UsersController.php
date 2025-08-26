@@ -130,7 +130,6 @@ class UsersController extends AppController
      public function login()
     {
         $this->request->allowMethod(['get','post']);
-
         if ($this->request->is('post')) {
             // 1) Verify reCAPTCHA BEFORE attempting auth
             $token = (string)($this->request->getData('g-recaptcha-response') ?? '');

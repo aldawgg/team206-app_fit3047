@@ -3633,6 +3633,7 @@ textarea.form-control-lg {
   }
 }
 .nav-link:hover, .nav-link:focus {
+  text-decoration: underline;
   color: var(--bs-nav-link-hover-color);
 }
 .nav-link.disabled {
@@ -10848,4 +10849,13 @@ html {
   background-position: center;
   background-repeat: no-repeat;
   min-height: 15rem;
+}
+
+.navbar .nav-link {
+  text-decoration: none; 
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  text-decoration: underline; 
 }
