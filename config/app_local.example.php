@@ -8,6 +8,7 @@ use function Cake\Core\env;
  * Note: It is not recommended to commit files with credentials such as app_local.php
  * into source code version control.
  */
+
 return [
     /*
      * Debug Level:
@@ -47,10 +48,10 @@ return [
              */
             //'port' => 'non_standard_port_number',
 
-            'username' => 'zenith_system',
-            'password' => 'zenith',
+            'username' => 'cake_onboarding_project',
+            'password' => 'password',
 
-            'database' => 'zenith_system',
+            'database' => 'cake_onboarding_project',
             /*
              * If not using the default 'public' schema with the PostgreSQL driver
              * set it here.

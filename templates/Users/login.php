@@ -44,5 +44,4 @@ $siteKey = (string)(Configure::read('Security.recaptcha.site') ?? '');
     Don't have an account? 
     <?= $this->Html->link('Create one here.', ['controller' => 'Users', 'action' => 'add']) ?>
     </p>
-    <!-- <?= $this->Html->link("Don't have an account? Create one here.", ['class' => 'mb-3'], ['action' => 'add']) ?> -->
 </div>

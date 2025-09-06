@@ -61,12 +61,15 @@ endif;
 <html lang="en">
     <head>
         <meta charset="utf-8" />
+        <!-- <?= $this->Html->charset() ?> -->
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
         <title>Zenith Telehealth - COPD Clinic</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- <?= $this->Html->meta('icon') ?> -->
+
         <?= $this->Html->css('webroot/vendor/fontawesome-free/css/all.min.css') ?>
         <!-- Bootstrap icons-->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
@@ -83,7 +86,7 @@ endif;
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-3">
-                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'home'])?>">Home</a></li>
                             <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                             <li class="nav-item"><a class="nav-link" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'add'])?>">Contact Us</a></li>
                             <li class="nav-item"><a class="btn btn-sm btn-primary shadow-sm ms-2" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'login'])?>" ><i

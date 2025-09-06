@@ -1,9 +1,11 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Controller;
+
 use Cake\Core\Configure;
-use Cake\Http\Client; 
+use Cake\Http\Client;
 use Cake\Event\EventInterface;
 
 /**
@@ -13,6 +15,8 @@ use Cake\Event\EventInterface;
  */
 class UsersController extends AppController
 {
+
+    //Use patient_dashboard.php as layout
     /**
      * Initialize controller
      *
@@ -21,7 +25,7 @@ class UsersController extends AppController
     public function initialize(): void
     {
         parent::initialize();
-
+        $this->viewBuilder()->setLayout('patient_dashboard');
         $this->Authentication->allowUnauthenticated(['login']);
     }
 
@@ -127,22 +131,25 @@ class UsersController extends AppController
      *
      * @return \Cake\Http\Response|null|void Redirects on successful login, renders view otherwise.
      */
-     public function login()
+    public function login()
     {
-        $this->request->allowMethod(['get','post']);
+        //$this->viewBuilder()->disableAutoLayout();
+        $this->viewBuilder()->setLayout('landing_page');
+        $this->request->allowMethod(['get', 'post']);
         if ($this->request->is('post')) {
             // 1) Verify reCAPTCHA BEFORE attempting auth
             $token = (string)($this->request->getData('g-recaptcha-response') ?? '');
             if (!$this->verifyRecaptcha($token)) {
                 $this->Flash->error('Captcha verification failed. Please try again.');
-                return; 
+                return;
             }
         }
 
         // 2) Only try to authenticate after captcha passes
         $result = $this->Authentication->getResult();
         if ($this->request->is('post') && $result->isValid()) {
-            $target = $this->request->getQuery('redirect', '/');
+            $user = $this->request->getAttribute('identity');
+            $target = ['controller' => 'Users', 'action' => 'view', $user->id];
             return $this->redirect($target);
         }
 
@@ -158,10 +165,10 @@ class UsersController extends AppController
         if ($result && $result->isValid()) {
             $this->Authentication->logout();
 
-            return $this->redirect(['controller' => 'Users', 'action' => 'login']);
+            return $this->redirect(['controller' => 'Pages', 'action' => 'display']);
         }
     }
-     private function verifyRecaptcha(string $token): bool
+    private function verifyRecaptcha(string $token): bool
     {
         $secret = (string)(Configure::read('Security.recaptcha.secret') ?? '');
         if ($secret === '' || $token === '') {
@@ -172,7 +179,7 @@ class UsersController extends AppController
         $response = $http->post('https://www.google.com/recaptcha/api/siteverify', [
             'secret'   => $secret,
             'response' => $token,
-            
+
         ]);
 
         if (!$response->isOk()) {
@@ -182,4 +189,17 @@ class UsersController extends AppController
         $json = $response->getJson();
         return !empty($json['success']);
     }
+    /**
+     * Method to show enquiry related to the user
+     */
+    public function showEnquiry()
+    {
+        $user = $this->Users->get(
+        $this->Authentication->getIdentity()->id,
+        ['contain' => ['Enquiries']]
+        );
+        //Passes enquiry data to view
+        $this->set('enquiries', $user->enquiries);
+    }
+
 }

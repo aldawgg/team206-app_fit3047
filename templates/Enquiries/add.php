@@ -17,7 +17,7 @@
     <div class="bg-white shadow p-4 rounded" , style="width: 100%; max-width: 500px" ;>
         <?= $this->Form->create($enquiry) ?>
         <fieldset>
-            <h3 class="text-center"><b>Get in touch with us!</b></h3>
+            <h3 class="text-center">Get in touch with us!</h3>
             <?php
             echo $this->Form->control('email', ['required' => true, 'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
             echo $this->Form->control('body', [
