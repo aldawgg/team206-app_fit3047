@@ -21,6 +21,8 @@
                     echo $this->Form->control('password', ['required' => true,'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
                     echo $this->Form->control('first_name', ['required' => true,'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
                     echo $this->Form->control('last_name', ['required' => true,'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
+                    echo $this->Form->control('role', ['required' => true,'class' => 'form-control mb-3 w-100', 'type' => 'select', 'options' => 
+                    ['user' => 'User', 'admin' => 'Admin']]);
                 ?>
             </fieldset>
             <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary w-100 mb-3']) ?>

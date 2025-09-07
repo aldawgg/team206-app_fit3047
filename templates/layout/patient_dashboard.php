@@ -49,7 +49,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="index.html">
+                <a class="nav-link" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'view'])?>">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -168,7 +168,7 @@
 
                         <!-- Nav Item - Alerts -->
                         <li>
-                            <a href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'logout'])?>">Logout</a>
+                            <a href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'logout'])?>"><i class="fas fa-door-open"></i>Logout</a>
                         </li>
 
                         <!-- Nav Item - Messages -->

@@ -36,7 +36,7 @@ class UsersController extends AppController
      */
     public function index()
     {
-        $query = $this->Users->find();
+        $query = $this->Users->find()->where(['role' => 'user']); //finds all users
         $users = $this->paginate($query);
 
         $this->set(compact('users'));
@@ -123,7 +123,7 @@ class UsersController extends AppController
         parent::beforeFilter($event);
         // Configure the login action to not require authentication, preventing
         // the infinite redirect loop issue
-        $this->Authentication->addUnauthenticatedActions(['login', 'add']);
+        $this->Authentication->addUnauthenticatedActions(['login', 'add']); //add any actions that do not require authentication here
     }
 
     /**
@@ -133,7 +133,6 @@ class UsersController extends AppController
      */
     public function login()
     {
-        //$this->viewBuilder()->disableAutoLayout();
         $this->viewBuilder()->setLayout('landing_page');
         $this->request->allowMethod(['get', 'post']);
         if ($this->request->is('post')) {
@@ -149,7 +148,14 @@ class UsersController extends AppController
         $result = $this->Authentication->getResult();
         if ($this->request->is('post') && $result->isValid()) {
             $user = $this->request->getAttribute('identity');
-            $target = ['controller' => 'Users', 'action' => 'view', $user->id];
+            if($user && $user-> role === 'user'){
+                $target = ['controller' => 'Users', 'action' => 'view', $user->id];
+            }
+
+            if($user && $user->role === 'admin'){
+                $target = ['controller' => 'Users', 'action' => 'adminDashboard']; //just a test, change later
+            }
+            
             return $this->redirect($target);
         }
 
@@ -189,6 +195,25 @@ class UsersController extends AppController
         $json = $response->getJson();
         return !empty($json['success']);
     }
+
+    /**
+     * Sets the view option for user and admins to use their respective dashboards (Global)
+     */
+    public function beforeRender(\Cake\Event\EventInterface $event)
+    {
+        parent::beforeRender($event);
+
+        $user = $this->request->getAttribute('identity');
+
+        if ($user) {
+            if ($user->role === 'admin') {
+                $this->viewBuilder()->setLayout('admin_dashboard');
+            } else {
+                $this->viewBuilder()->setLayout('patient_dashboard');
+            }
+        }
+    }
+
     /**
      * Method to show enquiry related to the user
      */
@@ -200,6 +225,20 @@ class UsersController extends AppController
         );
         //Passes enquiry data to view
         $this->set('enquiries', $user->enquiries);
+    }
+
+    /**
+     * Method to access admin dashboard
+     */
+    public function adminDashboard() {
+        $this->viewBuilder()->setLayout('admin_dashboard');
+        $user = $this->request->getAttribute('identity');
+        if(!$user->role === 'admin'){
+            $this->Flash->error('You are not authorized to access this page');
+            return $this->redirect($this->referer());
+        } else {
+            $this->set(compact('user'));
+        }
     }
 
 }

@@ -82,6 +82,10 @@ class UsersTable extends Table
             ->maxLength('last_name', 120)
             ->requirePresence('last_name', 'create')
             ->notEmptyString('last_name');
+        
+            $validator
+            ->notEmptyString('role')
+            ->requirePresence('role', 'create');
 
         return $validator;
     }
