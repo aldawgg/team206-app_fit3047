@@ -10,6 +10,9 @@ namespace App\Controller;
  */
 class EnquiriesController extends AppController
 {
+
+
+
     /**
      * Index method
      *
@@ -63,6 +66,7 @@ class EnquiriesController extends AppController
         // Configure the login action to not require authentication, preventing
         // the infinite redirect loop issue
         $this->Authentication->addUnauthenticatedActions(['login', 'add']);
+        $this->Authorization->skipAuthorization();
     }
 
     /**

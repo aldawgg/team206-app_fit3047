@@ -24,9 +24,11 @@ class UsersController extends AppController
      */
     public function initialize(): void
     {
+
         parent::initialize();
         $this->viewBuilder()->setLayout('patient_dashboard');
         $this->Authentication->allowUnauthenticated(['login']);
+        $this->Authorization->skipAuthorization();
     }
 
     /**
@@ -133,6 +135,7 @@ class UsersController extends AppController
      */
     public function login()
     {
+        $this->Authorization->skipAuthorization();
         $this->viewBuilder()->setLayout('landing_page');
         $this->request->allowMethod(['get', 'post']);
         if ($this->request->is('post')) {
@@ -155,7 +158,7 @@ class UsersController extends AppController
             if($user && $user->role === 'admin'){
                 $target = ['controller' => 'Users', 'action' => 'adminDashboard']; //just a test, change later
             }
-            
+
             return $this->redirect($target);
         }
 
@@ -166,6 +169,7 @@ class UsersController extends AppController
 
     public function logout()
     {
+        $this->Authorization->skipAuthorization();
         $result = $this->Authentication->getResult();
         // regardless of POST or GET, redirect if user is logged in
         if ($result && $result->isValid()) {
@@ -231,6 +235,7 @@ class UsersController extends AppController
      * Method to access admin dashboard
      */
     public function adminDashboard() {
+        $this->Authorization->authorize($this->Users->newEmptyEntity());
         $this->viewBuilder()->setLayout('admin_dashboard');
         $user = $this->request->getAttribute('identity');
         if(!$user->role === 'admin'){
