@@ -98,7 +98,7 @@ class HealthReadingsController extends AppController
             if ($this->HealthReadings->save($healthReading)) {
                 $this->Flash->success(__('The health reading has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect(['action' => 'patientReadings', 'id' => $healthReading->id]);
             }
             $this->Flash->error(__('The health reading could not be saved. Please, try again.'));
         }
@@ -124,7 +124,7 @@ class HealthReadingsController extends AppController
             $this->Flash->error(__('The health reading could not be deleted. Please, try again.'));
         }
 
-        return $this->redirect(['action' => 'index']);
+        return $this->redirect(['action' => 'patientReadings', 'id' => $healthReading->id]);
     }
 
 
