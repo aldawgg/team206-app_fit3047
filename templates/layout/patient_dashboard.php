@@ -49,7 +49,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'view'])?>">
+                <a class="nav-link" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'patientDashboard'])?>">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>

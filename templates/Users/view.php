@@ -4,7 +4,7 @@
  * @var \App\Model\Entity\User $user
  */
 ?>
-<div class="container">
+<div class="container-fluid d-flex justify-content-center align-items-start">
     <div class="account">
         <h2 class="heading">Account Details</h2>
         <div class="body">
