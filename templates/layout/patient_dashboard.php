@@ -8,7 +8,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <?= $this->Html->meta('icon') ?>
-    
+
     <title>
         <?= $this->fetch('title') ?>
     </title>
@@ -80,7 +80,7 @@
 
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
+                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'HealthReadings', 'action' => 'patientReadings'])?>" data-toggle="collapse" data-target="#collapseUtilities"
                     aria-expanded="true" aria-controls="collapseUtilities">
                     <i class="fas fa-fw fa-wrench"></i>
                     <span>Health Readings</span>
@@ -172,7 +172,7 @@
                         </li>
 
                         <!-- Nav Item - Messages -->
-                       
+
                         <!-- Nav Item - User Information -->
 
 
