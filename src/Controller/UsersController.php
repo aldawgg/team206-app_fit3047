@@ -158,11 +158,11 @@ class UsersController extends AppController
             }
 
             if ($user && $user->role === 'admin') {
-                $target = ['controller' => 'Users', 'action' => 'adminDashboard', $user->id]; 
+                $target = ['controller' => 'Users', 'action' => 'adminDashboard', $user->id];
             }
 
              if($user && $user->role === 'clinician'){
-                $target = ['controller' => 'Users', 'action' => 'clinicianDashboard', $user->id]; 
+                $target = ['controller' => 'Users', 'action' => 'clinicianDashboard', $user->id];
             }
 
             return $this->redirect($target);
@@ -217,7 +217,7 @@ class UsersController extends AppController
         if ($user) {
             if ($user->role === 'admin') {
                 $this->viewBuilder()->setLayout('admin_dashboard');
-            } 
+            }
             else if ($user->role === 'clinician') {
                 $this->viewBuilder()->setLayout('clinician_dashboard');
             } else {
@@ -240,14 +240,14 @@ class UsersController extends AppController
     /**
      * Method to access patient dashboard
      */
-    public function patientDashboard($id = null) 
+    public function patientDashboard($id = null)
     {
         $this->Authorization->authorize($this->Users->newEmptyEntity());
         $this->viewBuilder()->setLayout('admin_dashboard');
         $user = $this->request->getAttribute('identity');
         $this->set(compact('user'));
     }
-    
+
     /**
      * Method to access admin dashboard
      */
@@ -272,7 +272,7 @@ class UsersController extends AppController
         $this->Authorization->authorize($this->Users->newEmptyEntity());
         $this->viewBuilder()->setLayout('clinician_dashboard');
         $user = $this->request->getAttribute('identity');
-        if ($user->role !== 'clinician' || $user->role !== 'admin') {
+        if ($user->role !== 'clinician' && $user->role !== 'admin') {
             $this->Flash->error('You are not authorized to access this page');
             return $this->redirect($this->referer());
         } else {

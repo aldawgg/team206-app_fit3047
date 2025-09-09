@@ -3,7 +3,6 @@
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\HealthReading $healthReading
- * @var \Cake\Collection\CollectionInterface|string[] $users
  */
 ?>
 <!-- <div class="row">
@@ -19,7 +18,7 @@
         <fieldset>
             <h3 class="text-center">Submit Health Readings</h3>
             <?php
-echo $this->Form->control('forced_vital_capacity');
+            echo $this->Form->control('forced_vital_capacity');
             echo $this->Form->control('forced_expiratory_volume');
             echo $this->Form->control('oxygen_saturation_level');
             echo $this->Form->control('respiratory_rate');
