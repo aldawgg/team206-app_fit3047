@@ -66,12 +66,25 @@ class UserPolicy
         return $this->isAdmin($user);
     }
 
+    public function canClinicianDashboard(IdentityInterface $user, User $resource): bool
+    {
+        return $this->isClinician($user);
+    }
+
     /**
      * Check if the identity is an admin
      */
     private function isAdmin(IdentityInterface $user): bool
     {
         return isset($user->role) && $user->role === 'admin';
+    }
+
+    /**
+     * Check if the identity is a clinician
+     */
+    private function isClinician(IdentityInterface $user): bool
+    {
+        return isset($user->role) && $user->role === 'clinician';
     }
 
 }

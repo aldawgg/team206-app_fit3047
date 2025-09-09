@@ -40,8 +40,10 @@ class UsersController extends AppController
     {
         $query = $this->Users->find()->where(['role' => 'user']); //finds all users
         $users = $this->paginate($query);
+        $clinicianQuery = $this->Users->find()->where(['role' => 'clinician']); //finds all clinicians
+        $clinicians = $this->paginate($clinicianQuery);
 
-        $this->set(compact('users'));
+        $this->set(compact('users', 'clinicians'));
     }
 
     /**
@@ -151,12 +153,16 @@ class UsersController extends AppController
         $result = $this->Authentication->getResult();
         if ($this->request->is('post') && $result->isValid()) {
             $user = $this->request->getAttribute('identity');
-            if($user && $user-> role === 'user'){
+            if ($user && $user->role === 'user') {
                 $target = ['controller' => 'Users', 'action' => 'view', $user->id];
             }
 
-            if($user && $user->role === 'admin'){
-                $target = ['controller' => 'Users', 'action' => 'adminDashboard']; //just a test, change later
+            if ($user && $user->role === 'admin') {
+                $target = ['controller' => 'Users', 'action' => 'adminDashboard', $user->id]; //just a test, change later
+            }
+
+             if($user && $user->role === 'clinician'){
+                $target = ['controller' => 'Users', 'action' => 'clinicianDashboard', $user->id]; //just a test, change later
             }
 
             return $this->redirect($target);
@@ -209,9 +215,22 @@ class UsersController extends AppController
 
         $user = $this->request->getAttribute('identity');
 
+        // if ($user) {
+        //     if ($user->role === 'admin') {
+        //         $this->viewBuilder()->setLayout('admin_dashboard');
+        //     } 
+        //     else if ($user->role === 'clinician') {
+        //         $this->viewBuilder()->setLayout('clinician_dashboard');
+        //     } else {
+        //         $this->viewBuilder()->setLayout('patient_dashboard');
+        //     }
+        // }
         if ($user) {
             if ($user->role === 'admin') {
                 $this->viewBuilder()->setLayout('admin_dashboard');
+            } 
+            else if ($user->role === 'clinician') {
+                $this->viewBuilder()->setLayout('clinician_dashboard');
             } else {
                 $this->viewBuilder()->setLayout('patient_dashboard');
             }
@@ -224,8 +243,8 @@ class UsersController extends AppController
     public function showEnquiry()
     {
         $user = $this->Users->get(
-        $this->Authentication->getIdentity()->id,
-        ['contain' => ['Enquiries']]
+            $this->Authentication->getIdentity()->id,
+            ['contain' => ['Enquiries']]
         );
         //Passes enquiry data to view
         $this->set('enquiries', $user->enquiries);
@@ -234,11 +253,12 @@ class UsersController extends AppController
     /**
      * Method to access admin dashboard
      */
-    public function adminDashboard() {
+    public function adminDashboard($id = null)
+    {
         $this->Authorization->authorize($this->Users->newEmptyEntity());
         $this->viewBuilder()->setLayout('admin_dashboard');
         $user = $this->request->getAttribute('identity');
-        if(!$user->role === 'admin'){
+        if ($user->role !== 'admin') {
             $this->Flash->error('You are not authorized to access this page');
             return $this->redirect($this->referer());
         } else {
@@ -246,4 +266,37 @@ class UsersController extends AppController
         }
     }
 
+    /**
+     * Method to access clinician dashboard
+     */
+    public function clinicianDashboard($id = null)
+    {
+        $this->Authorization->authorize($this->Users->newEmptyEntity());
+        $this->viewBuilder()->setLayout('clinician_dashboard');
+        $user = $this->request->getAttribute('identity');
+        if ($user->role !== 'clinician') {
+            $this->Flash->error('You are not authorized to access this page');
+            return $this->redirect($this->referer());
+        } else {
+            $this->set(compact('user'));
+        }
+    }
+
+    /**
+     * Method to show all clinicians in the database
+     */
+    public function allClinicians(){
+        $query = $this->Users->find()->where(['role' => 'clinician']); //finds all clinicians
+        $clinicians = $this->paginate($query);
+        $this->set(compact('clinicians'));
+    }
+
+    /**
+     * Method to show all patients in the database
+     */
+    public function allPatients(){
+        $query = $this->Users->find()->where(['role' => 'user']); //finds all patients
+        $users = $this->paginate($query);
+        $this->set(compact('users'));
+    }
 }

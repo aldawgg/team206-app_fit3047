@@ -60,6 +60,7 @@ class EnquiriesController extends AppController
         $users = $this->Enquiries->Users->find('list', limit: 200)->all();
         $this->set(compact('enquiry', 'users'));
     }
+
     public function beforeFilter(\Cake\Event\EventInterface $event): void
     {
         parent::beforeFilter($event);
@@ -110,5 +111,26 @@ class EnquiriesController extends AppController
         }
 
         return $this->redirect(['action' => 'index']);
+    }
+
+     /**
+     * Sets the view option for user and admins to use their respective dashboards (Global)
+     */
+    public function beforeRender(\Cake\Event\EventInterface $event)
+    {
+        parent::beforeRender($event);
+
+        $user = $this->request->getAttribute('identity');
+        if ($user) {
+            if ($user->role === 'admin') {
+                $this->viewBuilder()->setLayout('admin_dashboard');
+            } else {
+                $this->viewBuilder()->setLayout('patient_dashboard');
+            }
+        }
+
+    else {
+        $this->viewBuilder()->setLayout('landing_page');
+    }
     }
 }

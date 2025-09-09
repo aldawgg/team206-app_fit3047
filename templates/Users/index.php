@@ -23,6 +23,7 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                     <th><?= $this->Paginator->sort('email') ?></th>
                     <th><?= $this->Paginator->sort('first_name') ?></th>
                     <th><?= $this->Paginator->sort('last_name') ?></th>
+                    <th><?= $this->Paginator->sort('role') ?></th>
                     <th><?= $this->Paginator->sort('created') ?></th>
                     <th><?= $this->Paginator->sort('modified') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
@@ -35,6 +36,7 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                     <td><?= h($user->email) ?></td>
                     <td><?= h($user->first_name) ?></td>
                     <td><?= h($user->last_name) ?></td>
+                    <td><?= h($user->role) ?></td>
                     <td><?= h($user->created) ?></td>
                     <td><?= h($user->modified) ?></td>
                     <td class="actions">
@@ -49,12 +51,36 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                             ]
                         ) ?>
                     </td>
+                </tr>     
+                <?php endforeach; ?>
+
+                            <!-- CLINICIANS -->
+                <?php foreach ($clinicians as $clinician): ?>
+                <tr>
+                    <td><?= h($clinician->id) ?></td>
+                    <td><?= h($clinician->email) ?></td>
+                    <td><?= h($clinician->first_name) ?></td>
+                    <td><?= h($clinician->last_name) ?></td>
+                    <td><?= h($clinician->role) ?></td>
+                    <td><?= h($clinician->created) ?></td>
+                    <td><?= h($clinician->modified) ?></td>
+                    <td class="actions">
+                        <?= $this->Html->link(__('View'), ['action' => 'view', $clinician->id]) ?>
+                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $clinician->id]) ?>
+                        <?= $this->Form->postLink(
+                            __('Delete'),
+                            ['action' => 'delete', $clinician->id],
+                            [
+                                'method' => 'delete',
+                                'confirm' => __('Are you sure you want to delete # {0}?', $clinician->id),
+                            ]
+                        ) ?>
+                    </td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
     </div>
-
     <script>
         $(document).ready(function() {
             $('#dataTable').DataTable();
