@@ -35,6 +35,10 @@
                     <td><?= h($user->last_name) ?></td>
                 </tr>
                 <tr>
+                    <th><?= __('Role') ?></th>
+                    <td><?= h($user->role) ?></td>
+                </tr>
+                <tr>
                     <th><?= __('Created') ?></th>
                     <td><?= h($user->created) ?></td>
                 </tr>

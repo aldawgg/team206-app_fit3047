@@ -64,7 +64,7 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'index'])?>" data-toggle="collapse" data-target="#collapseTwo"
+                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'allPatients'])?>" data-toggle="collapse" data-target="#collapseTwo"
                     aria-expanded="true" aria-controls="collapseTwo">
                     <i class="fas fa-fw fa-cog"></i>
                     <span>View Patients</span>
@@ -80,10 +80,10 @@
 
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
+                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'allClinicians'])?>" data-toggle="collapse" data-target="#collapseUtilities"
                     aria-expanded="true" aria-controls="collapseUtilities">
                     <i class="fas fa-fw fa-wrench"></i>
-                    <span>Reports</span>
+                    <span>View Clinicians</span>
                 </a>
                 <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
                     data-parent="#accordionSidebar">
@@ -197,7 +197,7 @@
             <footer class="sticky-footer bg-white">
                 <div class="container my-auto">
                     <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; Your Website 2021</span>
+                        <span>Copyright &copy; Zenith Telehealth 2025</span>
                     </div>
                 </div>
             </footer>

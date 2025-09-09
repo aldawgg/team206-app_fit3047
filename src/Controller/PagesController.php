@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /**
@@ -14,6 +15,7 @@ declare(strict_types=1);
  * @since     0.2.9
  * @license   https://opensource.org/licenses/mit-license.php MIT License
  */
+
 namespace App\Controller;
 
 use Cake\Core\Configure;
@@ -45,14 +47,28 @@ class PagesController extends AppController
      */
 
     public function initialize(): void
-{
-    parent::initialize();
-    $this->Authentication->allowUnauthenticated(['display']);
-}
+    {
+        parent::initialize();
+        $this->Authentication->allowUnauthenticated(['display']);
+    }
+
+    public function beforeRender(\Cake\Event\EventInterface $event)
+    {
+        parent::beforeRender($event);
+
+        $user = $this->request->getAttribute('identity');
+        if ($user) {
+            $this->viewBuilder()->setLayout('landing_page');
+        }
+    }
     public function display(string ...$path): ?Response
 
     {
         $this->Authorization->skipAuthorization();
+        $user = $this->request->getAttribute('identity');
+        if ($user) {
+            $this->viewBuilder()->setLayout('landing_page');
+        }
         if (!$path) {
             return $this->redirect('/');
         }
@@ -78,4 +94,6 @@ class PagesController extends AppController
             throw new NotFoundException();
         }
     }
+
+    
 }
