@@ -29,7 +29,11 @@
                 'style' => 'resize:none; overflow:auto;'
             ]);
             echo $this->Form->control('full_name', ['required' => true, 'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
-            echo $this->Form->control('user_id', ['options' => $users]);
+            $user = $this->request->getAttribute('identity');
+            if (!$user) {
+                echo $this->Form->control('user_id', ['options' => $users]);
+            } 
+            
             ?>
         </fieldset>
         <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary w-100 mb-3']) ?>
