@@ -39,6 +39,7 @@ class User extends Entity
         'modified' => true,
         'enquiries' => true,
         'role' => true,
+        'clinician_id' => true,
     ];
 
     /**

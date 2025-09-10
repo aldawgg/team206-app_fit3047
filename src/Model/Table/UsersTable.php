@@ -50,6 +50,21 @@ class UsersTable extends Table
         $this->hasMany('Enquiries', [
             'foreignKey' => 'user_id',
         ]);
+
+        $this->belongsTo('Clinicians', [
+            'className'    => 'Users',
+            'foreignKey'   => 'clinician_id',
+            'propertyName' => 'clinician',
+            'joinType'     => 'LEFT',
+            'conditions'   => ['Clinicians.role' => 'clinician'],
+        ]);
+
+        $this->hasMany('Patients', [
+            'className'    => 'Users',
+            'foreignKey'   => 'clinician_id',
+            'propertyName' => 'patients',
+            'conditions'   => ['Patients.role' => 'user'],
+        ]);
     }
 
     /**
@@ -82,7 +97,7 @@ class UsersTable extends Table
             ->maxLength('last_name', 120)
             ->requirePresence('last_name', 'create')
             ->notEmptyString('last_name');
-        
+
             $validator
             ->notEmptyString('role')
             ->requirePresence('role', 'create');
@@ -100,6 +115,7 @@ class UsersTable extends Table
     public function buildRules(RulesChecker $rules): RulesChecker
     {
         $rules->add($rules->isUnique(['email']), ['errorField' => 'email']);
+        $rules->add($rules->existsIn(['clinician_id'], 'Clinicians'));
 
         return $rules;
     }

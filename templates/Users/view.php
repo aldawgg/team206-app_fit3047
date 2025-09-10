@@ -22,6 +22,33 @@
                 <dd><?= $user->created ? $user->created->format('d/m/Y') : '' ?></dd>
 
                 <dt><?= __('Assigned Clinician') ?></dt>
+                <dd>
+                    <?php
+                    $label = '—';
+                    if (!empty($user->clinician)) {
+                        $label = trim(($user->clinician->first_name ?? '') . ' ' . ($user->clinician->last_name ?? ''));
+                        if ($label === '') {
+                            $label = $user->clinician->email ?? '—';
+                        }
+                    } elseif (!empty($user->clinician_id)) {
+                        try {
+                            $usersTable = (new \Cake\ORM\Locator\TableLocator())->get('Users');
+                            $c = $usersTable->find()
+                                ->select(['first_name', 'last_name', 'email'])
+                                ->where(['id' => $user->clinician_id])
+                                ->first();
+                            if ($c) {
+                                $label = trim(($c->first_name ?? '') . ' ' . ($c->last_name ?? ''));
+                                if ($label === '') {
+                                    $label = $c->email ?? '—';
+                                }
+                            }
+                        } catch (\Throwable $e) {
+                        }
+                    }
+                    echo h($label);
+                    ?>
+                </dd>
             </dl>
         </div>
     </div>
@@ -31,7 +58,7 @@
 .container {
     display: flex;
     justify-content: center;
-    align-items: center; 
+    align-items: center;
     background: #f3f4f6;
     margin: 0;
 }

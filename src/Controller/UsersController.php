@@ -297,4 +297,45 @@ class UsersController extends AppController
         $users = $this->paginate($query);
         $this->set(compact('users'));
     }
+
+    public function assign(string $id)
+    {
+       // admin onlt
+        $identity = $this->request->getAttribute('identity');
+        if (!$identity || $identity->get('role') !== 'admin') {
+            throw new \Cake\Http\Exception\ForbiddenException('Admins only.');
+        }
+
+        // Load the udser
+        $user = $this->Users->get($id, ['contain' => ['Clinicians']]);
+        if ($user->role !== 'user') {
+            $this->Flash->error(__('Only patients can be assigned a clinician.'));
+            return $this->redirect(['action' => 'allPatients']);
+        }
+
+        $clinicians = $this->Users->find('list', [
+            'keyField'   => 'id',
+            'valueField' => function ($row) {
+                $name = trim(($row->first_name ?? '') . ' ' . ($row->last_name ?? ''));
+                return $name !== '' ? "{$name} ({$row->email})" : $row->email;
+            },
+        ])
+            ->where(['role' => 'clinician'])
+            ->order(['first_name' => 'ASC', 'last_name' => 'ASC']);
+
+        if ($this->request->is(['post', 'patch', 'put'])) {
+            // only accept clinician_id from form
+            $data = $this->request->getData();
+            $user = $this->Users->patchEntity($user, $data, ['fields' => ['clinician_id']]);
+
+            if ($this->Users->save($user)) {
+                $this->Flash->success(__('Clinician assigned successfully.'));
+                return $this->redirect(['action' => 'allPatients']);
+            }
+            $this->Flash->error(__('Could not assign clinician. Please try again.'));
+        }
+
+        $this->set(compact('user', 'clinicians'));
+    }
+
 }

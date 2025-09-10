@@ -51,6 +51,12 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                                 'confirm' => __('Are you sure you want to delete # {0}?', $user->id),
                             ]
                         ) ?>
+                        <?= $this->Html->link(
+                            __('Assign'),
+                            ['action' => 'assign', $user->id],
+                            ['class' => 'btn btn-sm btn-primary shadow-sm', 'escapeTitle' => false]
+                        ) ?>
+
                     </td>
                 </tr>
                 <?php endforeach; ?>
