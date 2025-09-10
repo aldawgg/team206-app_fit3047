@@ -75,7 +75,7 @@ endif;
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
         <!-- Core theme CSS (includes Bootstrap)-->
         <link href="css/styles.css" rel="stylesheet" />
-        
+
     </head>
     <body class="d-flex flex-column h-100">
         <main class="flex-shrink-0">
@@ -89,8 +89,22 @@ endif;
                             <li class="nav-item"><a class="nav-link" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'home'])?>">Home</a></li>
                             <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                             <li class="nav-item"><a class="nav-link" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'add'])?>">Contact Us</a></li>
-                            <li class="nav-item"><a class="btn btn-sm btn-primary shadow-sm ms-2" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'login'])?>" ><i
-            class="fa-solid fa-house"></i>Login</a></li>
+                            <?php if ($this->request->getAttribute('identity')): ?>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person-fill h5"></i></a>
+                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                        <li><a class="dropdown-item" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'dashboard']) ?>">Dashboard</a></li>
+                                        <li><a class="dropdown-item" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'logout']) ?>">Logout</a></li>
+                                    </ul>
+                                </li>
+                            <?php else: ?>
+                                <li class="nav-item">
+                                    <a class="btn btn-sm btn-primary shadow-sm ms-2"
+                                       href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'login']) ?>">
+                                        <i class="fa-solid fa-user"></i> Login
+                                    </a>
+                                </li>
+                            <?php endif; ?>
                         </ul>
                     </div>
                 </div>
@@ -114,7 +128,7 @@ endif;
                 </div>
             </header>
             <!-- Features section-->
-        
+
             <!-- Testimonial section-->
             <div class="py-5 bg-light">
                 <div class="container px-5 my-5">
@@ -212,7 +226,7 @@ endif;
                         </div>
                     </div>
                     <!-- Call to action-->
-                    
+
                 </div>
             </section>
         </main>

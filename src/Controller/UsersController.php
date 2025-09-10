@@ -280,6 +280,19 @@ class UsersController extends AppController
         }
     }
 
+    public function dashboard($id = null)
+    {
+        $this->Authorization->skipAuthorization();
+        $user = $this->request->getAttribute('identity');
+        if ($user->role === 'admin') {
+            return $this->redirect(['action' => 'adminDashboard']);
+        } elseif ($user->role === 'clinician') {
+            return $this->redirect(['action' => 'clinicianDashboard']);
+        } else {
+            return $this->redirect(['action' => 'patientDashboard']);
+        }
+    }
+
     /**
      * Method to show all clinicians in the database
      */
