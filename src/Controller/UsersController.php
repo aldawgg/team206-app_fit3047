@@ -269,16 +269,31 @@ class UsersController extends AppController
      */
     public function clinicianDashboard($id = null)
     {
+
         $this->Authorization->authorize($this->Users->newEmptyEntity());
         $this->viewBuilder()->setLayout('clinician_dashboard');
-        $user = $this->request->getAttribute('identity');
-        if ($user->role !== 'clinician' && $user->role !== 'admin') {
-            $this->Flash->error('You are not authorized to access this page');
-            return $this->redirect($this->referer());
-        } else {
-            $this->set(compact('user'));
+
+        $identity = $this->request->getAttribute('identity');
+        if (!$identity || $identity->role !== 'clinician') {
+            throw new \Cake\Http\Exception\ForbiddenException('Clinicians only.');
         }
+
+
+        $userForView = method_exists($identity, 'getOriginalData') ? $identity->getOriginalData() : $identity;
+        $this->set('user', $userForView);
+
+
+        $query = $this->Users->find()
+            ->where([
+                'Users.role' => 'user',
+                'Users.clinician_id' => $identity->id,   // same style you used elsewhere
+            ])
+            ->order(['Users.first_name' => 'ASC', 'Users.last_name' => 'ASC']);
+
+        $patients = $this->paginate($query);
+        $this->set(compact('patients'));
     }
+
 
     public function dashboard($id = null)
     {
@@ -350,5 +365,26 @@ class UsersController extends AppController
 
         $this->set(compact('user', 'clinicians'));
     }
+
+
+    public function assignedPatients()
+    {
+        $identity = $this->request->getAttribute('identity');
+        if (!$identity || $identity->role !== 'clinician') {
+            throw new \Cake\Http\Exception\ForbiddenException('Clinicians only.');
+        }
+
+        $query = $this->Users->find()
+            ->where([
+                'Users.role' => 'user',
+                'Users.clinician_id' => $identity->id,
+            ])
+            ->order(['Users.first_name' => 'ASC', 'Users.last_name' => 'ASC']);
+
+        $patients = $this->paginate($query);
+        $this->set(compact('patients'));
+        $this->viewBuilder()->setTemplate('assigned_patients');
+    }
+
 
 }

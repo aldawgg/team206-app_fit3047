@@ -33,6 +33,7 @@
         <div class="actions">
             <h4 class="actions-heading"><?= __('Actions') ?></h4>
             <div class="actions-links">
+                <?= $this->Html->link(__('View Assigned Patients'), ['action' => 'assignedPatients'], ['class' => 'btn']) ?>
                 <?= $this->Html->link(__('Edit User'), ['action' => 'edit', $user->id], ['class' => 'btn']) ?>
                 <?= $this->Form->postLink(
                     __('Delete User'),
@@ -47,7 +48,6 @@
 </div>
 
 <style>
-
     .container {
         display: flex;
         justify-content: center;
