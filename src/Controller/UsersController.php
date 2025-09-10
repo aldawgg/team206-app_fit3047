@@ -269,7 +269,7 @@ class UsersController extends AppController
      */
     public function clinicianDashboard($id = null)
     {
-
+        // for assigned patients
         $this->Authorization->authorize($this->Users->newEmptyEntity());
         $this->viewBuilder()->setLayout('clinician_dashboard');
 

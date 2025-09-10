@@ -29,7 +29,6 @@
                 <dd><?= $user->modified ? $user->modified->format('d/m/Y') : '' ?></dd>
             </dl>
         </div>
-
         <div class="actions">
             <h4 class="actions-heading"><?= __('Actions') ?></h4>
             <div class="actions-links">
