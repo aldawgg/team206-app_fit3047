@@ -49,6 +49,7 @@ class HealthReading extends Entity
         'chest_tightness' => true,
         'wheezing' => true,
         'trouble_breathing' => true,
+        'messages' => true,
         'created' => true,
         'modified' => true,
         'user_id' => true,

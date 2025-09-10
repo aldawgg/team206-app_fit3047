@@ -243,7 +243,7 @@ class UsersController extends AppController
     public function patientDashboard($id = null)
     {
         $this->Authorization->authorize($this->Users->newEmptyEntity());
-        $this->viewBuilder()->setLayout('admin_dashboard');
+        $this->viewBuilder()->setLayout('patient_dashboard');
         $user = $this->request->getAttribute('identity');
         $this->set(compact('user'));
     }
