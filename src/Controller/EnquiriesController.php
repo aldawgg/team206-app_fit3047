@@ -20,8 +20,8 @@ class EnquiriesController extends AppController
      */
     public function index()
     {
-        $query = $this->Enquiries->find()
-            ->contain(['Users']);
+        $query = $this->Enquiries->find('all')
+        ->contain(['Users']);
         $enquiries = $this->paginate($query);
 
         $this->set(compact('enquiries'));
@@ -54,7 +54,7 @@ class EnquiriesController extends AppController
             if ($user){
                 $enquiry->user_id = $user->id;
             }
-            
+
             if ($this->Enquiries->save($enquiry)) {
                 $this->Flash->success(__('The enquiry has been saved.'));
 
