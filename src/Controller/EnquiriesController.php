@@ -56,12 +56,13 @@ class EnquiriesController extends AppController
             }
 
             if ($this->Enquiries->save($enquiry)) {
-                $this->Flash->success(__('The enquiry has been saved.'));
+                $this->Flash->success(__('Enquiry has been sent successfully!'));
+                
 
                 // return $this->redirect(['action' => 'index']);
                 return $this->redirect($this->referer());
             }
-            $this->Flash->error(__('The enquiry could not be saved. Please, try again.'));
+            $this->Flash->error(__('The enquiry could not be sent. Please, try again.'));
         }
         $users = $this->Enquiries->Users->find('list', limit: 200)->all();
         $this->set(compact('enquiry', 'users'));

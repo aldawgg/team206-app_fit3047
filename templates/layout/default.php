@@ -20,6 +20,7 @@
         rel="stylesheet">
 
     <!-- Custom styles for this template-->
+    <?= $this->Html->css('cake.css') ?> 
     <?= $this->Html->css('sb-admin-2.min.css') ?>
 
     <?= $this->fetch('meta') ?>

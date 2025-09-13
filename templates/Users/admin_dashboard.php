@@ -10,23 +10,18 @@
 
         <div class="body">
             <dl>
-                <dt><?= __('Id') ?></dt>
-                <dd><?= h($user->id) ?></dd>
-
-                <dt><?= __('Email') ?></dt>
-                <dd><?= h($user->email) ?></dd>
-
                 <dt><?= __('First Name') ?></dt>
                 <dd><?= h($user->first_name) ?></dd>
 
                 <dt><?= __('Last Name') ?></dt>
                 <dd><?= h($user->last_name) ?></dd>
+                
+                <dt><?= __('Email') ?></dt>
+                <dd><?= h($user->email) ?></dd>
 
                 <dt><?= __('Created') ?></dt>
                 <dd><?= $user->created ? $user->created->format('d/m/Y') : '' ?></dd>
 
-                <dt><?= __('Modified') ?></dt>
-                <dd><?= $user->modified ? $user->modified->format('d/m/Y') : '' ?></dd>
             </dl>
         </div>
 

@@ -71,6 +71,7 @@ endif;
         <!-- Bootstrap icons-->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
         <!-- Core theme CSS (includes Bootstrap)-->
+        <?= $this->Html->css('cake.css') ?>
         <?= $this->Html->css('styles') ?>
         
     </head>
@@ -78,7 +79,6 @@ endif;
         <main class="flex-shrink-0">
             <!-- Navigation-->
             <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-                <h4>IS THIS DISPLAYED</h4>
                 <div class="container px-5">
                     <a class="navbar-brand fw-semibold" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'home'])?>">Zenith Telehealth</a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>

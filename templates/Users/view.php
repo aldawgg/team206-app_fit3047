@@ -20,7 +20,7 @@
 
                 <dt><?= __('Created') ?></dt>
                 <dd><?= $user->created ? $user->created->format('d/m/Y') : '' ?></dd>
-
+            <?php if ($user->role === 'user'): ?>
                 <dt><?= __('Assigned Clinician') ?></dt>
                 <dd>
                     <?php
@@ -49,6 +49,7 @@
                     echo h($label);
                     ?>
                 </dd>
+            <?php endif; ?>
             </dl>
         </div>
     </div>
