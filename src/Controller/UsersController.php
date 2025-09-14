@@ -94,7 +94,7 @@ class UsersController extends AppController
             if ($this->Users->save($user)) {
                 $this->Flash->success(__('The user has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect($this->referer());
             }
             $this->Flash->error(__('The user could not be saved. Please, try again.'));
         }
@@ -113,7 +113,8 @@ class UsersController extends AppController
         $this->request->allowMethod(['post', 'delete']);
         $user = $this->Users->get($id);
         if ($this->Users->delete($user)) {
-            $this->Flash->success(__('User has successfully been deleted.'));
+            $this->Flash->success(__('User has successfully been deleted.', [
+            ]));
         } else {
             $this->Flash->error(__('User could not be deleted. Please try again.'));
         }

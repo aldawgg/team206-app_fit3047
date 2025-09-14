@@ -21,9 +21,9 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
             <thead>
                 <tr>
                     <!-- <th><?= $this->Paginator->sort('id') ?></th> -->
-                    <th><?= $this->Paginator->sort('email') ?></th>
                     <th><?= $this->Paginator->sort('first_name') ?></th>
                     <th><?= $this->Paginator->sort('last_name') ?></th>
+                    <th><?= $this->Paginator->sort('email') ?></th>
                     <th><?= $this->Paginator->sort('created') ?></th>
                     <!-- <th><?= $this->Paginator->sort('modified') ?></th> -->
                     <th class="actions"><?= __('Actions') ?></th>
@@ -34,9 +34,9 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                 <?php foreach ($clinicians as $clinician): ?>
                 <tr>
                     <!-- <td><?= h($clinician->id) ?></td> -->
-                    <td><?= h($clinician->email) ?></td>
                     <td><?= h($clinician->first_name) ?></td>
                     <td><?= h($clinician->last_name) ?></td>
+                    <td><?= h($clinician->email) ?></td>
                     <td><?= h($clinician->created) ?></td>
                     <!-- <td><?= h($clinician->modified) ?></td> -->
                     <td class="actions">

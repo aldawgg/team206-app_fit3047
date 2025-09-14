@@ -14,12 +14,12 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
             <thead>
                 <tr>
-                    <th><?= $this->Paginator->sort('id') ?></th>
+                    <!-- <th><?= $this->Paginator->sort('id') ?></th> -->
                     <th><?= $this->Paginator->sort('email') ?></th>
                     <th><?= $this->Paginator->sort('body') ?></th>
                     <th><?= $this->Paginator->sort('full_name') ?></th>
-                    <th><?= $this->Paginator->sort('created') ?></th>
-                    <th><?= $this->Paginator->sort('modified') ?></th>
+                    <th><?= $this->Paginator->sort('sent') ?></th>
+                    <!-- <th><?= $this->Paginator->sort('modified') ?></th> -->
                     <th><?= $this->Paginator->sort( 'is_read') ?></th>
                     <th><?= $this->Paginator->sort('user_id') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
@@ -28,12 +28,12 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
             <tbody>
                 <?php foreach ($enquiries as $enquiry): ?>
                 <tr>
-                    <td><?= h($enquiry->id) ?></td>
+                    <!-- <td><?= h($enquiry->id) ?></td> -->
                     <td><?= h($enquiry->email) ?></td>
                     <td><?= h($enquiry->body) ?></td>
                     <td><?= h($enquiry->full_name) ?></td>
                     <td><?= h($enquiry->created) ?></td>
-                    <td><?= h($enquiry->modified) ?></td>
+                    <!-- <td><?= h($enquiry->modified) ?></td> -->
                     <td><?= h($enquiry->is_read ? __('Yes') : __('No')) ?></td>
                     <td><?= $enquiry->hasValue('user') ? $this->Html->link($enquiry->user->email, ['controller' => 'Users', 'action' => 'view', $enquiry->user->id]) : '' ?></td>
                     <td class="actions">
