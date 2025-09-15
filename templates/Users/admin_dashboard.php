@@ -15,7 +15,7 @@
 
                 <dt><?= __('Last Name') ?></dt>
                 <dd><?= h($user->last_name) ?></dd>
-                
+
                 <dt><?= __('Email') ?></dt>
                 <dd><?= h($user->email) ?></dd>
 
@@ -32,7 +32,7 @@
                 <?= $this->Form->postLink(
                     __('Delete User'),
                     ['action' => 'delete', $user->id],
-                    ['confirm' => __('Are you sure you want to delete # {0}?', $user->id), 'class' => 'btn danger']
+                    ['confirm' => __('Are you sure you want to delete this user?', $user->id), 'class' => 'btn danger']
                 ) ?>
                 <?= $this->Html->link(__('List Users'), ['action' => 'index'], ['class' => 'btn secondary']) ?>
                 <?= $this->Html->link(__('New User'), ['action' => 'add'], ['class' => 'btn secondary']) ?>

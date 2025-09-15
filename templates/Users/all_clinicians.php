@@ -47,7 +47,7 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                             ['action' => 'delete', $clinician->id],
                             [
                                 'method' => 'delete',
-                                'confirm' => __('Are you sure you want to delete # {0}?', $clinician->id),
+                                'confirm' => __('Are you sure you want to delete this user?', $clinician->id),
                             ]
                         ) ?>
                     </td>

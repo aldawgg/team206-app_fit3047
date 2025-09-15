@@ -21,11 +21,14 @@ class EnquiriesController extends AppController
      */
     public function index()
     {
-        $query = $this->Enquiries->find('all')
-        ->contain(['Users']);
-        $enquiries = $this->paginate($query);
+        $user = $this->request->getAttribute('identity');
+        if ($user->role === 'admin') {
+            $query = $this->Enquiries->find('all')
+            ->contain(['Users']);
+            $enquiries = $this->paginate($query);
 
-        $this->set(compact('enquiries'));
+            $this->set(compact('enquiries'));
+        }
     }
 
     /**

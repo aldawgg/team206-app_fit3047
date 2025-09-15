@@ -26,7 +26,6 @@ class UsersController extends AppController
     {
 
         parent::initialize();
-        $this->viewBuilder()->setLayout('patient_dashboard');
         $this->Authentication->allowUnauthenticated(['login']);
         $this->Authorization->skipAuthorization();
     }
@@ -72,7 +71,7 @@ class UsersController extends AppController
             if ($this->Users->save($user)) {
                 $this->Flash->success(__('The user has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect($this->referer());
             }
             $this->Flash->error(__('The user could not be saved. Please, try again.'));
         }
@@ -145,7 +144,7 @@ class UsersController extends AppController
             $token = (string)($this->request->getData('g-recaptcha-response') ?? '');
             if (!$this->verifyRecaptcha($token)) {
                 $this->Flash->error('Captcha verification failed. Please try again.');
-                return;
+                $this->Authentication->logout();
             }
         }
 
@@ -209,22 +208,22 @@ class UsersController extends AppController
     /**
      * Sets the view option for user and admins to use their respective dashboards (Global)
      */
-    public function beforeRender(\Cake\Event\EventInterface $event)
-    {
-        parent::beforeRender($event);
+    // public function beforeRender(\Cake\Event\EventInterface $event)
+    // {
+    //     parent::beforeRender($event);
 
-        $user = $this->request->getAttribute('identity');
-        if ($user) {
-            if ($user->role === 'admin') {
-                $this->viewBuilder()->setLayout('admin_dashboard');
-            }
-            else if ($user->role === 'clinician') {
-                $this->viewBuilder()->setLayout('clinician_dashboard');
-            } else {
-                $this->viewBuilder()->setLayout('patient_dashboard');
-            }
-        }
-    }
+    //     $user = $this->request->getAttribute('identity');
+    //     if ($user) {
+    //         if ($user->role === 'admin') {
+    //             $this->viewBuilder()->setLayout('admin_dashboard');
+    //         }
+    //         else if ($user->role === 'clinician') {
+    //             $this->viewBuilder()->setLayout('clinician_dashboard');
+    //         } else {
+    //             $this->viewBuilder()->setLayout('patient_dashboard');
+    //         }
+    //     }
+    // }
 
     /**
      * Method to show enquiry related to the user
@@ -326,6 +325,9 @@ class UsersController extends AppController
         $this->set(compact('users'));
     }
 
+    /**
+     * This method allows an admin to assign a clinician to a patient
+     */
     public function assign(string $id)
     {
        // admin onlt

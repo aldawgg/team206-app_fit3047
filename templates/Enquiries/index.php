@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @var \App\View\AppView $this
  * @var iterable<\App\Model\Entity\Enquiry> $enquiries
@@ -20,34 +21,34 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                     <th><?= $this->Paginator->sort('full_name') ?></th>
                     <th><?= $this->Paginator->sort('sent') ?></th>
                     <!-- <th><?= $this->Paginator->sort('modified') ?></th> -->
-                    <th><?= $this->Paginator->sort( 'is_read') ?></th>
+                    <th><?= $this->Paginator->sort('is_read') ?></th>
                     <th><?= $this->Paginator->sort('user_id') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
             <tbody>
                 <?php foreach ($enquiries as $enquiry): ?>
-                <tr>
-                    <!-- <td><?= h($enquiry->id) ?></td> -->
-                    <td><?= h($enquiry->email) ?></td>
-                    <td><?= h($enquiry->body) ?></td>
-                    <td><?= h($enquiry->full_name) ?></td>
-                    <td><?= h($enquiry->created) ?></td>
-                    <!-- <td><?= h($enquiry->modified) ?></td> -->
-                    <td><?= h($enquiry->is_read ? __('Yes') : __('No')) ?></td>
-                    <td><?= $enquiry->hasValue('user') ? $this->Html->link($enquiry->user->email, ['controller' => 'Users', 'action' => 'view', $enquiry->user->id]) : '' ?></td>
-                    <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $enquiry->id]) ?>
-                        <?= $this->Form->postLink(
-                            __('Delete'),
-                            ['action' => 'delete', $enquiry->id],
-                            [
-                                'method' => 'delete',
-                                'confirm' => __('Are you sure you want to delete # {0}?', $enquiry->id),
-                            ]
-                        ) ?>
-                    </td>
-                </tr>
+                    <tr>
+                        <!-- <td><?= h($enquiry->id) ?></td> -->
+                        <td><?= h($enquiry->email) ?></td>
+                        <td><?= h($enquiry->body) ?></td>
+                        <td><?= h($enquiry->full_name) ?></td>
+                        <td><?= h($enquiry->created) ?></td>
+                        <!-- <td><?= h($enquiry->modified) ?></td> -->
+                        <td><?= h($enquiry->is_read ? __('Yes') : __('No')) ?></td>
+                        <td><?= $enquiry->hasValue('user') ? $this->Html->link($enquiry->user->email, ['controller' => 'Users', 'action' => 'view', $enquiry->user->id]) : '' ?></td>
+                        <td class="actions">
+                            <?= $this->Html->link(__('View'), ['action' => 'view', $enquiry->id]) ?>
+                            <?= $this->Form->postLink(
+                                __('Delete'),
+                                ['action' => 'delete', $enquiry->id],
+                                [
+                                    'method' => 'delete',
+                                    'confirm' => __('Are you sure you want to delete # {0}?', $enquiry->id),
+                                ]
+                            ) ?>
+                        </td>
+                    </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>

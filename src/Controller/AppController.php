@@ -60,27 +60,26 @@ class AppController extends Controller
         $this->Authentication->addUnauthenticatedActions(['index', 'view']);
     }
 
-    // public function beforeRender(\Cake\Event\EventInterface $event)
-    // {
-    //     parent::beforeRender($event);
+    public function beforeRender(\Cake\Event\EventInterface $event)
+    {
+        parent::beforeRender($event);
         
-    //     $user = $this->request->getAttribute('identity');
-    //     if ($user) {
+        $user = $this->request->getAttribute('identity');
+        if ($user) {
 
-    //         $this->set(compact('user'));
+            $this->set('authUser', $user);
 
-    //         if ($user->role === 'admin') {
-    //             $this->viewBuilder()->setLayout('admin_dashboard');
-    //         } else if ($user->role === 'clinician') {
-    //             $this->viewBuilder()->setLayout('clinician_dashboard');
-    //         }
-    //         else {
-    //             $this->viewBuilder()->setLayout('patient_dashboard');
-    //         }
-    //     }
+            if ($user->role === 'admin') {
+                $this->viewBuilder()->setLayout('admin_dashboard');
+            } else if ($user->role === 'clinician') {
+                $this->viewBuilder()->setLayout('clinician_dashboard');
+            } else if ($user->role === 'user') {
+                $this->viewBuilder()->setLayout('patient_dashboard');
+            }
+        }
 
-    //     else {
-    //         $this->viewBuilder()->setLayout('landing_page');
-    //     }
-    // }
+        else {
+            $this->viewBuilder()->setLayout('landing_page');
+        }
+    }
 }
