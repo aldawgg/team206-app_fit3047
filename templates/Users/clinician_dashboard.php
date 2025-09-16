@@ -1,137 +1,86 @@
 <?php
 /**
  * @var \App\View\AppView $this
- * @var \App\Model\Entity\User $user
+ * @var \App\Model\Entity\User $user|null
  */
+
+// Fallback to the logged-in identity if $user wasn't passed in
+if (!isset($user) || $user === null) {
+    $identity = $this->request->getAttribute('identity');
+    if ($identity && method_exists($identity, 'getOriginalData')) {
+        $user = $identity->getOriginalData();
+    } else {
+        $user = $identity; // works if identity is already an entity/array-access
+    }
+}
+
+$displayName = trim(($user->first_name ?? '') . ' ' . ($user->last_name ?? ''));
+if ($displayName === '') {
+    $displayName = $user->email ?? 'Clinician';
+}
 ?>
-<div class="container">
-    <div class="account">
-        <h2 class="heading"><?= __('Account Details') ?></h2>
 
-        <div class="body">
-            <dl>
-                <dt><?= __('Id') ?></dt>
-                <dd><?= h($user->id) ?></dd>
 
-                <dt><?= __('Email') ?></dt>
-                <dd><?= h($user->email) ?></dd>
+<div class="alert alert-success border-0 shadow-sm py-4 px-4 mb-4 text-center">
+    <h1 class="h2 mb-0 text-success font-weight-bold">
+        Hello <?= h($displayName) ?>, welcome to Zenith TeleHealth!
+    </h1>
+</div>
 
-                <dt><?= __('First Name') ?></dt>
-                <dd><?= h($user->first_name) ?></dd>
-
-                <dt><?= __('Last Name') ?></dt>
-                <dd><?= h($user->last_name) ?></dd>
-
-                <dt><?= __('Created') ?></dt>
-                <dd><?= $user->created ? $user->created->format('d/m/Y') : '' ?></dd>
-
-                <dt><?= __('Modified') ?></dt>
-                <dd><?= $user->modified ? $user->modified->format('d/m/Y') : '' ?></dd>
-            </dl>
+<!-- Cards -->
+<div class="row">
+    <!-- Manage User -->
+    <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-0 shadow h-100 text-center">
+            <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width:4.5rem;height:4.5rem;">
+                    <i class="fas fa-user-cog fa-lg"></i>
+                </div>
+                <h3 class="h4 text-dark mb-2">Manage User</h3>
+                <p class="mb-3 text-muted">Update your profile, password, and preferences.</p>
+                <a class="stretched-link btn btn-success"
+                   href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'edit', $user->id]) ?>"
+                   aria-label="Manage your user settings">
+                    Open
+                </a>
+            </div>
         </div>
-        <div class="actions">
-            <h4 class="actions-heading"><?= __('Actions') ?></h4>
-            <div class="actions-links">
-                <?= $this->Html->link(__('View Assigned Patients'), ['action' => 'assignedPatients'], ['class' => 'btn']) ?>
-                <?= $this->Html->link(__('Edit User'), ['action' => 'edit', $user->id], ['class' => 'btn']) ?>
-                <?= $this->Form->postLink(
-                    __('Delete User'),
-                    ['action' => 'delete', $user->id],
-                    ['confirm' => __('Are you sure you want to delete # {0}?', $user->id), 'class' => 'btn danger']
-                ) ?>
-                <?= $this->Html->link(__('List Users'), ['action' => 'index'], ['class' => 'btn secondary']) ?>
-                <?= $this->Html->link(__('New User'), ['action' => 'add'], ['class' => 'btn secondary']) ?>
+    </div>
+
+    <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-0 shadow h-100 text-center">
+            <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width:4.5rem;height:4.5rem;">
+                    <i class="fas fa-users fa-lg"></i>
+                </div>
+                <h3 class="h4 text-dark mb-2">Assigned Patients</h3>
+                <p class="mb-3 text-muted">View and manage patients assigned to your care.</p>
+                <a class="stretched-link btn btn-success"
+                   href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'assignedPatients']) ?>"
+                   aria-label="View assigned patients">
+                    Open
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-0 shadow h-100 text-center">
+            <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width:4.5rem;height:4.5rem;">
+                    <i class="fas fa-envelope fa-lg"></i>
+                </div>
+                <h3 class="h4 text-dark mb-2">View Enquiries</h3>
+                <p class="mb-3 text-muted">Review enquiries relevant to your account.</p>
+                <a class="stretched-link btn btn-success"
+                   href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'showEnquiry']) ?>"
+                   aria-label="View enquiries">
+                    Open
+                </a>
             </div>
         </div>
     </div>
 </div>
-
-<style>
-    .container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: #f3f4f6;
-        margin: 0;
-        padding: 2rem 1rem;
-    }
-
-    .account {
-        background: #fff;
-        padding: 2rem;
-        border-radius: 10px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        width: 400px;
-        font-family: "Segoe UI", sans-serif;
-        text-align: center;
-    }
-
-    .heading {
-        margin: 0 0 1rem 0;
-        font-size: 1.6rem;
-        font-weight: 500;
-        color: #333;
-        text-align: center;
-    }
-
-    .body {
-        margin-top: 1.4rem;
-        text-align: left;
-    }
-
-    .body dt {
-        font-weight: bold;
-        color: #333;
-        margin-top: 0.5rem;
-    }
-
-    .body dd {
-        margin: 0 0 0.3rem 0;
-        padding: 0 0 0.3rem 0;
-        color: #333;
-    }
-
-    .actions {
-        margin-top: 1.5rem;
-        text-align: left;
-        border-top: 1px solid #eee;
-        padding-top: 1rem;
-    }
-
-    .actions-heading {
-        margin: 0 0 0.75rem 0;
-        font-size: 1rem;
-        font-weight: 600;
-        color: #333;
-    }
-
-    .actions-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
-
-    .btn {
-        display: inline-block;
-        text-decoration: none;
-        background: #2563eb; /* primary */
-        color: #fff !important;
-        padding: 0.45rem 0.8rem;
-        border-radius: 8px;
-        font-size: 0.9rem;
-        transition: transform 0.06s ease, box-shadow 0.06s ease;
-    }
-
-    .btn:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
-    }
-
-    .btn.secondary {
-        background: #6b7280; /* gray */
-    }
-
-    .btn.danger {
-        background: #dc2626; /* red */
-    }
-</style>
