@@ -84,6 +84,13 @@
             </li>
 
             <li class="nav-item">
+                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'index'])?>">
+                    <i class="bi bi-inbox-fill"></i>
+                    <span>View Enquiries</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
                 <?php if (isset($authUser) && $authUser->role === 'admin'): ?>
                     <a class="nav-link collapsed" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'add']) ?>">
                         <i class="fas fa-user-plus"></i>

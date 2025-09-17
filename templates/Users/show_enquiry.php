@@ -63,7 +63,9 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
     </div>
     <script>
         $(document).ready(function() {
-            $('#dataTable').DataTable();
-        });
+            $('#dataTable').DataTable({
+                scrollX: true,
+                autoWidth: false
+            });
     </script>
 </div>

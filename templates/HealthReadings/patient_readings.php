@@ -16,6 +16,7 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
         <h1 class="h3 mb-0 text-gray-800"><?= __('My Health Readings') ?></h1>
         <a href="<?= $this->Url->build([ 'controller' => 'HealthReadings', 'action' => 'add'])?>" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i
                 class="fas fa-plus fa-sm text-white-50"></i> New Health Reading</a>
+
     </div>
     <div class="table-responsive">
         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
@@ -78,7 +79,10 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
     </div>
     <script>
         $(document).ready(function() {
-            $('#dataTable').DataTable();
+            $('#dataTable').DataTable({
+                scrollX: true,
+                autoWidth: false
+            });
         });
     </script>
 </div>

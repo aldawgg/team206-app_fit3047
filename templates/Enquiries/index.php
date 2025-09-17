@@ -9,8 +9,9 @@ echo $this->Html->script('/vendor/datatables/jquery.dataTables.min.js', ['block'
 echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['block' => true]);
 ?>
 <div class="enquiries index content">
-    <?= $this->Html->link(__('New Enquiry'), ['action' => 'add'], ['class' => 'button float-right']) ?>
-    <h3><?= __('Enquiries') ?></h3>
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800"><?= __('Enquiries') ?></h1>
+    </div>
     <div class="table-responsive">
         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
             <thead>
@@ -38,15 +39,24 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                         <td><?= h($enquiry->is_read ? __('Yes') : __('No')) ?></td>
                         <td><?= $enquiry->hasValue('user') ? $this->Html->link($enquiry->user->email, ['controller' => 'Users', 'action' => 'view', $enquiry->user->id]) : '' ?></td>
                         <td class="actions">
-                            <?= $this->Html->link(__('View'), ['action' => 'view', $enquiry->id]) ?>
+                            <?= $this->Html->link(
+                                '<i class="bi bi-eye"></i>',
+                                ['action' => 'view', $enquiry->id],
+                                [
+                                    'escape' => false,
+                                ]
+                            )?>
+
                             <?= $this->Form->postLink(
-                                __('Delete'),
+                                '<i class="bi bi-trash"></i>',
                                 ['action' => 'delete', $enquiry->id],
                                 [
                                     'method' => 'delete',
-                                    'confirm' => __('Are you sure you want to delete # {0}?', $enquiry->id),
+                                    'escape' => false,
+                                    'confirm' => __('Are you sure you want to delete this enquiry?', $enquiry->id),
                                 ]
                             ) ?>
+
                         </td>
                     </tr>
                 <?php endforeach; ?>
