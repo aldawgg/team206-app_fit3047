@@ -48,7 +48,7 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                         <?= $this->Html->link(
                             __('Assign'),
                             ['action' => 'assign', $user->id],
-                            ['class' => 'btn btn-sm btn-primary shadow-sm', 'escapeTitle' => false]
+                            ['class' => 'btn btn-sm btn-outline-primary shadow-sm', 'escapeTitle' => false]
                         ) ?>
 
                     </td>

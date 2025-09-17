@@ -54,7 +54,6 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                     <td><?= h($healthReading->created) ?></td>
                     <td><?= h($healthReading->modified) ?></td>
                     <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $healthReading->id]) ?>
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $healthReading->id]) ?>
                         <?= $this->Form->postLink(
                             __('Delete'),
