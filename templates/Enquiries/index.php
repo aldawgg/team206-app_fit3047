@@ -22,21 +22,33 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                     <th><?= $this->Paginator->sort('full_name') ?></th>
                     <th><?= $this->Paginator->sort('sent') ?></th>
                     <!-- <th><?= $this->Paginator->sort('modified') ?></th> -->
-                    <th><?= $this->Paginator->sort('is_read') ?></th>
+                    <th><?= $this->Paginator->sort(__('Read')) ?></th>
                     <th><?= $this->Paginator->sort('user_id') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
             <tbody>
                 <?php foreach ($enquiries as $enquiry): ?>
-                    <tr>
+                    <tr class="<?= $enquiry->is_read ? 'read' : 'unread' ?>">
                         <!-- <td><?= h($enquiry->id) ?></td> -->
                         <td><?= h($enquiry->email) ?></td>
                         <td><?= h($enquiry->body) ?></td>
                         <td><?= h($enquiry->full_name) ?></td>
                         <td><?= h($enquiry->created) ?></td>
                         <!-- <td><?= h($enquiry->modified) ?></td> -->
-                        <td><?= h($enquiry->is_read ? __('Yes') : __('No')) ?></td>
+                        <td>
+                            <?= $this->Form->create(null, [
+                                'url' => ['action' => 'toggleRead', $enquiry->id],
+                                'type' => 'post',
+                            ])
+                            ?>
+                            <?= $this->Form->checkbox('is_read', [
+                                'checked' => $enquiry->is_read,
+                                'onchange' => 'this.form.submit();'
+                            ])
+                            ?>
+                            <?= $this->Form->end() ?>
+                        </td>
                         <td><?= $enquiry->hasValue('user') ? $this->Html->link($enquiry->user->email, ['controller' => 'Users', 'action' => 'view', $enquiry->user->id]) : '' ?></td>
                         <td class="actions">
                             <?= $this->Html->link(
@@ -53,7 +65,7 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                                 [
                                     'method' => 'delete',
                                     'escape' => false,
-                                    'confirm' => __('Are you sure you want to delete this enquiry?', $enquiry->id),
+                                    'confirm' => __('Are you sure you want to delete this user?', $enquiry->id),
                                 ]
                             ) ?>
 
@@ -69,3 +81,9 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
         });
     </script>
 </div>
+<style>
+tr.read {
+background-color: #f1f1f1;
+color: #6c757d;
+}
+</style>

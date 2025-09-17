@@ -4,53 +4,62 @@
  * @var \App\Model\Entity\Enquiry $enquiry
  */
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('Edit Enquiry'), ['action' => 'edit', $enquiry->id], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete Enquiry'), ['action' => 'delete', $enquiry->id], ['confirm' => __('Are you sure you want to delete # {0}?', $enquiry->id), 'class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('List Enquiries'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('New Enquiry'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
+<div class="card shadow mb-4">
+
+    <div class="card-header py-3 d-flex align-items-center justify-content-between">
+        <div>
+            <!-- Buttons -->
+            <?= $this->Html->link(
+                '<i class="bi bi-arrow-left"></i>',
+                ['action' => 'index'],
+                ['class' => 'btn btn-light btn-sm mr-2', 'escape' => false, 'title' => 'Back']
+            ) ?>
+
+            <?= $this->Form->postLink(
+                '<i class="bi bi-trash"></i>',
+                ['action' => 'delete', $enquiry->id],
+                [
+                    'class' => 'btn btn-light btn-sm mr-2',
+                    'escape' => false,
+                    'title' => 'Delete',
+                    'confirm' => 'Are you sure you want to delete this enquiry?'
+                ]
+            ) ?>
+
+
         </div>
-    </aside>
-    <div class="column column-80">
-        <div class="enquiries view content">
-            <h3><?= h($enquiry->email) ?></h3>
-            <table>
-                <tr>
-                    <th><?= __('Id') ?></th>
-                    <td><?= h($enquiry->id) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Email') ?></th>
-                    <td><?= h($enquiry->email) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Body') ?></th>
-                    <td><?= h($enquiry->body) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Full Name') ?></th>
-                    <td><?= h($enquiry->full_name) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('User') ?></th>
-                    <td><?= $enquiry->hasValue('user') ? $this->Html->link($enquiry->user->email, ['controller' => 'Users', 'action' => 'view', $enquiry->user->id]) : '' ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Created') ?></th>
-                    <td><?= h($enquiry->created) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Modified') ?></th>
-                    <td><?= h($enquiry->modified) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Is Read') ?></th>
-                    <td><?= $enquiry->is_read ? __('Yes') : __('No'); ?></td>
-                </tr>
-            </table>
+        <span class="text-muted small">
+            <?= h($enquiry->created) ?>
+        </span>
+    </div>
+    <div class="card-body">
+        <!-- User info -->
+        <div class="d-flex align-items-center mb-5">
+
+            <div>
+                <h6 class="mb-0"><?= h($enquiry->full_name) ?></h6>
+                <small class="text-muted"><?= h($enquiry->email) ?></small>
+            </div>
+        </div>
+
+        <!-- Message -->
+        <div class="border rounded p-3" style="min-height:150px;">
+            <?= nl2br(h($enquiry->body)) ?>
+        </div>
+
+        <!-- Status and User(if exist) -->
+        <div class="mt-4">
+            <span class="badge badge-<?= $enquiry->is_read ? 'success' : 'secondary' ?>">
+                <?= $enquiry->is_read ? 'Read' : 'Unread' ?>
+            </span>
+            <?php if ($enquiry->hasValue('user')): ?>
+                <span class="ml-3 text-muted small">
+                    Assigned to: <?= $this->Html->link(
+                        $enquiry->user->email,
+                        ['controller' => 'Users', 'action' => 'view', $enquiry->user->id]
+                    ) ?>
+                </span>
+            <?php endif; ?>
         </div>
     </div>
 </div>
