@@ -41,6 +41,12 @@ class EnquiriesController extends AppController
     public function view($id = null)
     {
         $enquiry = $this->Enquiries->get($id, contain: ['Users']);
+
+        if (!$enquiry->is_read) {
+            $enquiry->is_read = true;
+            $this->Enquiries->save($enquiry);
+        }
+
         $this->set(compact('enquiry'));
     }
 
@@ -57,7 +63,7 @@ class EnquiriesController extends AppController
             if (!$this->verifyRecaptcha($token)) {
                 $this->Flash->error('Captcha verification failed. Please try again.');
                 return;
-            } 
+            }
             $enquiry = $this->Enquiries->patchEntity($enquiry, $this->request->getData());
             $user = $this->request->getAttribute('identity');
             if ($user){
@@ -169,5 +175,21 @@ class EnquiriesController extends AppController
 
         $json = $response->getJson();
         return !empty($json['success']);
+    }
+
+    public function toggleRead($id = null)
+    {
+        $enquiry = $this->Enquiries->get($id, contain: ['Users']);
+
+        if (!$enquiry->is_read) {
+            $enquiry->is_read = true;
+            $this->Enquiries->save($enquiry);
+        }
+            else{
+                $enquiry->is_read = false;
+                $this->Enquiries->save($enquiry);
+            }
+
+        return $this->redirect(['action' => 'index']);
     }
 }
