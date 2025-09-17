@@ -258,9 +258,10 @@ class UsersController extends AppController
         if ($user->role !== 'admin') {
             $this->Flash->error('You are not authorized to access this page');
             return $this->redirect($this->referer());
-        } else {
-            $this->set(compact('user'));
         }
+
+        $totalUsers = $this->Users->find()->count();
+        $this->set(compact('user', 'totalUsers'));
     }
 
     /**
@@ -276,7 +277,6 @@ class UsersController extends AppController
         if (!$identity || $identity->role !== 'clinician') {
             throw new \Cake\Http\Exception\ForbiddenException('Clinicians only.');
         }
-
 
         $userForView = method_exists($identity, 'getOriginalData') ? $identity->getOriginalData() : $identity;
         $this->set('user', $userForView);

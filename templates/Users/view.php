@@ -39,7 +39,7 @@ if (!empty($user->clinician)) {
 
 
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        <h1 class="h3 mb-0 text-gray-800"><?= __('Welcome To Zenith Telehealth') ?></h1>
+        <h1 class="h3 mb-0 text-gray-800"><?= __('Account Details') ?></h1>
     </div>
 
 
@@ -169,5 +169,4 @@ if (!empty($user->clinician)) {
             </div>
         </div>
     </div>
-
 </div>
