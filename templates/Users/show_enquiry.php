@@ -10,13 +10,16 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
 ?>
 
 <div class="enquiries index content">
-    <h4><?= __('My Enquiries') ?></h4>
-    <?php if (!empty($enquiries)) : ?>
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800"><?= __('My Enquiries') ?></h1>
+        <a href="<?= $this->Url->build([ 'controller' => 'enquiries', 'action' => 'add'])?>" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i
+                class="fas fa-plus fa-sm text-white-50"></i> New Enquiry</a>
+    </div>
     <div class="table-responsive">
         <table  class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
             <thead>
             <tr>
-                <th><?= __('Email') ?></th>
+
                 <th><?= __('Body') ?></th>
                 <th><?= __('Sent') ?></th>
                 <th class="actions"><?= __('Actions') ?></th>
@@ -25,18 +28,31 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
             <tbody>
             <?php foreach ($enquiries as $enquiry) : ?>
             <tr>
-                <td><?= h($enquiry->email) ?></td>
+
                 <td><?= h($enquiry->body) ?></td>
                 <td><?= h($enquiry->created) ?></td>
                 <td class="actions">
-                    <?= $this->Html->link(__('View'), ['controller' => 'Enquiries', 'action' => 'view', $enquiry->id]) ?>
-                    <?= $this->Html->link(__('Edit'), ['controller' => 'Enquiries', 'action' => 'edit', $enquiry->id]) ?>
+                    <?= $this->Html->link(
+                        '<i class="bi bi-eye"></i>',
+                        ['controller' => 'enquiries' ,  'action' => 'view', $enquiry->id],
+                        [
+                            'escape' => false,
+                        ]
+                    )?>
+                    <?= $this->Html->link(
+                        '<i class="bi bi-pencil-square"></i>',
+                        ['controller' => 'enquiries' , 'action' => 'edit', $enquiry->id],
+                        [
+                            'escape' => false,
+                        ]
+                    ) ?>
                     <?= $this->Form->postLink(
-                        __('Delete'),
-                        ['controller' => 'Enquiries', 'action' => 'delete', $enquiry->id],
+                        '<i class="bi bi-trash"></i>',
+                        ['controller' => 'enquiries' , 'action' => 'delete', $enquiry->id],
                         [
                             'method' => 'delete',
-                            'confirm' => __('Are you sure you want to delete # {0}?', $enquiry->id),
+                            'escape' => false,
+                            'confirm' => __('Are you sure you want to delete this user?', $enquiry->id),
                         ]
                     ) ?>
                 </td>
@@ -45,9 +61,6 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
             </tbody>
         </table>
     </div>
-    <?php else: ?>
-        <p>No enquiries found</p>
-    <?php endif; ?>
     <script>
         $(document).ready(function() {
             $('#dataTable').DataTable();

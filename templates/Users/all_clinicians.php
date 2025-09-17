@@ -40,13 +40,26 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                     <td><?= h($clinician->created) ?></td>
                     <!-- <td><?= h($clinician->modified) ?></td> -->
                     <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $clinician->id]) ?>
-                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $clinician->id]) ?>
+                        <?= $this->Html->link(
+                            '<i class="bi bi-eye"></i>',
+                            ['action' => 'view', $clinician->id],
+                            [
+                                'escape' => false,
+                            ]
+                        )?>
+                        <?= $this->Html->link(
+                            '<i class="bi bi-pencil-square"></i>',
+                            ['action' => 'edit', $clinician->id],
+                            [
+                                'escape' => false,
+                            ]
+                        ) ?>
                         <?= $this->Form->postLink(
-                            __('Delete'),
+                            '<i class="bi bi-trash"></i>',
                             ['action' => 'delete', $clinician->id],
                             [
                                 'method' => 'delete',
+                                'escape' => false,
                                 'confirm' => __('Are you sure you want to delete this user?', $clinician->id),
                             ]
                         ) ?>

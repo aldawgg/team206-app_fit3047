@@ -35,20 +35,33 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                     <td><?= h($user->email) ?></td>
                     <td><?= h($user->created) ?></td>
                     <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $user->id]) ?>
-                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $user->id]) ?>
+                        <?= $this->Html->link(
+                            '<i class="bi bi-eye"></i>',
+                            ['action' => 'view', $user->id],
+                            [
+                                'escape' => false,
+                            ]
+                        )?>
+                        <?= $this->Html->link(
+                            '<i class="bi bi-pencil-square"></i>',
+                            ['action' => 'edit', $user->id],
+                            [
+                                'escape' => false,
+                            ]
+                        ) ?>
                         <?= $this->Form->postLink(
-                            __('Delete'),
+                            '<i class="bi bi-trash"></i>',
                             ['action' => 'delete', $user->id],
                             [
                                 'method' => 'delete',
+                                'escape' => false,
                                 'confirm' => __('Are you sure you want to delete this user?', $user->id),
                             ]
                         ) ?>
                         <?= $this->Html->link(
                             __('Assign'),
                             ['action' => 'assign', $user->id],
-                            ['class' => 'btn btn-sm btn-outline-primary shadow-sm', 'escapeTitle' => false]
+                            ['class' => 'btn btn-sm btn-outline-success shadow-sm', 'escapeTitle' => false]
                         ) ?>
 
                     </td>
