@@ -3,7 +3,9 @@
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\User $user
  */
+// patient view (view from other user types)
 ?>
+
 <div class="container-fluid d-flex justify-content-center align-items-start">
     <div class="account">
         <h2 class="heading">Account Details</h2>
