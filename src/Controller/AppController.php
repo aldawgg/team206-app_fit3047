@@ -81,5 +81,7 @@ class AppController extends Controller
         else {
             $this->viewBuilder()->setLayout('landing_page');
         }
+        
     }
+    
 }
