@@ -128,7 +128,7 @@ if ($displayName === '') {
 
                 <div class="card-body p-20">
                     <td>
-                        <?= $this->Html->link(__('Assign'), ['controller' => 'Users', 'action' => 'allPatients'], ['class' => 'btn btn-sm btn-secondary']) ?>
+                        <?= $this->Html->link(__('Assign'), ['controller' => 'Users', 'action' => 'allPatients'], ['class' => 'btn btn-sm btn-success']) ?>
                     </td>
                 </div>
             </div>
