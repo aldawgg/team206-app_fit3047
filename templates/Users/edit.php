@@ -72,14 +72,14 @@
                 <?= $this->Form->button(__('Save Changes'), ['class' => 'btn btn-primary mr-2']) ?>
                 <?= $this->Html->link(
                     __('Cancel'),
-                    ['action' => 'view', $user->id],
+                    $this->request->referer(),
                     ['class' => 'btn btn-light border mr-auto']
                 ) ?>
                 <?= $this->Form->postLink(
                     __('Delete'),
                     ['action' => 'delete', $user->id],
                     [
-                        'confirm' => __('Are you sure you want to delete # {0}?', $user->id),
+                        'confirm' => __('Are you sure you want to delete this user?', $user->id),
                         'class' => 'btn btn-danger'
                     ]
                 ) ?>
