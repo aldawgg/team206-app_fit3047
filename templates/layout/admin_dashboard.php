@@ -235,7 +235,8 @@
 
     <!-- Custom scripts for all pages-->
     <?= $this->Html->script("/js/sb-admin-2.min.js") ?>
-    <!-- <script src="js/sb-admin-2.min.js"></script> -->
+    
+    <?= $this->Html->script("/js/password-strength.js") ?>
 
     <?= $this->fetch('script') ?>
 </body>
