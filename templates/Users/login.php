@@ -38,5 +38,9 @@ $siteKey = (string)(Configure::read('Security.recaptcha.site') ?? '');
         <div class="g-recaptcha mb-3" data-sitekey="<?= h($siteKey) ?>"></div>
       <? endif; ?>
     <?= $this->Form->button(__('Login'), ['class' => 'btn btn-primary w-100 mb-3']) ?>
+    <p class="mb-3 d-flex justify-content-end">
+    <?= $this->Html->link('Forgot Password', ['controller' => 'Users', 'action' => 'forgotPassword']) ?>
+    </p>
+
     <?= $this->Form->end() ?>
 </div>

@@ -7,6 +7,7 @@ namespace App\Controller;
 use Cake\Core\Configure;
 use Cake\Http\Client;
 use Cake\Event\EventInterface;
+use Cake\Mailer\Mailer;
 
 /**
  * Users Controller
@@ -181,6 +182,40 @@ class UsersController extends AppController
             $this->Authentication->logout();
 
             return $this->redirect(['controller' => 'Pages', 'action' => 'display']);
+        }
+    }
+
+    public function forgotPassword() {
+        $this->Authorization->skipAuthorization();
+        if ($this->request->is('post')) {
+            $user = $this->Users->findByEmail($this->request->getData('email'))->first();
+            if ($user) {
+                if($this->Users->save($user)){
+                    $mailer = new Mailer('default');
+                    $mailer->setSender('zenith.telehealth@email.com');
+
+                    $mailer
+                        ->setEmailFormat('both')
+                        ->setTo($user->email)
+                        ->setSubject('Reset your password');  
+                    
+                    $mailer
+                        ->viewBuilder()
+                        ->setTemplate('reset_password');
+                    
+                    if (!$mailer->deliver()) {
+                        $this->Flash->error('Error encountered with email verification. Please try again. ');
+
+                        return $this->render(); 
+                    }
+                }
+                $this->Flash->success('A verification message has been sent to your email.');
+                return $this->redirect(['action' => 'login']);
+            }
+
+            if (!$user) {
+                $this->Flash->error('Email not found');
+            }
         }
     }
     private function verifyRecaptcha(string $token): bool
