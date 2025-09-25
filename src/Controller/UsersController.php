@@ -154,7 +154,7 @@ class UsersController extends AppController
         if ($this->request->is('post') && $result->isValid()) {
             $user = $this->request->getAttribute('identity');
             if ($user && $user->role === 'user') {
-                $target = ['controller' => 'Users', 'action' => 'view', $user->id];
+                $target = ['controller' => 'Users', 'action' => 'patientDashboard', $user->id];
             }
 
             if ($user && $user->role === 'admin') {
@@ -197,16 +197,16 @@ class UsersController extends AppController
                     $mailer
                         ->setEmailFormat('both')
                         ->setTo($user->email)
-                        ->setSubject('Reset your password');  
-                    
+                        ->setSubject('Reset your password');
+
                     $mailer
                         ->viewBuilder()
                         ->setTemplate('reset_password');
-                    
+
                     if (!$mailer->deliver()) {
                         $this->Flash->error('Error encountered with email verification. Please try again. ');
 
-                        return $this->render(); 
+                        return $this->render();
                     }
                 }
                 $this->Flash->success('A verification message has been sent to your email.');
