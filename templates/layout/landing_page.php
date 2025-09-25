@@ -71,6 +71,7 @@ endif;
         <!-- Bootstrap icons-->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
         <!-- Core theme CSS (includes Bootstrap)-->
+        <?= $this->Html->css('cake.css') ?>
         <?= $this->Html->css('styles') ?>
         
     </head>
@@ -78,15 +79,30 @@ endif;
         <main class="flex-shrink-0">
             <!-- Navigation-->
             <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-                <h4>IS THIS DISPLAYED</h4>
                 <div class="container px-5">
                     <a class="navbar-brand fw-semibold" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'home'])?>">Zenith Telehealth</a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-3">
                             <li class="nav-item"><a class="nav-link" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display'])?>">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'about'])?>">About</a></li>
                             <li class="nav-item"><a class="nav-link" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'add'])?>">Contact Us</a></li>
+                                                        <?php if ($this->request->getAttribute('identity')): ?>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person-fill h5"></i></a>
+                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                        <li><a class="dropdown-item" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'dashboard']) ?>">Dashboard</a></li>
+                                        <li><a class="dropdown-item" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'logout']) ?>">Logout</a></li>
+                                    </ul>
+                                </li>
+                            <?php else: ?>
+                                <li class="nav-item">
+                                    <a class="btn btn-sm btn-primary shadow-sm ms-2"
+                                       href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'login']) ?>">
+                                        <i class="fa-solid fa-user"></i> Login
+                                    </a>
+                                </li>
+                            <?php endif; ?>
                         </ul>
                     </div>
                 </div>

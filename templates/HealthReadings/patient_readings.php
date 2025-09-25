@@ -16,6 +16,7 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
         <h1 class="h3 mb-0 text-gray-800"><?= __('My Health Readings') ?></h1>
         <a href="<?= $this->Url->build([ 'controller' => 'HealthReadings', 'action' => 'add'])?>" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i
                 class="fas fa-plus fa-sm text-white-50"></i> New Health Reading</a>
+
     </div>
     <div class="table-responsive">
         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
@@ -32,8 +33,8 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                 <th><?= __('Chest Tightness') ?></th>
                 <th><?= __('Wheezing') ?></th>
                 <th><?= __('Trouble Breathing') ?></th>
-                <th><?= __('Created') ?></th>
-                <th><?= __('Modified') ?></th>
+<!--                <th>--><?php //= __('Created') ?><!--</th>-->
+<!--                <th>--><?php //= __('Modified') ?><!--</th>-->
                 <th class="actions"><?= __('Actions') ?></th>
             </tr>
             </thead>
@@ -51,17 +52,23 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                     <td><?= $healthReading->chest_tightness ? __('Yes') : __('No') ?></td>
                     <td><?= $healthReading->wheezing ? __('Yes') : __('No') ?></td>
                     <td><?= $healthReading->trouble_breathing ? __('Yes') : __('No') ?></td>
-                    <td><?= h($healthReading->created) ?></td>
-                    <td><?= h($healthReading->modified) ?></td>
+<!--                    <td>--><?php //= h($healthReading->created) ?><!--</td>-->
+<!--                    <td>--><?php //= h($healthReading->modified) ?><!--</td>-->
                     <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $healthReading->id]) ?>
-                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $healthReading->id]) ?>
+                        <?= $this->Html->link(
+                            '<i class="bi bi-pencil-square"></i>',
+                            ['action' => 'edit', $healthReading->id],
+                            [
+                                'escape' => false,
+                            ]
+                        ) ?>
                         <?= $this->Form->postLink(
-                            __('Delete'),
+                            '<i class="bi bi-trash"></i>',
                             ['action' => 'delete', $healthReading->id],
                             [
                                 'method' => 'delete',
-                                'confirm' => __('Are you sure you want to delete this reading?'),
+                                'escape' => false,
+                                'confirm' => __('Are you sure you want to delete this entry?', $healthReading->id),
                             ]
                         ) ?>
                     </td>
@@ -72,7 +79,10 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
     </div>
     <script>
         $(document).ready(function() {
-            $('#dataTable').DataTable();
+            $('#dataTable').DataTable({
+                scrollX: true,
+                autoWidth: false
+            });
         });
     </script>
 </div>

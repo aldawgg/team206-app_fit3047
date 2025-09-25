@@ -57,6 +57,31 @@ class AppController extends Controller
         parent::beforeFilter($event);
         // for all controllers in our application, make index and view
         // actions public, skipping the authentication check
-        $this->Authentication->addUnauthenticatedActions(['index', 'view']);
+        $this->Authentication->addUnauthenticatedActions(['index', 'view', 'forgotPassword']);
     }
+
+    public function beforeRender(\Cake\Event\EventInterface $event)
+    {
+        parent::beforeRender($event);
+        
+        $user = $this->request->getAttribute('identity');
+        if ($user) {
+
+            $this->set('authUser', $user);
+
+            if ($user->role === 'admin') {
+                $this->viewBuilder()->setLayout('admin_dashboard');
+            } else if ($user->role === 'clinician') {
+                $this->viewBuilder()->setLayout('clinician_dashboard');
+            } else if ($user->role === 'user') {
+                $this->viewBuilder()->setLayout('patient_dashboard');
+            }
+        }
+
+        else {
+            $this->viewBuilder()->setLayout('landing_page');
+        }
+        
+    }
+    
 }

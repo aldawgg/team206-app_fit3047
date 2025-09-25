@@ -118,6 +118,8 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
         $authenticationService = new AuthenticationService([
             'unauthenticatedRedirect' => Router::url('/users/login'),
             'queryParam' => 'redirect',
+            'plugin' => null,
+            'prefix' => null,
         ]);
 
         // Load the authenticators, you want session first

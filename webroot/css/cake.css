@@ -166,6 +166,8 @@ th {
     background: var(--color-message-success-bg);
     color: var(--color-message-success-text);
     border-color: var(--color-message-success-border);
+    text-align: center;
+    font-size: 1.1rem;
 }
 .message.warning {
     background: var(--color-message-warning-bg);
@@ -176,6 +178,8 @@ th {
     background: var(--color-message-error-bg);
     color: var(--color-message-error-text);
     border-color: var(--color-message-error-border);
+    text-align: center;
+    font-size: 1.1rem;
 }
 
 /* Forms */
@@ -206,6 +210,7 @@ input[type='color'] {
 }
 .error-message {
     color: var(--color-message-error-text);
+    font-size: 1rem;
 }
 
 /* Paginator */

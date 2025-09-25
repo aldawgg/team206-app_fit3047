@@ -5,6 +5,10 @@
  * @var \App\Model\Entity\Enquiry $enquiry
  * @var \Cake\Collection\CollectionInterface|string[] $users
  */
+
+use Cake\Core\Configure;
+
+$siteKey = (string)(Configure::read('Security.recaptcha.site') ?? '');
 ?>
 <!-- <div class="row">
     <aside class="column">
@@ -30,12 +34,13 @@
             ]);
             echo $this->Form->control('full_name', ['required' => true, 'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
             $user = $this->request->getAttribute('identity');
-            if (!$user) {
-                echo $this->Form->control('user_id', ['options' => $users]);
-            } 
-            
+
             ?>
         </fieldset>
+        <? if ($siteKey !== ''): ?>
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+        <div class="g-recaptcha mb-3" data-sitekey="<?= h($siteKey) ?>"></div>
+        <? endif; ?>
         <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary w-100 mb-3']) ?>
         <?= $this->Form->end() ?>
     </div>

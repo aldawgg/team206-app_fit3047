@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\Core\Configure;
+use Cake\Http\Client;
+
 /**
  * Enquiries Controller
  *
@@ -11,8 +14,6 @@ namespace App\Controller;
 class EnquiriesController extends AppController
 {
 
-
-
     /**
      * Index method
      *
@@ -20,11 +21,14 @@ class EnquiriesController extends AppController
      */
     public function index()
     {
-        $query = $this->Enquiries->find()
+        $user = $this->request->getAttribute('identity');
+        if ($user->role === 'admin') {
+            $query = $this->Enquiries->find('all')
             ->contain(['Users']);
-        $enquiries = $this->paginate($query);
+            $enquiries = $this->paginate($query);
 
-        $this->set(compact('enquiries'));
+            $this->set(compact('enquiries'));
+        }
     }
 
     /**
@@ -37,6 +41,12 @@ class EnquiriesController extends AppController
     public function view($id = null)
     {
         $enquiry = $this->Enquiries->get($id, contain: ['Users']);
+
+        if (!$enquiry->is_read) {
+            $enquiry->is_read = true;
+            $this->Enquiries->save($enquiry);
+        }
+
         $this->set(compact('enquiry'));
     }
 
@@ -49,20 +59,25 @@ class EnquiriesController extends AppController
     {
         $enquiry = $this->Enquiries->newEmptyEntity();
         if ($this->request->is('post')) {
+            $token = (string)($this->request->getData('g-recaptcha-response') ?? '');
+            if (!$this->verifyRecaptcha($token)) {
+                $this->Flash->error('Captcha verification failed. Please try again.');
+                return;
+            }
             $enquiry = $this->Enquiries->patchEntity($enquiry, $this->request->getData());
             $user = $this->request->getAttribute('identity');
             if ($user){
                 $enquiry->user_id = $user->id;
             }
-            
-            if ($this->Enquiries->save($enquiry)) {
-                $this->Flash->success(__('The enquiry has been saved.'));
 
+            if ($this->Enquiries->save($enquiry)) {
+                $this->Flash->success(__('Enquiry has been sent successfully!'));
                 // return $this->redirect(['action' => 'index']);
                 return $this->redirect($this->referer());
             }
-            $this->Flash->error(__('The enquiry could not be saved. Please, try again.'));
+            $this->Flash->error(__('The enquiry could not be sent. Please, try again.'));
         }
+
         $users = $this->Enquiries->Users->find('list', limit: 200)->all();
         $this->set(compact('enquiry', 'users'));
     }
@@ -122,21 +137,59 @@ class EnquiriesController extends AppController
      /**
      * Sets the view option for user and admins to use their respective dashboards (Global)
      */
-    public function beforeRender(\Cake\Event\EventInterface $event)
-    {
-        parent::beforeRender($event);
+    // public function beforeRender(\Cake\Event\EventInterface $event)
+    // {
+    //     parent::beforeRender($event);
 
-        $user = $this->request->getAttribute('identity');
-        if ($user) {
-            if ($user->role === 'admin') {
-                $this->viewBuilder()->setLayout('admin_dashboard');
-            } else {
-                $this->viewBuilder()->setLayout('patient_dashboard');
-            }
+    //     $user = $this->request->getAttribute('identity');
+    //     if ($user) {
+    //         if ($user->role === 'admin') {
+    //             $this->viewBuilder()->setLayout('admin_dashboard');
+    //         } else {
+    //             $this->viewBuilder()->setLayout('patient_dashboard');
+    //         }
+    //     }
+
+    //     else {
+    //         $this->viewBuilder()->setLayout('landing_page');
+    //     }
+    // }
+
+    private function verifyRecaptcha(string $token): bool
+    {
+        $secret = (string)(Configure::read('Security.recaptcha.secret') ?? '');
+        if ($secret === '' || $token === '') {
+            return false; // fail closed
         }
 
-    else {
-        $this->viewBuilder()->setLayout('landing_page');
+        $http = new Client(['timeout' => 5]);
+        $response = $http->post('https://www.google.com/recaptcha/api/siteverify', [
+            'secret'   => $secret,
+            'response' => $token,
+
+        ]);
+
+        if (!$response->isOk()) {
+            return false;
+        }
+
+        $json = $response->getJson();
+        return !empty($json['success']);
     }
+
+    public function toggleRead($id = null)
+    {
+        $enquiry = $this->Enquiries->get($id, contain: ['Users']);
+
+        if (!$enquiry->is_read) {
+            $enquiry->is_read = true;
+            $this->Enquiries->save($enquiry);
+        }
+            else{
+                $enquiry->is_read = false;
+                $this->Enquiries->save($enquiry);
+            }
+
+        return $this->redirect(['action' => 'index']);
     }
 }

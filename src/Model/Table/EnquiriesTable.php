@@ -49,7 +49,7 @@ class EnquiriesTable extends Table
 
         $this->belongsTo('Users', [
             'foreignKey' => 'user_id',
-            'joinType' => 'INNER',
+            'joinType' => 'LEFT',
         ]);
     }
 
@@ -84,7 +84,7 @@ class EnquiriesTable extends Table
 
         $validator
             ->uuid('user_id')
-            ->notEmptyString('user_id');
+            ->allowEmptyString('user_id');
 
         return $validator;
     }

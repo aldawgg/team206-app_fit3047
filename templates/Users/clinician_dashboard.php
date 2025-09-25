@@ -1,137 +1,185 @@
 <?php
 /**
  * @var \App\View\AppView $this
- * @var \App\Model\Entity\User $user
+ * @var \App\Model\Entity\User|null $user
+ * @var \Cake\Datasource\ResultSetInterface|\Cake\Collection\CollectionInterface|array|null $patients
  */
+
+// Fallback to the logged-in identity if $user isn't passed
+if (!isset($user) || $user === null) {
+    $identity = $this->request->getAttribute('identity');
+    if ($identity && method_exists($identity, 'getOriginalData')) {
+        $user = $identity->getOriginalData();
+    } else {
+        $user = $identity;
+    }
+}
+
+$displayName = trim(($user->first_name ?? '') . ' ' . ($user->last_name ?? ''));
+if ($displayName === '') {
+    $displayName = $user->email ?? __('Clinician');
+}
+
+$totalPatients = 0;
+if (isset($patients)) {
+    if ($patients instanceof \Cake\Collection\CollectionInterface) {
+        $totalPatients = $patients->count();
+    } elseif (is_array($patients) || $patients instanceof \Countable) {
+        $totalPatients = count($patients);
+    }
+}
 ?>
-<div class="container">
-    <div class="account">
-        <h2 class="heading"><?= __('Account Details') ?></h2>
 
-        <div class="body">
-            <dl>
-                <dt><?= __('Id') ?></dt>
-                <dd><?= h($user->id) ?></dd>
+<?= $this->Flash->render() ?>
 
-                <dt><?= __('Email') ?></dt>
-                <dd><?= h($user->email) ?></dd>
+<div class="container-fluid">
 
-                <dt><?= __('First Name') ?></dt>
-                <dd><?= h($user->first_name) ?></dd>
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800"><?= __('Welcome to Zenith Telehealth!') ?></h1>
+    </div>
 
-                <dt><?= __('Last Name') ?></dt>
-                <dd><?= h($user->last_name) ?></dd>
-
-                <dt><?= __('Created') ?></dt>
-                <dd><?= $user->created ? $user->created->format('d/m/Y') : '' ?></dd>
-
-                <dt><?= __('Modified') ?></dt>
-                <dd><?= $user->modified ? $user->modified->format('d/m/Y') : '' ?></dd>
-            </dl>
+    <div class="row">
+        <div class="col-xl-4 col-md-6 mb-4">
+            <a href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'edit', $user->id]) ?>" class="text-decoration-none">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1"><?= __('Manage Profile') ?></div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800"><?= h($displayName) ?></div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-user-cog fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
         </div>
-        <div class="actions">
-            <h4 class="actions-heading"><?= __('Actions') ?></h4>
-            <div class="actions-links">
-                <?= $this->Html->link(__('View Assigned Patients'), ['action' => 'assignedPatients'], ['class' => 'btn']) ?>
-                <?= $this->Html->link(__('Edit User'), ['action' => 'edit', $user->id], ['class' => 'btn']) ?>
-                <?= $this->Form->postLink(
-                    __('Delete User'),
-                    ['action' => 'delete', $user->id],
-                    ['confirm' => __('Are you sure you want to delete # {0}?', $user->id), 'class' => 'btn danger']
-                ) ?>
-                <?= $this->Html->link(__('List Users'), ['action' => 'index'], ['class' => 'btn secondary']) ?>
-                <?= $this->Html->link(__('New User'), ['action' => 'add'], ['class' => 'btn secondary']) ?>
+
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            <a href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'assignedPatients']) ?>" class="text-decoration-none">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1"><?= __('View Assigned Patients') ?></div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                    <?= $totalPatients ?> <?= $totalPatients === 1 ? __('patient') : __('patients') ?>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-users fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            <a href="<?= $this->Url->build('/users/show_enquiry') ?>" class="text-decoration-none">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1"><?= __('View Enquiries') ?></div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800"><?= __('Inbox & messages') ?></div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-inbox fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+
+    <div class="row">
+
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary"><?= __('My Details') ?></h6>
+                </div>
+                <div class="card-body">
+                    <dl class="mb-0">
+                        <dt class="text-gray-700"><?= __('Name') ?></dt>
+                        <dd class="mb-3"><?= h($displayName) ?></dd>
+
+                        <dt class="text-gray-700"><?= __('Email') ?></dt>
+                        <dd class="mb-3"><?= h($user->email ?? '') ?></dd>
+
+                        <dt class="text-gray-700"><?= __('Role') ?></dt>
+                        <dd class="mb-3"><?= h($user->role ?? 'clinician') ?></dd>
+
+                        <dt class="text-gray-700"><?= __('Created') ?></dt>
+                        <dd class="mb-0">
+                            <?php $created = $user->created ?? null;
+                            echo $created ? h($created->format('d/m/Y')) : '—'; ?>
+                        </dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-end">
+                    <?= $this->Html->link(__('Edit Profile'), ['controller' => 'Users', 'action' => 'edit', $user->id], ['class' => 'btn btn-primary']) ?>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4" id="assigned-patients">
+            <div class="card shadow">
+                <div class="card-header py-3 d-flex align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-success"><?= __('Assigned Patients') ?></h6>
+                    <small class="text-muted">
+                        <?= __('{0} total', $totalPatients) ?>
+                    </small>
+                </div>
+
+                <div class="card-body p-0">
+                    <?php if (!empty($patients) && $totalPatients > 0): ?>
+                        <div class="table-responsive">
+                            <table class="table table-striped mb-0">
+                                <thead class="thead-light">
+                                <tr>
+                                    <th><?= __('First Name') ?></th>
+                                    <th><?= __('Last Name') ?></th>
+                                    <th><?= __('Email') ?></th>
+                                    <th class="text-right"><?= __('Actions') ?></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <?php foreach ($patients as $p): ?>
+                                    <tr>
+                                        <td><?= h($p->first_name) ?></td>
+                                        <td><?= h($p->last_name) ?></td>
+                                        <td><?= h($p->email) ?></td>
+                                        <td class="text-right">
+                                            <?= $this->Html->link(
+                                                __('Health Readings'),
+                                                ['controller' => 'HealthReadings', 'action' => 'patientReadings', $p->id],
+                                                ['class' => 'btn btn-sm btn-outline-success mr-1']
+                                            ) ?>
+                                            <button type="button" class="btn btn-sm btn-secondary" disabled>
+                                                <?= __('Message Patient') ?>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    <?php else: ?>
+                        <div class="p-3">
+                            <p class="mb-0 text-gray-700"><?= __('No patients assigned yet.') ?></p>
+                        </div>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
     </div>
+
 </div>
-
-<style>
-    .container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: #f3f4f6;
-        margin: 0;
-        padding: 2rem 1rem;
-    }
-
-    .account {
-        background: #fff;
-        padding: 2rem;
-        border-radius: 10px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        width: 400px;
-        font-family: "Segoe UI", sans-serif;
-        text-align: center;
-    }
-
-    .heading {
-        margin: 0 0 1rem 0;
-        font-size: 1.6rem;
-        font-weight: 500;
-        color: #333;
-        text-align: center;
-    }
-
-    .body {
-        margin-top: 1.4rem;
-        text-align: left;
-    }
-
-    .body dt {
-        font-weight: bold;
-        color: #333;
-        margin-top: 0.5rem;
-    }
-
-    .body dd {
-        margin: 0 0 0.3rem 0;
-        padding: 0 0 0.3rem 0;
-        color: #333;
-    }
-
-    .actions {
-        margin-top: 1.5rem;
-        text-align: left;
-        border-top: 1px solid #eee;
-        padding-top: 1rem;
-    }
-
-    .actions-heading {
-        margin: 0 0 0.75rem 0;
-        font-size: 1rem;
-        font-weight: 600;
-        color: #333;
-    }
-
-    .actions-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
-
-    .btn {
-        display: inline-block;
-        text-decoration: none;
-        background: #2563eb; /* primary */
-        color: #fff !important;
-        padding: 0.45rem 0.8rem;
-        border-radius: 8px;
-        font-size: 0.9rem;
-        transition: transform 0.06s ease, box-shadow 0.06s ease;
-    }
-
-    .btn:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
-    }
-
-    .btn.secondary {
-        background: #6b7280; /* gray */
-    }
-
-    .btn.danger {
-        background: #dc2626; /* red */
-    }
-</style>

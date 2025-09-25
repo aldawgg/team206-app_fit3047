@@ -24,7 +24,7 @@ $siteKey = (string)(Configure::read('Security.recaptcha.site') ?? '');
     <?= $this->Form->create() ?>
     <fieldset>
         <h6 class="mb-3 text-center"><?= __('Welcome to Zenith Telehealth') ?></h6>
-    <?= $this->Form->control('email', ['required' => true,'class' => 'form-control mb-3 w-100', 
+    <?= $this->Form->control('email', ['required' => true,'class' => 'form-control mb-3 w-100',
                               'label' => ['class' => 'form-label'],
                               'placeholder' => 'Enter your email']) ?>
 
@@ -38,10 +38,9 @@ $siteKey = (string)(Configure::read('Security.recaptcha.site') ?? '');
         <div class="g-recaptcha mb-3" data-sitekey="<?= h($siteKey) ?>"></div>
       <? endif; ?>
     <?= $this->Form->button(__('Login'), ['class' => 'btn btn-primary w-100 mb-3']) ?>
-    <?= $this->Form->end() ?>
-    
-    <p class="mb-3">
-    Don't have an account? 
-    <?= $this->Html->link('Create one here.', ['controller' => 'Users', 'action' => 'add']) ?>
+    <p class="mb-3 d-flex justify-content-end">
+    <?= $this->Html->link('Forgot Password', ['controller' => 'Users', 'action' => 'forgotPassword']) ?>
     </p>
+
+    <?= $this->Form->end() ?>
 </div>

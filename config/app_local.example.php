@@ -87,6 +87,7 @@ return [
      */
     'EmailTransport' => [
         'default' => [
+            'className' => 'Mail',
             'host' => 'localhost',
             'port' => 25,
             'username' => null,

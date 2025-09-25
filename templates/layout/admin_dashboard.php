@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
     <?= $this->Html->charset() ?>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -8,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <?= $this->Html->meta('icon') ?>
-    
+
     <title>
         <?= $this->fetch('title') ?>
     </title>
@@ -20,12 +21,16 @@
         rel="stylesheet">
 
     <!-- Custom styles for this template-->
+    <?= $this->Html->css('cake.css') ?>
     <?= $this->Html->css('sb-admin-2.min.css') ?>
 
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
 
-    <script src="vendor/jquery/jquery.min.js"></script>
+    <?= $this->Html->script("/vendor/jquery/jquery.min.js") ?>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+
 </head>
 
 <body id="page-top">
@@ -49,7 +54,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'adminDashboard'])?>">
+                <a class="nav-link" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'adminDashboard']) ?>">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -64,45 +69,35 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'allPatients'])?>" data-toggle="collapse" data-target="#collapseTwo"
-                    aria-expanded="true" aria-controls="collapseTwo">
+                <a class="nav-link collapsed" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'allPatients']) ?>">
                     <i class="fas fa-users"></i>
                     <span>View Patients</span>
                 </a>
-                <!-- <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Custom Components:</h6>
-                        <a class="collapse-item" href="buttons.html">Buttons</a>
-                        <a class="collapse-item" href="cards.html">Cards</a>
-                    </div>
-                </div> -->
             </li>
 
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'allClinicians'])?>" data-toggle="collapse" data-target="#collapseUtilities"
-                    aria-expanded="true" aria-controls="collapseUtilities">
+                <a class="nav-link collapsed" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'allClinicians']) ?>">
                     <i class="fas fa-user-nurse"></i>
                     <span>View Clinicians</span>
                 </a>
-                <!-- <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Custom Utilities:</h6>
-                        <a class="collapse-item" href="utilities-color.html">Colors</a>
-                        <a class="collapse-item" href="utilities-border.html">Borders</a>
-                        <a class="collapse-item" href="utilities-animation.html">Animations</a>
-                        <a class="collapse-item" href="utilities-other.html">Other</a>
-                    </div>
-                </div> -->
             </li>
 
             <li class="nav-item">
-                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'add'])?>" data-toggle="collapse" data-target="#collapseUtilities"
-                    aria-expanded="true" aria-controls="collapseUtilities">
-                    <i class="fas fa-user-plus"></i>
-                    <span>Create an Account</span>
+                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'index'])?>">
+                    <i class="bi bi-inbox-fill"></i>
+                    <span>View Enquiries</span>
                 </a>
+            </li>
+
+            <li class="nav-item">
+                <?php if (isset($authUser) && $authUser->role === 'admin'): ?>
+                    <a class="nav-link collapsed" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'add']) ?>">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Create an Account</span>
+                    </a>
+                <?php endif; ?>
+
             </li>
 
 
@@ -133,19 +128,7 @@
                         <i class="fa fa-bars"></i>
                     </button>
 
-                    <!-- Topbar Search -->
-                    <form
-                        class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
-                        <div class="input-group">
-                            <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..."
-                                aria-label="Search" aria-describedby="basic-addon2">
-                            <div class="input-group-append">
-                                <button class="btn btn-primary" type="button">
-                                    <i class="fas fa-search fa-sm"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </form>
+
 
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav ml-auto">
@@ -176,11 +159,11 @@
 
                         <!-- Nav Item - Alerts -->
                         <li>
-                            <a href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'logout'])?>"><i class="fas fa-door-open"></i>Logout</a>
+                            <a href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'logout']) ?>"><i class="fas fa-door-open"></i>Logout</a>
                         </li>
 
                         <!-- Nav Item - Messages -->
-                       
+
                         <!-- Nav Item - User Information -->
 
 
@@ -191,10 +174,10 @@
 
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
-                <!-- Page Content Here-->
-                 <?= $this->Flash->render() ?>
-                 <?= $this->fetch('content') ?>
-                 <!-- End of Page Content-->
+                    <!-- Page Content Here-->
+                    <?= $this->Flash->render() ?>
+                    <?= $this->fetch('content') ?>
+                    <!-- End of Page Content-->
                 </div>
                 <!-- /.container-fluid -->
 
@@ -243,20 +226,17 @@
     </div>
 
     <!-- Bootstrap core JavaScript-->
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <?= $this->Html->script("/vendor/bootstrap/js/bootstrap.bundle.min.js") ?>
+    <!-- <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script> -->
 
     <!-- Core plugin JavaScript-->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+    <?= $this->Html->script("/vendor/jquery-easing/jquery.easing.min.js") ?>
+    <!-- <script src="vendor/jquery-easing/jquery.easing.min.js"></script> -->
 
     <!-- Custom scripts for all pages-->
-    <script src="js/sb-admin-2.min.js"></script>
-
-    <!-- Page level plugins -->
-    <script src="vendor/chart.js/Chart.min.js"></script>
-
-    <!-- Page level custom scripts -->
-    <script src="js/demo/chart-area-demo.js"></script>
-    <script src="js/demo/chart-pie-demo.js"></script>
+    <?= $this->Html->script("/js/sb-admin-2.min.js") ?>
+    
+    <?= $this->Html->script("/js/password-strength.js") ?>
 
     <?= $this->fetch('script') ?>
 </body>

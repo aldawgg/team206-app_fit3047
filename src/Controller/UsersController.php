@@ -7,6 +7,7 @@ namespace App\Controller;
 use Cake\Core\Configure;
 use Cake\Http\Client;
 use Cake\Event\EventInterface;
+use Cake\Mailer\Mailer;
 
 /**
  * Users Controller
@@ -26,7 +27,6 @@ class UsersController extends AppController
     {
 
         parent::initialize();
-        $this->viewBuilder()->setLayout('patient_dashboard');
         $this->Authentication->allowUnauthenticated(['login']);
         $this->Authorization->skipAuthorization();
     }
@@ -72,7 +72,7 @@ class UsersController extends AppController
             if ($this->Users->save($user)) {
                 $this->Flash->success(__('The user has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect($this->referer());
             }
             $this->Flash->error(__('The user could not be saved. Please, try again.'));
         }
@@ -94,7 +94,7 @@ class UsersController extends AppController
             if ($this->Users->save($user)) {
                 $this->Flash->success(__('The user has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect($this->referer());
             }
             $this->Flash->error(__('The user could not be saved. Please, try again.'));
         }
@@ -113,12 +113,12 @@ class UsersController extends AppController
         $this->request->allowMethod(['post', 'delete']);
         $user = $this->Users->get($id);
         if ($this->Users->delete($user)) {
-            $this->Flash->success(__('The user has been deleted.'));
+            $this->Flash->success(__('User has successfully been deleted.', [
+            ]));
         } else {
-            $this->Flash->error(__('The user could not be deleted. Please, try again.'));
+            $this->Flash->error(__('User could not be deleted. Please try again.'));
         }
-
-        return $this->redirect(['action' => 'index']);
+        return $this->redirect($this->referer());
     }
 
     //Prevents infinite redirect issue
@@ -145,7 +145,7 @@ class UsersController extends AppController
             $token = (string)($this->request->getData('g-recaptcha-response') ?? '');
             if (!$this->verifyRecaptcha($token)) {
                 $this->Flash->error('Captcha verification failed. Please try again.');
-                return;
+                $this->Authentication->logout();
             }
         }
 
@@ -154,7 +154,7 @@ class UsersController extends AppController
         if ($this->request->is('post') && $result->isValid()) {
             $user = $this->request->getAttribute('identity');
             if ($user && $user->role === 'user') {
-                $target = ['controller' => 'Users', 'action' => 'view', $user->id];
+                $target = ['controller' => 'Users', 'action' => 'patientDashboard', $user->id];
             }
 
             if ($user && $user->role === 'admin') {
@@ -184,6 +184,40 @@ class UsersController extends AppController
             return $this->redirect(['controller' => 'Pages', 'action' => 'display']);
         }
     }
+
+    public function forgotPassword() {
+        $this->Authorization->skipAuthorization();
+        if ($this->request->is('post')) {
+            $user = $this->Users->findByEmail($this->request->getData('email'))->first();
+            if ($user) {
+                if($this->Users->save($user)){
+                    $mailer = new Mailer('default');
+                    $mailer->setSender('zenith.telehealth@email.com');
+
+                    $mailer
+                        ->setEmailFormat('both')
+                        ->setTo($user->email)
+                        ->setSubject('Reset your password');
+
+                    $mailer
+                        ->viewBuilder()
+                        ->setTemplate('reset_password');
+
+                    if (!$mailer->deliver()) {
+                        $this->Flash->error('Error encountered with email verification. Please try again. ');
+
+                        return $this->render();
+                    }
+                }
+                $this->Flash->success('A verification message has been sent to your email.');
+                return $this->redirect(['action' => 'login']);
+            }
+
+            if (!$user) {
+                $this->Flash->error('Email not found');
+            }
+        }
+    }
     private function verifyRecaptcha(string $token): bool
     {
         $secret = (string)(Configure::read('Security.recaptcha.secret') ?? '');
@@ -209,22 +243,22 @@ class UsersController extends AppController
     /**
      * Sets the view option for user and admins to use their respective dashboards (Global)
      */
-    public function beforeRender(\Cake\Event\EventInterface $event)
-    {
-        parent::beforeRender($event);
+    // public function beforeRender(\Cake\Event\EventInterface $event)
+    // {
+    //     parent::beforeRender($event);
 
-        $user = $this->request->getAttribute('identity');
-        if ($user) {
-            if ($user->role === 'admin') {
-                $this->viewBuilder()->setLayout('admin_dashboard');
-            }
-            else if ($user->role === 'clinician') {
-                $this->viewBuilder()->setLayout('clinician_dashboard');
-            } else {
-                $this->viewBuilder()->setLayout('patient_dashboard');
-            }
-        }
-    }
+    //     $user = $this->request->getAttribute('identity');
+    //     if ($user) {
+    //         if ($user->role === 'admin') {
+    //             $this->viewBuilder()->setLayout('admin_dashboard');
+    //         }
+    //         else if ($user->role === 'clinician') {
+    //             $this->viewBuilder()->setLayout('clinician_dashboard');
+    //         } else {
+    //             $this->viewBuilder()->setLayout('patient_dashboard');
+    //         }
+    //     }
+    // }
 
     /**
      * Method to show enquiry related to the user
@@ -259,9 +293,10 @@ class UsersController extends AppController
         if ($user->role !== 'admin') {
             $this->Flash->error('You are not authorized to access this page');
             return $this->redirect($this->referer());
-        } else {
-            $this->set(compact('user'));
         }
+
+        $totalUsers = $this->Users->find()->count();
+        $this->set(compact('user', 'totalUsers'));
     }
 
     /**
@@ -277,7 +312,6 @@ class UsersController extends AppController
         if (!$identity || $identity->role !== 'clinician') {
             throw new \Cake\Http\Exception\ForbiddenException('Clinicians only.');
         }
-
 
         $userForView = method_exists($identity, 'getOriginalData') ? $identity->getOriginalData() : $identity;
         $this->set('user', $userForView);
@@ -326,6 +360,9 @@ class UsersController extends AppController
         $this->set(compact('users'));
     }
 
+    /**
+     * This method allows an admin to assign a clinician to a patient
+     */
     public function assign(string $id)
     {
        // admin onlt
