@@ -190,6 +190,7 @@ class EnquiriesController extends AppController
                 $this->Enquiries->save($enquiry);
             }
 
-        return $this->redirect(['action' => 'index']);
+        return $this->redirect($this->referer());
     }
+
 }

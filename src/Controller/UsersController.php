@@ -272,6 +272,22 @@ class UsersController extends AppController
     }
 
     /**
+     * Method to show enquiries assigned to a clinician
+     */
+    public function patientEnquiries()
+    {
+        $identity = $this->request->getAttribute('identity');
+        $clinicianId = $identity->id;
+
+        $enquiries = $this->fetchTable('Enquiries')->find()
+            ->contain('Users')
+            ->where(['Users.clinician_id' => $clinicianId])
+            ;
+        $enquiries = $this->paginate($enquiries);
+        $this->set(compact('enquiries'));
+    }
+
+    /**
      * Method to access patient dashboard
      */
     public function patientDashboard($id = null)
