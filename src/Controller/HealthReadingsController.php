@@ -128,7 +128,7 @@ class HealthReadingsController extends AppController
     }
 
 
-    public function patientReadings()
+    public function patientReadings($id = null)
     {
 
         $user = $this->request->getAttribute('identity');

@@ -23,7 +23,10 @@ $siteKey = (string)(Configure::read('Security.recaptcha.site') ?? '');
         <fieldset>
             <h3 class="text-center">Get in touch with us!</h3>
             <?php
-            echo $this->Form->control('email', ['required' => true, 'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
+            $user = $this->request->getAttribute('identity');
+            if (!$user) {
+                echo $this->Form->control('email', ['required' => true, 'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
+            }
             echo $this->Form->control('body', [
                 'type' => 'textarea',
                 'rows' => 6,
@@ -32,9 +35,9 @@ $siteKey = (string)(Configure::read('Security.recaptcha.site') ?? '');
                 'label' => ['class' => 'form-label', 'text' => 'Message'],
                 'style' => 'resize:none; overflow:auto;'
             ]);
-            echo $this->Form->control('full_name', ['required' => true, 'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
-            $user = $this->request->getAttribute('identity');
-
+            if (!$user) {
+                echo $this->Form->control('full_name', ['required' => true, 'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
+            }
             ?>
         </fieldset>
         <? if ($siteKey !== ''): ?>

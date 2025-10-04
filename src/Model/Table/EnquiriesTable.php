@@ -51,6 +51,11 @@ class EnquiriesTable extends Table
             'foreignKey' => 'user_id',
             'joinType' => 'LEFT',
         ]);
+
+        $this->belongsTo('Recipients', [
+            'className' => 'Users',
+            'foreignKey' => 'recipient_id',
+        ]);
     }
 
     /**
@@ -85,6 +90,10 @@ class EnquiriesTable extends Table
         $validator
             ->uuid('user_id')
             ->allowEmptyString('user_id');
+
+        $validator
+            ->uuid('recipient_id')
+            ->allowEmptyString('recipient_id');
 
         return $validator;
     }

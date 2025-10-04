@@ -163,9 +163,11 @@ if (isset($patients)) {
                                                 ['controller' => 'HealthReadings', 'action' => 'patientReadings', $p->id],
                                                 ['class' => 'btn btn-sm btn-outline-success mr-1']
                                             ) ?>
-                                            <button type="button" class="btn btn-sm btn-secondary" disabled>
-                                                <?= __('Message Patient') ?>
-                                            </button>
+                                            <?= $this->Html->link(
+                                                __('Message Patient'),
+                                                ['controller' => 'Enquiries', 'action' => 'messagePatient', $p->id],
+                                                ['class' => 'btn btn-sm btn-secondary mr-1']
+                                            ) ?>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
