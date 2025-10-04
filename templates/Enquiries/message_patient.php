@@ -33,11 +33,6 @@ $siteKey = (string)(Configure::read('Security.recaptcha.site') ?? '');
                 'style' => 'resize:none; overflow:auto;'
             ]);
             ?>
-        </fieldset>
-        <? if ($siteKey !== ''): ?>
-            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-            <div class="g-recaptcha mb-3" data-sitekey="<?= h($siteKey) ?>"></div>
-        <? endif; ?>
         <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary w-100 mb-3']) ?>
         <?= $this->Form->end() ?>
     </div>

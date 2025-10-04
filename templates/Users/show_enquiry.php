@@ -67,5 +67,6 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                 scrollX: true,
                 autoWidth: false
             });
+        })
     </script>
 </div>

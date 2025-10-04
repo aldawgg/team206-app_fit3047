@@ -159,6 +159,15 @@ class EnquiriesController extends AppController
         $this->set(compact('enquiry', 'patient'));
     }
 
+    public function patientInbox()
+    {
+        $user = $this->request->getAttribute('identity');
+        $query = $this->Enquiries->find()
+            ->where(['recipient_id' => $user->id]);
+        $enquiries = $this->paginate($query);
+        $this->set(compact('enquiries'));
+    }
+
      /**
      * Sets the view option for user and admins to use their respective dashboards (Global)
      */
