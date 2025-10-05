@@ -54,7 +54,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'adminDashboard']) ?>">
+                <a class="nav-link" href="<?= $this->Url->build(['plugin' => false, 'controller' => 'Users', 'action' => 'adminDashboard']) ?>">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -69,7 +69,7 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'allPatients']) ?>">
+                <a class="nav-link collapsed" href="<?= $this->Url->build(['plugin' => false, 'controller' => 'Users', 'action' => 'allPatients']) ?>">
                     <i class="fas fa-users"></i>
                     <span>View Patients</span>
                 </a>
@@ -77,14 +77,14 @@
 
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'allClinicians']) ?>">
+                <a class="nav-link collapsed" href="<?= $this->Url->build(['plugin' => false, 'controller' => 'Users', 'action' => 'allClinicians']) ?>">
                     <i class="fas fa-user-nurse"></i>
                     <span>View Clinicians</span>
                 </a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'index'])?>">
+                <a class="nav-link collapsed" href="<?= $this->Url->build(['plugin' => false, 'controller' => 'Enquiries', 'action' => 'index'])?>">
                     <i class="bi bi-inbox-fill"></i>
                     <span>View Enquiries</span>
                 </a>
@@ -92,7 +92,7 @@
 
             <li class="nav-item">
                 <?php if (isset($authUser) && $authUser->role === 'admin'): ?>
-                    <a class="nav-link collapsed" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'add']) ?>">
+                    <a class="nav-link collapsed" href="<?= $this->Url->build(['plugin' => false, 'controller' => 'Users', 'action' => 'add']) ?>">
                         <i class="fas fa-user-plus"></i>
                         <span>Create an Account</span>
                     </a>

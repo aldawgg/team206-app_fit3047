@@ -90,7 +90,6 @@ if ($displayName === '') {
 
 
     <div class="row">
-
         <div class="col-lg-6 mb-4">
             <div class="card shadow">
                 <div class="card-header py-3">
@@ -119,17 +118,32 @@ if ($displayName === '') {
                 </div>
             </div>
         </div>
+        <div class="col-lg-6">
+            <div class="col mb-4" id="assigned-patients">
+                <div class="card shadow">
+                    <div class="card-header py-3 d-flex align-items-center justify-content-between">
+                        <h6 class="m-0 font-weight-bold text-success"><?= __('Assign a Clinician') ?></h6>
+                    </div>
 
-        <div class="col-lg-6 mb-4" id="assigned-patients">
-            <div class="card shadow">
-                <div class="card-header py-3 d-flex align-items-center justify-content-between">
-                    <h6 class="m-0 font-weight-bold text-success"><?= __('Assign a Clinician') ?></h6>
+                    <div class="card-body p-20">
+                        <td>
+                            <?= $this->Html->link(__('Assign'), ['controller' => 'Users', 'action' => 'allPatients'], ['class' => 'btn btn-sm btn-success']) ?>
+                        </td>
+                    </div>
                 </div>
+            </div>
 
-                <div class="card-body p-20">
-                    <td>
-                        <?= $this->Html->link(__('Assign'), ['controller' => 'Users', 'action' => 'allPatients'], ['class' => 'btn btn-sm btn-success']) ?>
-                    </td>
+            <div class="col mb-4" id="content-blocks">
+                <div class="card shadow">
+                    <div class="card-header py-3 d-flex align-items-center justify-content-between">
+                        <h6 class="m-0 font-weight-bold text-success"><?= __('Content Blocks Manager (This was a test)') ?></h6>
+                    </div>
+
+                    <div class="card-body p-20">
+                        <td>
+                           <?= $this->Html->link('Content Blocks', ['plugin' => 'ContentBlocks', 'controller' => 'ContentBlocks', 'action' => 'index']) ?>
+                        </td>
+                    </div>
                 </div>
             </div>
         </div>
