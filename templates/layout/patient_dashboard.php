@@ -143,10 +143,35 @@
                                 </form>
                             </div>
                         </li>
-
-                        <!-- Nav Item - Alerts -->
-                        <li>
-                            <a href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'logout'])?>"><i class="fas fa-door-open"></i>Logout</a>
+                        <!-- Notif dropdown -->
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle text-primary" href="#" id="alertsDropdown" role="button" data-toggle="dropdown">
+                                <i class="fas fa-bell fa-fw"></i>
+                                <?php if ($needsReminder): ?>
+                                <span class="badge badge-danger badge-counter">!</span>
+                                <?php endif; ?>
+                            </a>
+                            <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="alertsDropdown">
+                                <h6 class="dropdown-header">
+                                    Notifications
+                                </h6>
+                                <?php if ($needsReminder): ?>
+                                <a class="dropdown-item d-flex align-items-center" href="<?= $this->Url->build(['controller' => 'HealthReadings', 'action' => 'add']) ?>">
+                                    <div>
+                                        <div class="small text-gray-500">Health Data Reminder</div>
+                                        <span class="font-weight-bold">3 days has passed since your last health reading, please update ASAP.</span>
+                                    </div>
+                                </a>
+                                <?php endif; ?>
+                                <div class="dropdown-item text-center small text-gray-500">No new notifications</div>
+                            </div>
+                        </li>
+                        <!-- Logout button -->
+                        <li class="nav-item no-arrow mx-1">
+                            <a class="nav-link text-primary" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'logout']) ?>">
+                                <i class="fas fa-door-open"></i>
+                                <span class="ml-1">Logout</span>
+                            </a>
                         </li>
 
                         <!-- Nav Item - Messages -->

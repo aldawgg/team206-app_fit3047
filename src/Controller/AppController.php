@@ -63,7 +63,7 @@ class AppController extends Controller
     public function beforeRender(\Cake\Event\EventInterface $event)
     {
         parent::beforeRender($event);
-        
+
         $user = $this->request->getAttribute('identity');
         if ($user) {
 
@@ -75,13 +75,34 @@ class AppController extends Controller
                 $this->viewBuilder()->setLayout('clinician_dashboard');
             } else if ($user->role === 'user') {
                 $this->viewBuilder()->setLayout('patient_dashboard');
-            }
-        }
 
-        else {
+                // Check patient's last health readings, send notif if longer than 3 days
+                $patientId = $user->get('id');
+                $lastReading = $this->fetchTable('HealthReadings')
+                    ->find()
+                    ->where(['user_id' => $patientId])
+                    ->orderBy(['created' => 'DESC'])
+                    ->first();
+
+                $needsReminder = false;
+                $timeNow = new \DateTime();
+
+                if (!$lastReading) {
+                    $needsReminder = true;
+                } else {
+                    $diff = $timeNow->diff($lastReading->created);
+                    if ($diff->days >= 3) {
+                        $needsReminder = true;
+                    }
+                }
+
+                $this->set('needsReminder', $needsReminder);
+            } else {
+                $this->set('needsReminder', false);
+            }
+        } else {
             $this->viewBuilder()->setLayout('landing_page');
+            $this->set('needsReminder', false);
         }
-        
     }
-    
 }
