@@ -115,8 +115,9 @@ endif;
                     <div class="row gx-5 align-items-center justify-content-center">
                         <div class="col-lg-8 col-xl-7 col-xxl-6">
                             <div class="my-5 text-center text-xl-start">
-                                <h1 class="display-5 fw-bolder text-white mb-2">We care for those affected by COPD</h1>
-                                <p class="lead fw-normal text-white-50 mb-4">The #1 leading clinic in COPD research</p>
+                                <!-- <h1 class="display-5 fw-bolder text-white mb-2">We care for those affected by COPD</h1>
+                                <p class="lead fw-normal text-white-50 mb-4">The #1 leading clinic in COPD research</p> -->
+                                <?= $this->ContentBlock->html('header-content'); ?>
                                 <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
                                     <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#features">Get Started</a>
                                     <a class="btn btn-outline-light btn-lg px-4" href="#!">Learn More</a>
@@ -239,7 +240,12 @@ endif;
         <footer class="bg-dark py-4 mt-auto">
             <div class="container px-5">
                 <div class="row align-items-center justify-content-between flex-column flex-sm-row">
-                    <div class="col-auto"><div class="small m-0 text-white">Copyright &copy; Zenith Telehealth 2025</div></div>
+                    <div class="col-auto">
+                        <div class="small m-0 text-white">
+                            <!-- Copyright &copy; Zenith Telehealth 2025 -->
+                             <?= $this->ContentBlock->text('copyright-message'); ?>
+                        </div>
+                    </div>
                     <div class="col-auto">
                         <a class="link-light small" href="#!">Privacy</a>
                         <span class="text-white mx-1">&middot;</span>

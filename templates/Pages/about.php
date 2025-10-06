@@ -114,11 +114,11 @@
     </style>
 </head>
 <body>
-
     <section class="hero">
-        <h1>Managing COPD with Zenith Telehealth</h1>
-        <p>We specialise in helping patients manage Chronic Obstructive Pulmonary Disease (COPD) through remote monitoring, secure health data sharing, and access to expert medical advice from home.</p>
-        <a href="/appointment.php" class="btn-primary">Send an Inquiry</a>
+        <!-- <h1>Managing COPD with Zenith Telehealth</h1>
+        <p>We specialise in helping patients manage Chronic Obstructive Pulmonary Disease (COPD) through remote monitoring, secure health data sharing, and access to expert medical advice from home.</p> -->
+        <?= $this->ContentBlock->html('about-us-header'); ?>
+        <a href="/appointment.php" class="btn-primary">Send an Enquiry</a>
     </section>
 
     <div class="content">
@@ -130,7 +130,7 @@
     ?>
     </div>
     <div class="col text-col">
-        <h2>Who We Are</h2>
+        <!-- <h2>Who We Are</h2>
         <p>
             At <strong>Zenith Telehealth</strong>, our focus is on empowering patients living with COPD to take control of their condition. 
             We provide tools to track symptoms, share health data securely with your care team, and receive timely feedback to improve quality of life.
@@ -147,26 +147,28 @@
             COPD (Chronic Obstructive Pulmonary Disease) is a long-term condition that makes it difficult to breathe due to narrowed airways. 
             Early detection, continuous monitoring, and lifestyle management can significantly slow progression and improve patient wellbeing. 
             With Zenith Telehealth, patients receive education resources, digital reminders, and access to care teams who understand the challenges of living with COPD.
-        </p>
+        </p> -->
+        <?= $this->ContentBlock->html('who-we-are-content'); ?>
     </div>
 </section>
-
-
         <section class="section">
             <div class="info-blocks">
                 <div class="info-box">
-                    <h3>General Enquiries</h3>
+                    <!-- <h3>General Enquiries</h3>
                     <p><strong>Phone:</strong> 03 9000 1234</p>
-                    <p><strong>Email:</strong> copd@zenithtelehealth.com.au</p>
+                    <p><strong>Email:</strong> copd@zenithtelehealth.com.au</p> -->
+                    <?= $this->ContentBlock->html('enquiries-info-box'); ?>
                 </div>
                 <div class="info-box">
                     <h3>Operating Hours</h3>
                     <p><strong>Mon – Sun:</strong> 7am – 11pm</p>
                     <p><strong>Public Holidays:</strong> 9am – 7pm</p>
+                    <?= $this->ContentBlock->html('operating-hours-info-box'); ?>
                 </div>
                 <div class="info-box">
                     <h3>Location</h3>
                     <p>100 Zenith Drive<br>Melbourne, VIC 3000<br>Australia</p>
+                    <?= $this->ContentBlock->html('location-info-box'); ?>
                 </div>
             </div>
         </section>
