@@ -124,8 +124,10 @@
     <div class="content">
         <section class="section two-col">
     <div class="col image-col">
-<img src="/team206-app_fit3047/img/about_us.jpg" alt="About Zenith TeleHealth">
-
+    <!-- <img src="/team206-app_fit3047/img/about_us.jpg" alt="About Zenith TeleHealth">  -->
+    <?php
+        echo $this->Html->image('about_us.jpg', ['alt' => 'About Zenith Telehealth']);
+    ?>
     </div>
     <div class="col text-col">
         <h2>Who We Are</h2>

@@ -123,7 +123,12 @@ endif;
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xl-5 col-xxl-6 d-none d-xl-block text-center"><img class="img-fluid rounded-3 my-5" src="webroot/img/doctor.png" alt="..." /></div>
+                        <div class="col-xl-5 col-xxl-6 d-none d-xl-block text-center">
+                            <!-- <img class="img-fluid rounded-3 my-5" src="webroot/img/doctor.png" alt="..." /> -->
+                            <?php
+                                echo $this->Html->image('doctor.png', ['class' => 'img-fluid rounded-3 my-5'], ['alt' => 'Homepage doctor']);
+                            ?>
+                        </div>
                     </div>
                 </div>
             </header>
