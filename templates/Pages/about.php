@@ -85,7 +85,7 @@
         }
         .two-col {
             display: flex;
-            flex-wrap: wrap;       
+            flex-wrap: wrap;
             align-items: stretch;
             gap: 30px;
 
@@ -96,7 +96,7 @@
         }
 
         .image-col img {
-            width: 100%;           
+            width: 100%;
             max-width: 100%;
             height: 100%;
             object-fit: cover;
@@ -132,20 +132,20 @@
     <div class="col text-col">
         <!-- <h2>Who We Are</h2>
         <p>
-            At <strong>Zenith Telehealth</strong>, our focus is on empowering patients living with COPD to take control of their condition. 
+            At <strong>Zenith Telehealth</strong>, our focus is on empowering patients living with COPD to take control of their condition.
             We provide tools to track symptoms, share health data securely with your care team, and receive timely feedback to improve quality of life.
         </p>
 
         <h2>How We Help Manage COPD</h2>
         <p>
-            Our telehealth platform makes it simple to record and send daily health information, such as breathing status, oxygen levels, and medication usage, directly to your healthcare provider. 
+            Our telehealth platform makes it simple to record and send daily health information, such as breathing status, oxygen levels, and medication usage, directly to your healthcare provider.
             Clinicians can monitor your progress, adjust treatment plans, and provide support without requiring frequent in-person visits.
         </p>
 
         <h2>Information About COPD</h2>
         <p>
-            COPD (Chronic Obstructive Pulmonary Disease) is a long-term condition that makes it difficult to breathe due to narrowed airways. 
-            Early detection, continuous monitoring, and lifestyle management can significantly slow progression and improve patient wellbeing. 
+            COPD (Chronic Obstructive Pulmonary Disease) is a long-term condition that makes it difficult to breathe due to narrowed airways.
+            Early detection, continuous monitoring, and lifestyle management can significantly slow progression and improve patient wellbeing.
             With Zenith Telehealth, patients receive education resources, digital reminders, and access to care teams who understand the challenges of living with COPD.
         </p> -->
         <?= $this->ContentBlock->html('who-we-are-content'); ?>
