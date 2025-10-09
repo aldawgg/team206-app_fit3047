@@ -39,13 +39,6 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                             'escape' => false,
                         ]
                     )?>
-                    <?= $this->Html->link(
-                        '<i class="bi bi-pencil-square"></i>',
-                        ['controller' => 'enquiries' , 'action' => 'edit', $enquiry->id],
-                        [
-                            'escape' => false,
-                        ]
-                    ) ?>
                     <?= $this->Form->postLink(
                         '<i class="bi bi-trash"></i>',
                         ['controller' => 'enquiries' , 'action' => 'delete', $enquiry->id],

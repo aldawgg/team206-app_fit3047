@@ -98,11 +98,6 @@ $ynBadge = function ($val) {
                             </td>
                             <td class="actions text-center">
                                 <?php if ($isClinician || $isPatient): ?>
-                                    <?= $this->Html->link(
-                                        '<i class="bi bi-pencil-square"></i>',
-                                        ['action' => 'edit', $healthReading->id],
-                                        ['escape' => false, 'class' => 'btn btn-sm btn-outline-primary']
-                                    ) ?>
                                     <?= $this->Form->postLink(
                                         '<i class="bi bi-trash"></i>',
                                         ['action' => 'delete', $healthReading->id],

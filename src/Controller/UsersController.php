@@ -148,6 +148,7 @@ class UsersController extends AppController
             if (!$this->verifyRecaptcha($token)) {
                 $this->Flash->error('Captcha verification failed. Please try again.');
                 $this->Authentication->logout();
+                return $this->redirect(['action' => 'login']);
             }
         }
 
