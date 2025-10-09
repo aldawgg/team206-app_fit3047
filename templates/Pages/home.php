@@ -178,17 +178,20 @@ endif;
                             <div class="card h-100 shadow border-0">
                                 <img class="card-img-top" src="webroot/img/treatments.jpg" alt="COPD Treatments"/>
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">News</div>
-                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">2025 Treatments</h5></a>
-                                    <p class="card-text mb-0">The latest COPD treatments that have taken the medicine world by storm. Global initative for lung disease reports major management breakthroughs.</p>
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Guide</div>
+                                    <?= $this->Html->link(
+                                    '<h5 class="card-title mb-3">Patient Education</h5>',
+                                    'https://www.evergreenclinic.net/_files/ugd/85c791_e2134e96a8de425197b8e5f2b5256ddc.pdf',
+                                    ['escape' => false, 'class' => 'text-decoration-none link-dark stretched-link', 'target' => '_blank', 'rel' => 'noopener noreferrer']) ?>
+                                    <p class="card-text mb-0">Learn the essentials of Chronic Obstructive Pulmonary Disease (COPD) — what it is, how it affects breathing, and ways to manage it in daily life. This easy-to-read guide helps patients and families understand COPD</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-end justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <img class="rounded-circle me-3" src="webroot/img/kelly_icon.jpg" alt="Kelly" width="40" height="40" />
                                             <div class="small">
-                                                <div class="fw-bold">Kelly Rowan</div>
-                                                <div class="text-muted">March 12, 2023 &middot; 6 min read</div>
+                                                <div class="fw-bold">MeiLan King Han</div>
+                                                <div class="text-muted">November 17, 2023 &middot; 10 min read</div>
                                             </div>
                                         </div>
                                     </div>
@@ -199,17 +202,20 @@ endif;
                             <div class="card h-100 shadow border-0">
                                 <img class="card-img-top" src="webroot/img/revolutionary_diagnosis.jpg" alt="Revolutionary Diagnosis" />
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Diagnosis</div>
-                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">Revolutionary Diagnosis</h5></a>
-                                    <p class="card-text mb-0">Advanced imaging techniques show that COPD can be more easily identified allowing patients to recover quicker.</p>
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Exercises</div>
+                                    <?= $this->Html->link(
+                                    '<h5 class="card-title mb-3">Educational Video Series</h5>',
+                                    'https://www.copdfoundation.org/Learn-More/Educational-Materials-Resources/Educational-Video-Series.aspx',
+                                    ['escape' => false, 'class' => 'text-decoration-none link-dark stretched-link', 'target' => '_blank', 'rel' => 'noopener noreferrer']) ?>
+                                    <p class="card-text mb-0">Watch easy-to-follow videos created by the COPD Foundation to learn how to manage your symptoms, use inhalers correctly, and take care of your lungs at home.</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-end justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <img class="rounded-circle me-3" src="webroot/img/josiah_icon.jpg" alt="Josiah" width="40" height="40" />
                                             <div class="small">
-                                                <div class="fw-bold">Josiah Barclay</div>
-                                                <div class="text-muted">March 23, 2023 &middot; 4 min read</div>
+                                                <div class="fw-bold">COPD Foundation</div>
+                                                <div class="text-muted">October 3, 2021 &middot; Watch </div>
                                             </div>
                                         </div>
                                     </div>
@@ -220,17 +226,20 @@ endif;
                             <div class="card h-100 shadow border-0">
                                 <img class="card-img-top" src="webroot/img/mental_health.jpg" alt="Mental Health" />
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Articles</div>
-                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">Self-care and Mental Health</h5></a>
-                                    <p class="card-text mb-0">Studies show that alleviating mental issues can help in the fight against COPD. Experts suggest deep sleep techniques as a form of mental recovery.</p>
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">News</div>
+                                    <?= $this->Html->link(
+                                    '<h5 class="card-title mb-3">New Treatment Option</h5>',
+                                    'https://www.hcplive.com/view/gold-2025-report-ensifentrine-a-new-treatment-in-copd',
+                                    ['escape' => false, 'class' => 'text-decoration-none link-dark stretched-link', 'target' => '_blank', 'rel' => 'noopener noreferrer']) ?>
+                                    <p class="card-text mb-0">The latest global COPD guidelines now include new therapy, such as ensifentrine, that target specific lung and immune pathways — expanding treatment options beyond traditional inhalers.</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-end justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <img class="rounded-circle me-3" src="webroot/img/evelyn_icon.jpg" alt="Evelyn" width="40" height="40" />
                                             <div class="small">
-                                                <div class="fw-bold">Evelyn Martinez</div>
-                                                <div class="text-muted">April 2, 2023 &middot; 10 min read</div>
+                                                <div class="fw-bold">M. Bradley Drummond</div>
+                                                <div class="text-muted">January 20, 2025 &middot; 5 min read</div>
                                             </div>
                                         </div>
                                     </div>
