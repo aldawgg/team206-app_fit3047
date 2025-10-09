@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
-    <?= $this->Html->meta('icon') ?>
+    <?= $this->Html->meta('icon', 'img/favicon.ico'); ?>
 
     <title>
         <?= $this->fetch('title') ?>
@@ -41,7 +41,7 @@
             <a class="sidebar-brand d-flex align-items-center justify-content-center py-3"
                href="<?= $this->Url->build('/') ?>"
                aria-label="Zenith TeleHealth Home">
-                <?= $this->Html->image('zenith_logo.png', [
+                <?= $this->Html->image('zenith_logo-transparent.png', [
                     'alt' => 'Zenith TeleHealth',
                     'style' => 'height:65px;width:auto;display:block;'
                 ]) ?>

@@ -67,7 +67,7 @@ endif;
         <meta name="author" content="" />
         <title>Zenith Telehealth - COPD Clinic</title>
         <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <?= $this->Html->meta('icon', 'img/favicon.ico'); ?>
         <!-- <?= $this->Html->meta('icon') ?> -->
 
         <?= $this->Html->css('webroot/vendor/fontawesome-free/css/all.min.css') ?>
@@ -84,7 +84,7 @@ endif;
                 <div class="container px-5">
                     <a class="navbar-brand fw-semibold d-flex align-items-center"
                        href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'display', 'home']) ?>">
-                        <?= $this->Html->image('zenith_logo.png', [
+                        <?= $this->Html->image('zenith_logo-transparent.png', [
                             'alt' => 'Zenith TeleHealth',
                             'style' => 'height:100px;width:auto;display:block;'
                         ]) ?>
