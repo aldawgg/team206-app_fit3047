@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use Cake\Http\Client\Message;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
@@ -64,37 +65,92 @@ class HealthReadingsTable extends Table
         $validator
             ->decimal('forced_vital_capacity')
             ->requirePresence('forced_vital_capacity', 'create')
-            ->notEmptyString('forced_vital_capacity');
+            ->notEmptyString('forced_vital_capacity')
+            ->add('forced_vital_capacity', 'custom', [
+                'rule' => function($value, $context) {
+                    if ($value > 10) {
+                        return 'Value exceeds the limit';
+                    }
+                    return true;
+                },
+            ]);
 
         $validator
             ->decimal('forced_expiratory_volume')
             ->requirePresence('forced_expiratory_volume', 'create')
-            ->notEmptyString('forced_expiratory_volume');
+            ->notEmptyString('forced_expiratory_volume')
+            ->add('forced_expiratory_volume', 'custom', [
+                'rule' => function($value, $context) {
+                    if ($value > 10) {
+                        return 'Value exceeds the limit';
+                    }
+                    return true;
+                },
+            ]);
 
         $validator
             ->nonNegativeInteger('oxygen_saturation_level')
             ->requirePresence('oxygen_saturation_level', 'create')
-            ->notEmptyString('oxygen_saturation_level');
-
+            ->notEmptyString('oxygen_saturation_level')
+            ->add('oxygen_saturation_level', 'custom', [
+                'rule' => function($value, $context) {
+                    if ($value > 100) {
+                        return 'Value exceeds the limit';
+                    }
+                    return true;
+                },
+            ]);
         $validator
             ->nonNegativeInteger('respiratory_rate')
             ->requirePresence('respiratory_rate', 'create')
-            ->notEmptyString('respiratory_rate');
+            ->notEmptyString('respiratory_rate')
+            ->add('respiratory_rate', 'custom', [
+                'rule' => function($value, $context) {
+                    if ($value > 70) {
+                        return 'Value exceeds the limit';
+                    }
+                    return true;
+                },
+            ]);
 
         $validator
             ->nonNegativeInteger('blood_pressure')
             ->requirePresence('blood_pressure', 'create')
-            ->notEmptyString('blood_pressure');
+            ->notEmptyString('blood_pressure')
+            ->add('blood_pressure', 'custom', [
+                'rule' => function($value, $context) {
+                    if ($value > 300) {
+                        return 'Value exceeds the limit';
+                    }
+                    return true;
+                },
+            ]);
 
         $validator
             ->nonNegativeInteger('blood_oxygen_saturation')
             ->requirePresence('blood_oxygen_saturation', 'create')
-            ->notEmptyString('blood_oxygen_saturation');
+            ->notEmptyString('blood_oxygen_saturation')
+            ->add('blood_oxygen_saturation', 'custom', [
+                'rule' => function($value, $context) {
+                    if ($value > 100) {
+                        return 'Value exceeds the limit';
+                    }
+                    return true;
+                },
+            ]);
 
         $validator
             ->nonNegativeInteger('heart_rate')
             ->requirePresence('heart_rate', 'create')
-            ->notEmptyString('heart_rate');
+            ->notEmptyString('heart_rate')
+            ->add('heart_rate', 'custom', [
+                'rule' => function($value, $context) {
+                    if ($value > 160) {
+                        return 'Value exceeds the limit';
+                    }
+                    return true;
+                },
+            ]);
 
         $validator
             ->boolean('fatigue')

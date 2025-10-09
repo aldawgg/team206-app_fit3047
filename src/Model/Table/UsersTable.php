@@ -100,6 +100,11 @@ class UsersTable extends Table
             ]);
 
         $validator
+            ->requirePresence('password_confirm', 'create')
+            ->sameAs('password_confirm', 'password', 'Both passwords must match');
+
+
+        $validator
             ->scalar('first_name')
             ->maxLength('first_name', 120)
             ->requirePresence('first_name', 'create')
@@ -111,9 +116,18 @@ class UsersTable extends Table
             ->requirePresence('last_name', 'create')
             ->notEmptyString('last_name');
 
-            $validator
+        $validator
             ->notEmptyString('role')
             ->requirePresence('role', 'create');
+
+        $validator
+            ->uuid('nonce')
+            ->maxLength('nonce', 128)
+            ->allowEmptyString('nonce');
+
+        $validator
+            ->dateTime('nonce_expiry')
+            ->allowEmptyDateTime('nonce_expiry');
 
         return $validator;
     }

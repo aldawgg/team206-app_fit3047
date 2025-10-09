@@ -11,7 +11,7 @@
             <!-- Buttons -->
             <?= $this->Html->link(
                 '<i class="bi bi-arrow-left"></i>',
-                ['action' => 'index'],
+                'javascript:history.back()',
                 ['class' => 'btn btn-light btn-sm mr-2', 'escape' => false, 'title' => 'Back']
             ) ?>
 

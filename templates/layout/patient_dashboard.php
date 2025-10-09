@@ -26,7 +26,6 @@
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
 
-    <script src="vendor/jquery/jquery.min.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
 </head>
 
@@ -39,12 +38,15 @@
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
             <!-- Sidebar - Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'display']) ?>">
-                <div class="sidebar-brand-icon rotate-n-15">
-                    <i class="fas fa-laugh-wink"></i>
-                </div>
-                <div class="sidebar-brand-text mx-3">Zenith TeleHealth</div>
+            <a class="sidebar-brand d-flex align-items-center justify-content-center py-3"
+               href="<?= $this->Url->build('/') ?>"
+               aria-label="Zenith TeleHealth Home">
+                <?= $this->Html->image('zenith_logo.png', [
+                    'alt' => 'Zenith TeleHealth',
+                    'style' => 'height:65px;width:auto;display:block;'
+                ]) ?>
             </a>
+
 
             <!-- Divider -->
             <hr class="sidebar-divider my-0">
@@ -66,37 +68,26 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'showEnquiry'])?>" data-toggle="collapse" data-target="#collapseTwo"
-                    aria-expanded="true" aria-controls="collapseTwo">
-                    <i class="fas fa-fw fa-cog"></i>
-                    <span>Enquiries</span>
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
+                   aria-expanded="true" aria-controls="collapseTwo">
+                    <i class="fas fa-fw fa-inbox"></i>
+                    <span>Inbox</span>
                 </a>
                 <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Custom Components:</h6>
-                        <a class="collapse-item" href="buttons.html">Buttons</a>
-                        <a class="collapse-item" href="cards.html">Cards</a>
+                        <a class="collapse-item" href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'showEnquiry'])?>">My Enquiries</a>
+                        <a class="collapse-item" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'patientInbox'])?>">Received Messages</a>
                     </div>
                 </div>
             </li>
 
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'HealthReadings', 'action' => 'patientReadings'])?>" data-toggle="collapse" data-target="#collapseUtilities"
+                <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'HealthReadings', 'action' => 'patientReadings'])?>"
                     aria-expanded="true" aria-controls="collapseUtilities">
                     <i class="fas fa-fw fa-wrench"></i>
                     <span>Health Readings</span>
                 </a>
-                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Custom Utilities:</h6>
-                        <a class="collapse-item" href="utilities-color.html">Colors</a>
-                        <a class="collapse-item" href="utilities-border.html">Borders</a>
-                        <a class="collapse-item" href="utilities-animation.html">Animations</a>
-                        <a class="collapse-item" href="utilities-other.html">Other</a>
-                    </div>
-                </div>
             </li>
 
 
@@ -155,10 +146,35 @@
                                 </form>
                             </div>
                         </li>
-
-                        <!-- Nav Item - Alerts -->
-                        <li>
-                            <a href="<?= $this->Url->build([ 'controller' => 'Users', 'action' => 'logout'])?>"><i class="fas fa-door-open"></i>Logout</a>
+                        <!-- Notif dropdown -->
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle text-primary" href="#" id="alertsDropdown" role="button" data-toggle="dropdown">
+                                <i class="fas fa-bell fa-fw"></i>
+                                <?php if ($needsReminder): ?>
+                                <span class="badge badge-danger badge-counter">!</span>
+                                <?php endif; ?>
+                            </a>
+                            <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="alertsDropdown">
+                                <h6 class="dropdown-header">
+                                    Notifications
+                                </h6>
+                                <?php if ($needsReminder): ?>
+                                <a class="dropdown-item d-flex align-items-center" href="<?= $this->Url->build(['controller' => 'HealthReadings', 'action' => 'add']) ?>">
+                                    <div>
+                                        <div class="small text-gray-500">Health Data Reminder</div>
+                                        <span class="font-weight-bold">3 days has passed since your last health reading, please update ASAP.</span>
+                                    </div>
+                                </a>
+                                <?php endif; ?>
+                                <div class="dropdown-item text-center small text-gray-500">No new notifications</div>
+                            </div>
+                        </li>
+                        <!-- Logout button -->
+                        <li class="nav-item no-arrow mx-1">
+                            <a class="nav-link text-primary" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'logout']) ?>">
+                                <i class="fas fa-door-open"></i>
+                                <span class="ml-1">Logout</span>
+                            </a>
                         </li>
 
                         <!-- Nav Item - Messages -->
@@ -225,13 +241,10 @@
     </div>
 
     <!-- Bootstrap core JavaScript-->
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Core plugin JavaScript-->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-
-    <!-- Custom scripts for all pages-->
-    <script src="js/sb-admin-2.min.js"></script>
+    <?= $this->Html->script('/vendor/jquery/jquery.min.js') ?>
+    <?= $this->Html->script('/vendor/bootstrap/js/bootstrap.bundle.min.js') ?>
+    <?= $this->Html->script('/vendor/jquery-easing/jquery.easing.min.js') ?>
+    <?= $this->Html->script('/js/sb-admin-2.min.js') ?>
 
     <!-- Page level plugins -->
     <script src="vendor/chart.js/Chart.min.js"></script>

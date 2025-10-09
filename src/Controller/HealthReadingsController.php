@@ -3,19 +3,20 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\NotFoundException;
+use Cake\Http\Exception\UnauthorizedException;
+use Cake\ORM\TableRegistry;
+
 /**
  * HealthReadings Controller
  *
  * @property \App\Model\Table\HealthReadingsTable $HealthReadings
+ * @property \App\Model\Table\UsersTable $Users
  * @property \Authorization\Controller\Component\AuthorizationComponent $Authorization
  */
 class HealthReadingsController extends AppController
 {
-    /**
-     * Initialize controller
-     *
-     * @return void
-     */
     public function initialize(): void
     {
         parent::initialize();
@@ -23,126 +24,175 @@ class HealthReadingsController extends AppController
         $this->loadComponent('Authorization.Authorization');
         $this->Authorization->skipAuthorization();
 
+        // Table locator (avoids loadModel())
+        $this->HealthReadings = TableRegistry::getTableLocator()->get('HealthReadings');
+        $this->Users          = TableRegistry::getTableLocator()->get('Users');
     }
 
     /**
-     * Index method
-     *
-     * @return \Cake\Http\Response|null|void Renders view
+     * PATIENT: view their own readings (preferred URL for patients)
      */
     public function index()
     {
-        $query = $this->HealthReadings->find()
-            ->contain(['Users']);
-        $this->Authorization->skipAuthorization();
-        $healthReadings = $this->paginate($query);
+        $identity = $this->request->getAttribute('identity');
+        if (!$identity) {
+            throw new \Cake\Http\Exception\UnauthorizedException('Please sign in.');
+        }
 
+        $query = $this->HealthReadings->find()
+            ->where(['HealthReadings.user_id' => $identity->id])
+            ->order(['HealthReadings.created' => 'DESC']);
+
+        $healthReadings = $this->paginate($query);
         $this->set(compact('healthReadings'));
+
+        // use your existing view file
+        return $this->render('patient_readings');
     }
 
     /**
-     * View method
-     *
-     * @param string|null $id Health Reading id.
-     * @return \Cake\Http\Response|null|void Renders view
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * View a single reading (optional)
      */
     public function view($id = null)
     {
         $healthReading = $this->HealthReadings->get($id, contain: ['Users']);
-        $this->Authorization->skipAuthorization();
         $this->set(compact('healthReading'));
     }
 
     /**
-     * Add method
-     *
-     * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
+     * PATIENT: add a new reading
      */
     public function add()
     {
+        $identity = $this->request->getAttribute('identity');
+        if (!$identity) {
+            throw new UnauthorizedException('Please sign in.');
+        }
+
         $healthReading = $this->HealthReadings->newEmptyEntity();
-        $this->Authorization->skipAuthorization();
+
         if ($this->request->is('post')) {
             $healthReading = $this->HealthReadings->patchEntity($healthReading, $this->request->getData());
-
-            $user = $this->request->getAttribute('identity');
-            if ($user) {
-                $healthReading->user_id = $user->id;
-            }
+            $healthReading->user_id = $identity->id;
 
             if ($this->HealthReadings->save($healthReading)) {
                 $this->Flash->success(__('The health reading has been saved.'));
-
-                return $this->redirect(['action' => 'patientReadings', 'id' => $healthReading->id]);
+                return $this->redirect(['action' => 'index']);
             }
             $this->Flash->error(__('The health reading could not be saved. Please, try again.'));
         }
-        $users = $this->HealthReadings->Users->find('list', limit: 200)->all();
+
+        $users = $this->Users->find('list', limit: 200)->all();
         $this->set(compact('healthReading', 'users'));
     }
 
     /**
-     * Edit method
-     *
-     * @param string|null $id Health Reading id.
-     * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * PATIENT: edit their own reading
      */
     public function edit($id = null)
     {
-        $healthReading = $this->HealthReadings->get($id, contain: []);
-        $this->Authorization->skipAuthorization();
+        $identity = $this->request->getAttribute('identity');
+        if (!$identity) {
+            throw new UnauthorizedException('Please sign in.');
+        }
+
+        $healthReading = $this->HealthReadings->get($id);
+
+
         if ($this->request->is(['patch', 'post', 'put'])) {
             $healthReading = $this->HealthReadings->patchEntity($healthReading, $this->request->getData());
             if ($this->HealthReadings->save($healthReading)) {
                 $this->Flash->success(__('The health reading has been saved.'));
-
-                return $this->redirect(['action' => 'patientReadings', 'id' => $healthReading->id]);
+                return $this->redirect(['action' => 'index']);
             }
             $this->Flash->error(__('The health reading could not be saved. Please, try again.'));
         }
-        $users = $this->HealthReadings->Users->find('list', limit: 200)->all();
+
+        $users = $this->Users->find('list', limit: 200)->all();
         $this->set(compact('healthReading', 'users'));
     }
 
     /**
-     * Delete method
-     *
-     * @param string|null $id Health Reading id.
-     * @return \Cake\Http\Response|null Redirects to index.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * PATIENT: delete their own reading
      */
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
+
+        $identity = $this->request->getAttribute('identity');
+        if (!$identity) {
+            throw new UnauthorizedException('Please sign in.');
+        }
+
         $healthReading = $this->HealthReadings->get($id);
-        $this->Authorization->skipAuthorization();
+
         if ($this->HealthReadings->delete($healthReading)) {
             $this->Flash->success(__('The health reading has been deleted.'));
         } else {
             $this->Flash->error(__('The health reading could not be deleted. Please, try again.'));
         }
 
-        return $this->redirect(['action' => 'patientReadings', 'id' => $healthReading->id]);
-    }
-
-
-    public function patientReadings()
-    {
-
-        $user = $this->request->getAttribute('identity');
-
-        $query = $this->HealthReadings->find()
-            ->where(['user_id' => $user->id]);
-
-        $healthReadings = $this->paginate($query);
-
-        $this->set(compact('healthReadings'));
+        return $this->redirect(['action' => 'index']);
     }
 
     /**
-     * Sets the view option for user and admins to use their respective dashboards (Global)
+     * CLINICIAN: view readings for a specific patient
+     * PATIENT: if they land here, allow only when $patientId is them (or null)
+     */
+    public function patientReadings($patientId = null)
+    {
+        $identity = $this->request->getAttribute('identity');
+        if (!$identity) {
+            throw new UnauthorizedException('Please sign in.');
+        }
+
+        $role = $identity->role ?? 'user';
+
+
+        if ($role !== 'clinician') {
+            $targetId = $patientId ?? $identity->id;
+            if ((int)$targetId !== (int)$identity->id) {
+                throw new ForbiddenException('You can only view your own readings.');
+            }
+
+            $patient = $this->Users->get($identity->id, fields: ['id', 'first_name', 'last_name', 'email']);
+            $query = $this->HealthReadings->find()
+                ->where(['HealthReadings.user_id' => $identity->id])
+                ->order(['HealthReadings.created' => 'DESC']);
+
+            $healthReadings = $this->paginate($query);
+
+            $this->set(compact('healthReadings', 'patient'));
+            return $this->render('patient_readings');
+        }
+
+        // Clinician flow
+        if ($patientId === null) {
+            throw new NotFoundException('Patient id is required.');
+        }
+
+        $patient = $this->Users->find()
+            ->select(['id', 'first_name', 'last_name', 'email', 'clinician_id'])
+            ->where(['Users.id' => $patientId])
+            ->firstOrFail();
+
+        // Only allow clinicians assigned to this patient
+        if ((int)$patient->clinician_id !== (int)$identity->id) {
+            throw new ForbiddenException('You are not assigned to this patient.');
+        }
+
+        $query = $this->HealthReadings->find()
+            ->where(['HealthReadings.user_id' => $patient->id])
+            ->order(['HealthReadings.created' => 'DESC']);
+
+        $healthReadings = $this->paginate($query);
+
+        $this->set(compact('healthReadings', 'patient'));
+        return $this->render('patient_readings');
+    }
+
+    /**
+     * Global layout switching
      */
     public function beforeRender(\Cake\Event\EventInterface $event)
     {
@@ -150,7 +200,7 @@ class HealthReadingsController extends AppController
 
         $user = $this->request->getAttribute('identity');
         if ($user) {
-            if ($user->role === 'clinician') {
+            if (($user->role ?? null) === 'clinician') {
                 $this->viewBuilder()->setLayout('clinician_dashboard');
             } else {
                 $this->viewBuilder()->setLayout('patient_dashboard');
@@ -158,4 +208,3 @@ class HealthReadingsController extends AppController
         }
     }
 }
-

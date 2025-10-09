@@ -68,6 +68,8 @@ class EnquiriesController extends AppController
             $user = $this->request->getAttribute('identity');
             if ($user){
                 $enquiry->user_id = $user->id;
+                $enquiry->email = $user->email;
+                $enquiry->full_name = $user->first_name . ' ' . $user->last_name;
             }
 
             if ($this->Enquiries->save($enquiry)) {
@@ -134,6 +136,38 @@ class EnquiriesController extends AppController
         return $this->redirect(['action' => 'index']);
     }
 
+    public function messagePatient($patientId = null)
+    {
+        $user = $this->request->getAttribute('identity');
+        $patient = $this->Enquiries->Users->get($patientId);
+        $enquiry = $this->Enquiries->newEmptyEntity();
+
+        if ($this->request->is('post')) {
+            $enquiry = $this->Enquiries->patchEntity($enquiry, $this->request->getData());
+            $enquiry->user_id = $user->id;
+            $enquiry->recipient_id = $patientId;
+            $enquiry->email = $user->email;
+            $enquiry->full_name = $user->first_name . ' ' . $user->last_name;
+
+            if ($this->Enquiries->save($enquiry)) {
+                $this->Flash->success(__('Enquiry sent to patient.'));
+                return $this->redirect($this->referer());
+            }
+            $this->Flash->error(__('Unable to send enquiry.'));
+        }
+
+        $this->set(compact('enquiry', 'patient'));
+    }
+
+    public function patientInbox()
+    {
+        $user = $this->request->getAttribute('identity');
+        $query = $this->Enquiries->find()
+            ->where(['recipient_id' => $user->id]);
+        $enquiries = $this->paginate($query);
+        $this->set(compact('enquiries'));
+    }
+
      /**
      * Sets the view option for user and admins to use their respective dashboards (Global)
      */
@@ -190,6 +224,7 @@ class EnquiriesController extends AppController
                 $this->Enquiries->save($enquiry);
             }
 
-        return $this->redirect(['action' => 'index']);
+        return $this->redirect($this->referer());
     }
+
 }

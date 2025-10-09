@@ -7,7 +7,9 @@ namespace App\Controller;
 use Cake\Core\Configure;
 use Cake\Http\Client;
 use Cake\Event\EventInterface;
+use Cake\I18n\DateTime;
 use Cake\Mailer\Mailer;
+use Cake\Utility\Security;
 
 /**
  * Users Controller
@@ -27,7 +29,7 @@ class UsersController extends AppController
     {
 
         parent::initialize();
-        $this->Authentication->allowUnauthenticated(['login']);
+        $this->Authentication->allowUnauthenticated(['login','forgotPassword', 'resetPassword']);
         $this->Authorization->skipAuthorization();
     }
 
@@ -127,7 +129,7 @@ class UsersController extends AppController
         parent::beforeFilter($event);
         // Configure the login action to not require authentication, preventing
         // the infinite redirect loop issue
-        $this->Authentication->addUnauthenticatedActions(['login', 'add']); //add any actions that do not require authentication here
+        $this->Authentication->addUnauthenticatedActions(['login', 'add','forgotPassword', 'resetPassword']); //add any actions that do not require authentication here
     }
 
     /**
@@ -185,12 +187,15 @@ class UsersController extends AppController
         }
     }
 
-    public function forgotPassword() {
+    public function forgotPassword()
+    {
         $this->Authorization->skipAuthorization();
         if ($this->request->is('post')) {
             $user = $this->Users->findByEmail($this->request->getData('email'))->first();
             if ($user) {
-                if($this->Users->save($user)){
+                $user->nonce = Security::randomString(128);
+                $user->nonce_expiry = new DateTime('7 days');
+                if ($this->Users->save($user)) {
                     $mailer = new Mailer('default');
                     $mailer->setSender('zenith.telehealth@email.com');
 
@@ -203,21 +208,70 @@ class UsersController extends AppController
                         ->viewBuilder()
                         ->setTemplate('reset_password');
 
+                    $mailer
+                        ->setViewVars([
+                            'first_name' => $user->first_name,
+                            'last_name' => $user->last_name,
+                            'nonce' => $user->nonce,
+                            'email' => $user->email,
+                        ]);
+
                     if (!$mailer->deliver()) {
                         $this->Flash->error('Error encountered with email verification. Please try again. ');
 
                         return $this->render();
-                    }
-                }
-                $this->Flash->success('A verification message has been sent to your email.');
-                return $this->redirect(['action' => 'login']);
-            }
 
-            if (!$user) {
-                $this->Flash->error('Email not found');
+                    }
+                    $this->Flash->success('A verification message has been sent to your email.');
+                    return $this->redirect(['action' => 'login']);
+                }
+
+                if (!$user) {
+                    $this->Flash->error('Email not found');
+                }
             }
         }
     }
+
+    /**
+     * Reset Password method
+     *
+     * @param string|null $nonce Reset password nonce
+     * @return \Cake\Http\Response|null|void Redirects on successful password reset, renders view otherwise.
+     */
+    public function resetPassword(?string $nonce = null)
+    {
+        $this->Authorization->skipAuthorization();
+        $user = $this->Users->findByNonce($nonce)->first();
+
+        // If nonce cannot find the user, or nonce is expired, prompt for re-reset password
+        if (!$user || $user->nonce_expiry < DateTime::now()) {
+            $this->Flash->error('Your link is invalid or expired. Please try again.');
+
+            return $this->redirect(['action' => 'forgotPassword']);
+        }
+
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            // Used a different validation set in Model/Table file to ensure both fields are filled
+            $user = $this->Users->patchEntity($user, $this->request->getData());
+
+            // Also clear the nonce-related fields on successful password resets.
+            // This ensures that the reset link can't be used a second time.
+            $user->nonce = null;
+            $user->nonce_expiry = null;
+
+            if ($this->Users->save($user)) {
+                $this->Flash->success('Your password has been successfully reset. Please login with new password. ');
+
+                return $this->redirect(['action' => 'login']);
+            }
+            $this->Flash->error('The password cannot be reset. Please try again.');
+        }
+
+        $this->set(compact('user'));
+    }
+
+
     private function verifyRecaptcha(string $token): bool
     {
         $secret = (string)(Configure::read('Security.recaptcha.secret') ?? '');
@@ -269,6 +323,22 @@ class UsersController extends AppController
         $user = $this->Users->get($identity->id, contain: ['Enquiries']);
         //Passes enquiry data to view
         $this->set('enquiries', $user->enquiries);
+    }
+
+    /**
+     * Method to show enquiries assigned to a clinician
+     */
+    public function patientEnquiries()
+    {
+        $identity = $this->request->getAttribute('identity');
+        $clinicianId = $identity->id;
+
+        $enquiries = $this->fetchTable('Enquiries')->find()
+            ->contain('Users')
+            ->where(['Users.clinician_id' => $clinicianId])
+            ;
+        $enquiries = $this->paginate($enquiries);
+        $this->set(compact('enquiries'));
     }
 
     /**

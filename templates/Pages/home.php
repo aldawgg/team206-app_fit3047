@@ -82,7 +82,14 @@ endif;
             <!-- Navigation-->
             <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
                 <div class="container px-5">
-                    <a class="navbar-brand fw-semibold" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'home'])?>">Zenith Telehealth</a>
+                    <a class="navbar-brand fw-semibold d-flex align-items-center"
+                       href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'display', 'home']) ?>">
+                        <?= $this->Html->image('zenith_logo.png', [
+                            'alt' => 'Zenith TeleHealth',
+                            'style' => 'height:100px;width:auto;display:block;'
+                        ]) ?>
+                    </a>
+
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-3">
@@ -115,15 +122,21 @@ endif;
                     <div class="row gx-5 align-items-center justify-content-center">
                         <div class="col-lg-8 col-xl-7 col-xxl-6">
                             <div class="my-5 text-center text-xl-start">
-                                <h1 class="display-5 fw-bolder text-white mb-2">We care for those affected by COPD</h1>
-                                <p class="lead fw-normal text-white-50 mb-4">The #1 leading clinic in COPD research</p>
+                                <!-- <h1 class="display-5 fw-bolder text-white mb-2">We care for those affected by COPD</h1>
+                                <p class="lead fw-normal text-white-50 mb-4">The #1 leading clinic in COPD research</p> -->
+                                <?= $this->ContentBlock->html('header-content'); ?>
                                 <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
                                     <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#features">Get Started</a>
                                     <a class="btn btn-outline-light btn-lg px-4" href="#!">Learn More</a>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xl-5 col-xxl-6 d-none d-xl-block text-center"><img class="img-fluid rounded-3 my-5" src="webroot/img/doctor.png" alt="..." /></div>
+                        <div class="col-xl-5 col-xxl-6 d-none d-xl-block text-center">
+                            <!-- <img class="img-fluid rounded-3 my-5" src="webroot/img/doctor.png" alt="..." /> -->
+                            <?php
+                                echo $this->Html->image('doctor.png', ['class' => 'img-fluid rounded-3 my-5'], ['alt' => 'Homepage doctor']);
+                            ?>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -165,17 +178,20 @@ endif;
                             <div class="card h-100 shadow border-0">
                                 <img class="card-img-top" src="webroot/img/treatments.jpg" alt="COPD Treatments"/>
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">News</div>
-                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">2025 Treatments</h5></a>
-                                    <p class="card-text mb-0">The latest COPD treatments that have taken the medicine world by storm. Global initative for lung disease reports major management breakthroughs.</p>
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Guide</div>
+                                    <?= $this->Html->link(
+                                    '<h5 class="card-title mb-3">Patient Education</h5>',
+                                    'https://www.evergreenclinic.net/_files/ugd/85c791_e2134e96a8de425197b8e5f2b5256ddc.pdf',
+                                    ['escape' => false, 'class' => 'text-decoration-none link-dark stretched-link', 'target' => '_blank', 'rel' => 'noopener noreferrer']) ?>
+                                    <p class="card-text mb-0">Learn the essentials of Chronic Obstructive Pulmonary Disease (COPD) — what it is, how it affects breathing, and ways to manage it in daily life. This easy-to-read guide helps patients and families understand COPD</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-end justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <img class="rounded-circle me-3" src="webroot/img/kelly_icon.jpg" alt="Kelly" width="40" height="40" />
                                             <div class="small">
-                                                <div class="fw-bold">Kelly Rowan</div>
-                                                <div class="text-muted">March 12, 2023 &middot; 6 min read</div>
+                                                <div class="fw-bold">MeiLan King Han</div>
+                                                <div class="text-muted">November 17, 2023 &middot; 10 min read</div>
                                             </div>
                                         </div>
                                     </div>
@@ -186,17 +202,20 @@ endif;
                             <div class="card h-100 shadow border-0">
                                 <img class="card-img-top" src="webroot/img/revolutionary_diagnosis.jpg" alt="Revolutionary Diagnosis" />
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Diagnosis</div>
-                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">Revolutionary Diagnosis</h5></a>
-                                    <p class="card-text mb-0">Advanced imaging techniques show that COPD can be more easily identified allowing patients to recover quicker.</p>
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Exercises</div>
+                                    <?= $this->Html->link(
+                                    '<h5 class="card-title mb-3">Educational Video Series</h5>',
+                                    'https://www.copdfoundation.org/Learn-More/Educational-Materials-Resources/Educational-Video-Series.aspx',
+                                    ['escape' => false, 'class' => 'text-decoration-none link-dark stretched-link', 'target' => '_blank', 'rel' => 'noopener noreferrer']) ?>
+                                    <p class="card-text mb-0">Watch easy-to-follow videos created by the COPD Foundation to learn how to manage your symptoms, use inhalers correctly, and take care of your lungs at home.</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-end justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <img class="rounded-circle me-3" src="webroot/img/josiah_icon.jpg" alt="Josiah" width="40" height="40" />
                                             <div class="small">
-                                                <div class="fw-bold">Josiah Barclay</div>
-                                                <div class="text-muted">March 23, 2023 &middot; 4 min read</div>
+                                                <div class="fw-bold">COPD Foundation</div>
+                                                <div class="text-muted">October 3, 2021 &middot; Watch </div>
                                             </div>
                                         </div>
                                     </div>
@@ -207,17 +226,20 @@ endif;
                             <div class="card h-100 shadow border-0">
                                 <img class="card-img-top" src="webroot/img/mental_health.jpg" alt="Mental Health" />
                                 <div class="card-body p-4">
-                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">Articles</div>
-                                    <a class="text-decoration-none link-dark stretched-link" href="#!"><h5 class="card-title mb-3">Self-care and Mental Health</h5></a>
-                                    <p class="card-text mb-0">Studies show that alleviating mental issues can help in the fight against COPD. Experts suggest deep sleep techniques as a form of mental recovery.</p>
+                                    <div class="badge bg-primary bg-gradient rounded-pill mb-2">News</div>
+                                    <?= $this->Html->link(
+                                    '<h5 class="card-title mb-3">New Treatment Option</h5>',
+                                    'https://www.hcplive.com/view/gold-2025-report-ensifentrine-a-new-treatment-in-copd',
+                                    ['escape' => false, 'class' => 'text-decoration-none link-dark stretched-link', 'target' => '_blank', 'rel' => 'noopener noreferrer']) ?>
+                                    <p class="card-text mb-0">The latest global COPD guidelines now include new therapy, such as ensifentrine, that target specific lung and immune pathways — expanding treatment options beyond traditional inhalers.</p>
                                 </div>
                                 <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
                                     <div class="d-flex align-items-end justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <img class="rounded-circle me-3" src="webroot/img/evelyn_icon.jpg" alt="Evelyn" width="40" height="40" />
                                             <div class="small">
-                                                <div class="fw-bold">Evelyn Martinez</div>
-                                                <div class="text-muted">April 2, 2023 &middot; 10 min read</div>
+                                                <div class="fw-bold">M. Bradley Drummond</div>
+                                                <div class="text-muted">January 20, 2025 &middot; 5 min read</div>
                                             </div>
                                         </div>
                                     </div>
@@ -234,7 +256,12 @@ endif;
         <footer class="bg-dark py-4 mt-auto">
             <div class="container px-5">
                 <div class="row align-items-center justify-content-between flex-column flex-sm-row">
-                    <div class="col-auto"><div class="small m-0 text-white">Copyright &copy; Zenith Telehealth 2025</div></div>
+                    <div class="col-auto">
+                        <div class="small m-0 text-white">
+                            <!-- Copyright &copy; Zenith Telehealth 2025 -->
+                             <?= $this->ContentBlock->text('copyright-message'); ?>
+                        </div>
+                    </div>
                     <div class="col-auto">
                         <a class="link-light small" href="#!">Privacy</a>
                         <span class="text-white mx-1">&middot;</span>
