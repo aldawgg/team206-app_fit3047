@@ -58,12 +58,19 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                                 'confirm' => __('Are you sure you want to delete this user?', $user->id),
                             ]
                         ) ?>
+                        <?php if (!empty($user->clinician_id)) : ?>
+                            <?= $this->Html->link(
+                                __('Assign'),
+                                ['action' => 'assign', $user->id],
+                                ['class' => 'btn btn-secondary btn-outline-secondary shadow-sm text-white', 'escapeTitle' => false]
+                            ) ?>
+                        <?php else : ?>
                         <?= $this->Html->link(
                             __('Assign'),
                             ['action' => 'assign', $user->id],
                             ['class' => 'btn btn-sm btn-outline-success shadow-sm', 'escapeTitle' => false]
                         ) ?>
-
+                        <?php endif; ?> 
                     </td>
                 </tr>
                 <?php endforeach; ?>
