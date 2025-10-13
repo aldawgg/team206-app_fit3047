@@ -66,7 +66,8 @@ endif;
         <meta name="author" content="" />
         <title>Zenith Telehealth - COPD Clinic</title>
         <!-- Favicon-->
-        <?= $this->Html->meta('icon') ?>
+        <?= $this->Html->meta('icon', 'img/favicon.ico'); ?>
+
         <?= $this->Html->css('webroot/vendor/fontawesome-free/css/all.min.css') ?>
         <!-- Bootstrap icons-->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />

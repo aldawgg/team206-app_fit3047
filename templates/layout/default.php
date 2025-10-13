@@ -7,7 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
-    <?= $this->Html->meta('icon') ?>
+    <?= $this->Html->meta('icon', 'img/favicon.ico'); ?>
+
+
+
     
     <title>
         <?= $this->fetch('title') ?>

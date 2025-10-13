@@ -142,7 +142,7 @@ if (!empty($user->clinician)) {
                     <?php endif; ?>
                     <div>
                         <?= $this->Html->link(__('Message Clinician'), ['controller' => 'Enquiries', 'action' => 'add'], ['class' => 'btn btn-success mr-2']) ?>
-                        <?= $this->Html->link(__('View Enquiries'), ['controller' => 'Enquiries', 'action' => 'patient_inbox'], ['class' => 'btn btn-outline-success']) ?>
+                        <?= $this->Html->link(__('View Messages'), ['controller' => 'Enquiries', 'action' => 'patient_inbox'], ['class' => 'btn btn-outline-success']) ?>
                     </div>
                 </div>
             </div>

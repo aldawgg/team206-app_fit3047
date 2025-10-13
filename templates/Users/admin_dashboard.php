@@ -136,12 +136,12 @@ if ($displayName === '') {
             <div class="col mb-4" id="content-blocks">
                 <div class="card shadow">
                     <div class="card-header py-3 d-flex align-items-center justify-content-between">
-                        <h6 class="m-0 font-weight-bold text-success"><?= __('Content Blocks Manager (This was a test)') ?></h6>
+                        <h6 class="m-0 font-weight-bold text-success"><?= __('Content Blocks Manager') ?></h6>
                     </div>
 
                     <div class="card-body p-20">
                         <td>
-                           <?= $this->Html->link('Content Blocks', ['plugin' => 'ContentBlocks', 'controller' => 'ContentBlocks', 'action' => 'index']) ?>
+                           <?= $this->Html->link(__('Content Blocks'), ['plugin' => 'ContentBlocks', 'controller' => 'ContentBlocks', 'action' => 'index'], ['class' => 'btn btn-sm btn-info']) ?>
                         </td>
                     </div>
                 </div>
