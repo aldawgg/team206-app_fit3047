@@ -1,4 +1,4 @@
-bin<?php
+<?php
 /**
  * @var \App\View\AppView $this
  * @var array $params
