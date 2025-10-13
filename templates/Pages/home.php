@@ -263,11 +263,12 @@ endif;
                         </div>
                     </div>
                     <div class="col-auto">
-                        <a class="link-light small" href="#!">Privacy</a>
+                        <a class="link-light small" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'privacy'])?>">Privacy</a>
                         <span class="text-white mx-1">&middot;</span>
-                        <a class="link-light small" href="#!">Terms</a>
+                        <a class="link-light small" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'terms'])?>">Terms</a>
                         <span class="text-white mx-1">&middot;</span>
-                        <a class="link-light small" href="#!">Contact</a>
+                        <a class="link-light small" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'add'])?>">Contact</a>
+
                     </div>
                 </div>
             </div>
