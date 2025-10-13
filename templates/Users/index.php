@@ -46,13 +46,13 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                                 'escape' => false,
                             ]
                         )?>
-                        <?= $this->Html->link(
+                        <!-- <?= $this->Html->link(
                             '<i class="bi bi-pencil-square"></i>',
                             ['action' => 'edit', $user->id],
                             [
                                 'escape' => false,
                             ]
-                        ) ?>
+                        ) ?> -->
                         <?= $this->Form->postLink(
                             '<i class="bi bi-trash"></i>',
                             ['action' => 'delete', $user->id],
@@ -85,13 +85,13 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                                 'escape' => false,
                             ]
                         )?>
-                        <?= $this->Html->link(
+                        <!-- <?= $this->Html->link(
                             '<i class="bi bi-pencil-square"></i>',
                             ['action' => 'edit', $user->id],
                             [
                                 'escape' => false,
                             ]
-                        ) ?>
+                        ) ?> -->
                         <?= $this->Form->postLink(
                             '<i class="bi bi-trash"></i>',
                             ['action' => 'delete', $user->id],

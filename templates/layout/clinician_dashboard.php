@@ -38,7 +38,6 @@
 
     <!-- Sidebar -->
     <ul class="navbar-nav bg-gradient-success sidebar sidebar-dark accordion" id="accordionSidebar">
-
         <!-- Sidebar - Brand -->
         <a class="sidebar-brand d-flex align-items-center justify-content-center py-3"
            href="<?= $this->Url->build('/') ?>"
@@ -70,29 +69,10 @@
 
         <!-- View Assigned Patients (direct link, no collapse) -->
         <li class="nav-item">
-            <a class="nav-link" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'assignedPatients']) ?>">
+            <a class="nav-link collapsed" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'assignedPatients']) ?>">
                 <i class="fas fa-users"></i>
                 <span>View Assigned Patients</span>
             </a>
-        </li>
-
-        <!-- Nav Item - Utilities Collapse Menu -->
-        <li class="nav-item">
-<!--            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"-->
-<!--               aria-expanded="true" aria-controls="collapseUtilities">-->
-<!--                <i class="fas fa-fw fa-wrench"></i>-->
-<!--                <span>View clinicians</span>-->
-<!--            </a>-->
-            <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
-                 data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <h6 class="collapse-header">Custom Utilities:</h6>
-                    <a class="collapse-item" href="utilities-color.html">Colors</a>
-                    <a class="collapse-item" href="utilities-border.html">Borders</a>
-                    <a class="collapse-item" href="utilities-animation.html">Animations</a>
-                    <a class="collapse-item" href="utilities-other.html">Other</a>
-                </div>
-            </div>
         </li>
 
         <!-- Divider -->
@@ -121,9 +101,6 @@
                 <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
                     <i class="fa fa-bars"></i>
                 </button>
-
-
-
                 <!-- Topbar Navbar -->
                 <ul class="navbar-nav ml-auto">
                     <!-- comment -->
@@ -218,21 +195,27 @@
     </div>
 </div>
 
-<!-- Bootstrap core JavaScript-->
-<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
 <!-- Core plugin JavaScript-->
-<script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+<?= $this->Html->script("/vendor/jquery-easing/jquery.easing.min.js") ?>
+<!-- <script src="vendor/jquery-easing/jquery.easing.min.js"></script> -->
+
+<!-- Bootstrap core JavaScript-->
+<?= $this->Html->script("/vendor/bootstrap/js/bootstrap.bundle.min.js") ?>
+<!-- <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script> -->
 
 <!-- Custom scripts for all pages-->
-<script src="js/sb-admin-2.min.js"></script>
+<?= $this->Html->script("/js/sb-admin-2.min.js") ?>
+<!-- <script src="js/sb-admin-2.min.js"></script> -->
 
 <!-- Page level plugins -->
-<script src="vendor/chart.js/Chart.min.js"></script>
+ <!-- <?= $this->Html->script("/vendor/chart.js/Chart.min.js") ?> -->
+<!-- <script src="vendor/chart.js/Chart.min.js"></script> -->
 
 <!-- Page level custom scripts -->
-<script src="js/demo/chart-area-demo.js"></script>
-<script src="js/demo/chart-pie-demo.js"></script>
+<!-- <?= $this->Html->script("/js/demo/chart-area-demo.js") ?>
+<?= $this->Html->script("/js/demo/chart-pie-demo.js") ?> -->
+<!-- <script src="js/demo/chart-area-demo.js"></script>
+<script src="js/demo/chart-pie-demo.js"></script> -->
 
 
 <?= $this->fetch('script') ?>

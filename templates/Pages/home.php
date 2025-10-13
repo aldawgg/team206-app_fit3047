@@ -126,8 +126,8 @@ endif;
                                 <p class="lead fw-normal text-white-50 mb-4">The #1 leading clinic in COPD research</p> -->
                                 <?= $this->ContentBlock->html('header-content'); ?>
                                 <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
-                                    <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#features">Get Started</a>
-                                    <a class="btn btn-outline-light btn-lg px-4" href="#!">Learn More</a>
+                                    <a class="btn btn-primary btn-lg px-4 me-sm-3" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'add'])?>">Get Started</a>
+                                    <a class="btn btn-outline-light btn-lg px-4" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'about'])?>">Learn More</a>
                                 </div>
                             </div>
                         </div>
