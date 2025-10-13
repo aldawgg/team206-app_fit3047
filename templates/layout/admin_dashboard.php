@@ -145,8 +145,8 @@
                     </li>
 
                     <!-- Logout -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'logout']) ?>">
+                    <li>
+                        <a  href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'logout']) ?>">
                             <i class="fas fa-door-open"></i>Logout
                         </a>
                     </li>
