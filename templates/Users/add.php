@@ -25,6 +25,9 @@
                     <progress class="mb-3 w-100" value="0" max="100" id="meter"></progress>
                 </div>
                 <?php
+                    echo $this->Form->control('password_confirm', ['required' => true, 'type' => 'password', 'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
+                ?>
+                <?php
                     echo $this->Form->control('first_name', ['required' => true,'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
                     echo $this->Form->control('last_name', ['required' => true,'class' => 'form-control mb-3 w-100', 'label' => ['class' => 'form-label']]);
                     echo $this->Form->control('role', ['required' => true,'class' => 'form-control mb-3 w-100', 'type' => 'select', 'options' => 
