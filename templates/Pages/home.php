@@ -262,6 +262,7 @@ endif;
                              <?= $this->ContentBlock->text('copyright-message'); ?>
                         </div>
                     </div>
+                    <!-- Redirect to Privacy and Terms Page !-->
                     <div class="col-auto">
                         <a class="link-light small" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'privacy'])?>">Privacy</a>
                         <span class="text-white mx-1">&middot;</span>
