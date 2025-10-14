@@ -205,6 +205,7 @@
 
 <!-- Custom scripts for all pages-->
 <?= $this->Html->script("/js/sb-admin-2.min.js") ?>
+<?= $this->Html->script("/js/password-strength.js") ?>
 <!-- <script src="js/sb-admin-2.min.js"></script> -->
 
 <!-- Page level plugins -->

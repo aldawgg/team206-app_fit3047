@@ -245,7 +245,8 @@
     <?= $this->Html->script('/vendor/bootstrap/js/bootstrap.bundle.min.js') ?>
     <?= $this->Html->script('/vendor/jquery-easing/jquery.easing.min.js') ?>
     <?= $this->Html->script('/js/sb-admin-2.min.js') ?>
-
+    
+    <?= $this->Html->script("/js/password-strength.js") ?>
     <!-- Page level plugins -->
     <script src="vendor/chart.js/Chart.min.js"></script>
 
