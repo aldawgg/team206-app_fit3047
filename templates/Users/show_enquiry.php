@@ -45,7 +45,7 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                         [
                             'method' => 'delete',
                             'escape' => false,
-                            'confirm' => __('Are you sure you want to delete this user?', $enquiry->id),
+                            'confirm' => __('Are you sure you want to delete this enquiry?', $enquiry->id),
                         ]
                     ) ?>
                 </td>

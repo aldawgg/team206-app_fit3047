@@ -119,7 +119,6 @@
         <!-- <h1>Managing COPD with Zenith Telehealth</h1>
         <p>We specialise in helping patients manage Chronic Obstructive Pulmonary Disease (COPD) through remote monitoring, secure health data sharing, and access to expert medical advice from home.</p> -->
         <?= $this->ContentBlock->html('about-us-header'); ?>
-        <a href="/appointment.php" class="btn-primary">Send an Enquiry</a>
     </section>
 
     <div class="content">

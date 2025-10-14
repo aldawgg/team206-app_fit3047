@@ -84,7 +84,15 @@ class UsersTable extends Table
             ->scalar('password')
             ->maxLength('password', 96)
             ->requirePresence('password', 'create')
-            ->notEmptyString('password', 'Password is required')
+            ->allowEmptyString('password', 'update')
+            // ->notEmptyString('password', 'Password is required')
+            ->add('password', 'notBlankOnCreate', [
+                'rule' => 'notBlank',
+                'on' => function ($context) {
+                    return $context['newRecord'];
+                },
+                'message' => 'Password is required',
+            ])
             ->minLength('password', 8, 'Password must have at least 8 characters')
             ->add('password', 'custom', [
                 'rule' => function($value, $context) {

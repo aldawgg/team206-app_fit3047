@@ -83,6 +83,13 @@
         </li>
 
         <li class="nav-item">
+            <a class="nav-link collapsed" href="<?= $this->Url->build(['plugin' => 'ContentBlocks', 'controller' => 'ContentBlocks', 'action' => 'index'])?>">
+                <i class="fas fa-tools"></i>
+                <span>Content Blocks</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
             <?php if (isset($authUser) && $authUser->role === 'admin'): ?>
                 <a class="nav-link collapsed" href="<?= $this->Url->build(['plugin' => false, 'controller' => 'Users', 'action' => 'add']) ?>">
                     <i class="fas fa-user-plus"></i>
@@ -145,8 +152,8 @@
                     </li>
 
                     <!-- Logout -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'logout']) ?>">
+                    <li>
+                        <a  href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'logout']) ?>">
                             <i class="fas fa-door-open"></i>Logout
                         </a>
                     </li>

@@ -73,9 +73,12 @@ if (!empty($user->clinician)) {
                 <?php $created = $user->created ?? null;
                 echo $created ? h($created->format('d/m/Y')) : '—'; ?>
             </dd>
-
-            <dt class="text-gray-700"><?= __('Assigned Clinician') ?></dt>
-            <dd class="mb-0"><?= h($assignedClinicianLabel) ?></dd>
+            <?php if($user->role == 'user') : ?>
+                <dt class="text-gray-700"><?= __('Assigned Clinician') ?></dt>
+                <dd class="mb-0"><?= h($assignedClinicianLabel) ?></dd>
+            <?php endif; ?>
+            <!-- <dt class="text-gray-700"><?= __('Assigned Clinician') ?></dt>
+            <dd class="mb-0"><?= h($assignedClinicianLabel) ?></dd> -->
         </dl>
     </div>
     <!-- </div> -->
