@@ -53,7 +53,7 @@ $this->disableAutoLayout();
                 <p>You may request access, correction, or deletion of your personal data (subject to legal limits). Contact us using the details below.</p>
 
                 <h2 class="h5 mt-4">8. Contact</h2>
-                <p>Email: support@zenithtelehealth.example<br>Address: 100 Zenith Drive, Melbourne VIC 3000, Australia</p>
+                <p>Email: support@zenithtelehealth.com<br>Address: 67 Lt Lonsdale St Melbourne VIC 3000, Australia</p>
             </div>
         </div>
         <div class="text-center mt-4">

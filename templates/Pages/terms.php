@@ -56,7 +56,7 @@ $this->disableAutoLayout();
                     <p>We may update these Terms. Continued use constitutes acceptance of the revised Terms.</p>
 
                     <h2 class="h5 mt-4">11. Contact</h2>
-                    <p>Email: support@zenithtelehealth.example</p>
+                    <p>Email: support@zenithtelehealth.com</p>
                 </div>
             </div>
             <div class="text-center mt-4">

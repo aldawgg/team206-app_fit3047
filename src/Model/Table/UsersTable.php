@@ -80,12 +80,12 @@ class UsersTable extends Table
             ->requirePresence('email', 'create')
             ->notEmptyString('email');
 
+        // Password: optional on update.
         $validator
             ->scalar('password')
             ->maxLength('password', 96)
             ->requirePresence('password', 'create')
             ->allowEmptyString('password', 'update')
-            // ->notEmptyString('password', 'Password is required')
             ->add('password', 'notBlankOnCreate', [
                 'rule' => 'notBlank',
                 'on' => function ($context) {
@@ -93,23 +93,44 @@ class UsersTable extends Table
                 },
                 'message' => 'Password is required',
             ])
-            ->minLength('password', 8, 'Password must have at least 8 characters')
-            ->add('password', 'custom', [
-                'rule' => function($value, $context) {
-                    if (!preg_match('/[0-9]/', $value)) {
-                        return 'Password must contain at least 1 number';
-                    }
-
-                    if (!preg_match('/[A-Za-z]/', $value)) {
-                        return 'Password must have at least 1 character';
-                    }
-                    return true;
+            ->add('password', 'minLengthWhenProvided', [
+                'rule' => ['minLength', 8],
+                'message' => 'Password must have at least 8 characters',
+                'on' => function ($context) {
+                    return !empty($context['data']['password']); // only when changing password
+                },
+            ])
+            ->add('password', 'mustContainNumber', [
+                'rule' => function ($value) {
+                    return (bool)preg_match('/\d/', (string)$value);
+                },
+                'message' => 'Password must contain at least 1 number',
+                'on' => function ($context) {
+                    return !empty($context['data']['password']);
+                },
+            ])
+            ->add('password', 'mustContainLetter', [
+                'rule' => function ($value) {
+                    return (bool)preg_match('/[A-Za-z]/', (string)$value);
+                },
+                'message' => 'Password must have at least 1 character',
+                'on' => function ($context) {
+                    return !empty($context['data']['password']);
                 },
             ]);
 
+// Confirm password
         $validator
             ->requirePresence('password_confirm', 'create')
-            ->sameAs('password_confirm', 'password', 'Both passwords must match');
+            ->allowEmptyString('password_confirm', 'update')
+            ->add('password_confirm', 'match', [
+                'rule' => ['compareWith', 'password'],
+                'message' => 'Both passwords must match',
+                'on' => function ($context) {
+                    // run on create OR when a new password was submitted
+                    return $context['newRecord'] || !empty($context['data']['password']);
+                },
+            ]);
 
 
         $validator
