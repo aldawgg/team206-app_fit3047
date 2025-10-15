@@ -22,15 +22,23 @@ class ContentBlocksSeed extends AbstractSeed
                 'description' => 'Shown in the centre of the home page, and also in the top corner of all administration pages.',
                 'slug' => 'logo',
                 'type' => 'image',
+                'value' => '/content-blocks/uploads/logo.77cc96ee38f8a72dc9d7172a86cbce0e.png'
             ],
             [
                 'parent' => 'home',
                 'label' => 'Home Page Header',
                 'description' => 'The header content shown at the top of the page.',
                 'slug' => 'header-content',
-                'type' => 'html',
-                'value' => '<h1 class="display-5 fw-bolder text-white mb-2">We care for those affected by COPD</h1>
-                            <p class="lead fw-normal text-white-50 mb-4">The #1 leading clinic in COPD research</p>',
+                'type' => 'text',
+                'value' => 'We care for those affected by COPD',
+            ],
+            [
+                'parent' => 'home',
+                'label' => 'Home Page Header Message',
+                'description' => 'The message content shown at the bottom of the header',
+                'slug' => 'header-content-msg',
+                'type' => 'text',
+                'value' => 'The #1 leading clinic in COPD research',
             ],
             [
                 'parent' => 'home',
@@ -57,20 +65,20 @@ class ContentBlocksSeed extends AbstractSeed
                 'type' => 'html',
                 'value' => '        <h2>Who We Are</h2>
         <p>
-            At <strong>Zenith Telehealth</strong>, our focus is on empowering patients living with COPD to take control of their condition. 
+            At <strong>Zenith Telehealth</strong>, our focus is on empowering patients living with COPD to take control of their condition.
             We provide tools to track symptoms, share health data securely with your care team, and receive timely feedback to improve quality of life.
         </p>
 
         <h2>How We Help Manage COPD</h2>
         <p>
-            Our telehealth platform makes it simple to record and send daily health information, such as breathing status, oxygen levels, and medication usage, directly to your healthcare provider. 
+            Our telehealth platform makes it simple to record and send daily health information, such as breathing status, oxygen levels, and medication usage, directly to your healthcare provider.
             Clinicians can monitor your progress, adjust treatment plans, and provide support without requiring frequent in-person visits.
         </p>
 
         <h2>Information About COPD</h2>
         <p>
-            COPD (Chronic Obstructive Pulmonary Disease) is a long-term condition that makes it difficult to breathe due to narrowed airways. 
-            Early detection, continuous monitoring, and lifestyle management can significantly slow progression and improve patient wellbeing. 
+            COPD (Chronic Obstructive Pulmonary Disease) is a long-term condition that makes it difficult to breathe due to narrowed airways.
+            Early detection, continuous monitoring, and lifestyle management can significantly slow progression and improve patient wellbeing.
             With Zenith Telehealth, patients receive education resources, digital reminders, and access to care teams who understand the challenges of living with COPD.
         </p>',
             ],

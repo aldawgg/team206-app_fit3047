@@ -125,7 +125,8 @@ endif;
                             <div class="my-5 text-center text-xl-start">
                                 <!-- <h1 class="display-5 fw-bolder text-white mb-2">We care for those affected by COPD</h1>
                                 <p class="lead fw-normal text-white-50 mb-4">The #1 leading clinic in COPD research</p> -->
-                                <?= $this->ContentBlock->html('header-content'); ?>
+                                <h1 class="display-5 fw-bolder text-white mb-2"><?= $this->ContentBlock->text('header-content'); ?></h1>
+                                <p class="lead fw-normal text-white-50 mb-4"><?= $this->ContentBlock->text('header-content-msg'); ?></p>
                                 <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
                                     <a class="btn btn-primary btn-lg px-4 me-sm-3" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'add'])?>">Get Started</a>
                                     <a class="btn btn-outline-light btn-lg px-4" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'about'])?>">Learn More</a>
