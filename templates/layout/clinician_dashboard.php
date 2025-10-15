@@ -28,7 +28,7 @@
     <?= $this->fetch('css') ?>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
-    <script src="vendor/jquery/jquery.min.js"></script>
+    <?= $this->Html->script("/vendor/jquery/jquery.min.js") ?>
 </head>
 
 <body id="page-top">
@@ -67,6 +67,14 @@
         <div class="sidebar-heading">
             Interface
         </div>
+
+        <!-- View Enquiries -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'patientEnquiries'])?>">
+                <i class="bi bi-inbox-fill"></i>
+                <span>View Enquiries</span>
+            </a>
+        </li>
 
         <!-- View Assigned Patients (direct link, no collapse) -->
         <li class="nav-item">

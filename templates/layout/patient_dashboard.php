@@ -86,7 +86,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'HealthReadings', 'action' => 'patientReadings'])?>"
                     aria-expanded="true" aria-controls="collapseUtilities">
-                    <i class="fas fa-fw fa-wrench"></i>
+                    <i class="fas fa-fw fa-heartbeat"></i>
                     <span>Health Readings</span>
                 </a>
             </li>
@@ -246,7 +246,7 @@
     <?= $this->Html->script('/vendor/bootstrap/js/bootstrap.bundle.min.js') ?>
     <?= $this->Html->script('/vendor/jquery-easing/jquery.easing.min.js') ?>
     <?= $this->Html->script('/js/sb-admin-2.min.js') ?>
-    
+
     <?= $this->Html->script("/js/password-strength.js") ?>
     <!-- Page level plugins -->
     <script src="vendor/chart.js/Chart.min.js"></script>

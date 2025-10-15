@@ -30,8 +30,21 @@ echo $this->Html->script('/vendor/datatables/dataTables.bootstrap4.min.js', ['bl
                                 ['action' => 'view', $p->id],
                                 [
                                     'escape' => false,
+                                    'class' => ' btn btn-sm btn-outline-primary mr-1',
+                                    'title' => 'View Patient',
                                 ]
-                            )?></td>
+                            ) ?>
+                            <?= $this->Html->link(
+                                __('Health Readings'),
+                                ['controller' => 'HealthReadings', 'action' => 'patientReadings', $p->id],
+                                ['class' => 'btn btn-sm btn-outline-success mr-1']
+                            ) ?>
+                            <?= $this->Html->link(
+                                __('Message Patient'),
+                                ['controller' => 'Enquiries', 'action' => 'messagePatient', $p->id],
+                                ['class' => 'btn btn-sm btn-secondary mr-1']
+                            ) ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
