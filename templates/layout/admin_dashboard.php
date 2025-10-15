@@ -42,7 +42,7 @@
                 'style' => 'height:65px;width:auto;'
             ]) ?> -->
             <?= $this->ContentBlock->image('logo', ['alt' => 'Zenith Telehealth', 'style' => 'height:65px;width:auto;']); ?>
-            
+
         </a>
 
         <!-- Divider -->
@@ -155,7 +155,7 @@
 
                     <!-- Logout -->
                     <li>
-                        <a  href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'logout']) ?>">
+                        <a  href="<?= $this->Url->build(['plugin' => false, 'controller' => 'Users', 'action' => 'logout']) ?>">
                             <i class="fas fa-door-open"></i>Logout
                         </a>
                     </li>
