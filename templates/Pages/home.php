@@ -84,10 +84,11 @@ endif;
                 <div class="container px-5">
                     <a class="navbar-brand fw-semibold d-flex align-items-center"
                        href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'display', 'home']) ?>">
-                        <?= $this->Html->image('zenith_logo-transparent.png', [
+                        <!-- <?= $this->Html->image('zenith_logo-transparent.png', [
                             'alt' => 'Zenith TeleHealth',
                             'style' => 'height:100px;width:auto;display:block;'
-                        ]) ?>
+                        ]) ?> -->
+                        <?= $this->ContentBlock->image('logo', ['alt' => 'Zenith Telehealth', 'style' => 'height:100px;width:auto;display:block;']); ?>
                     </a>
 
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>

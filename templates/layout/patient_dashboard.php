@@ -41,10 +41,11 @@
             <a class="sidebar-brand d-flex align-items-center justify-content-center py-3"
                href="<?= $this->Url->build('/') ?>"
                aria-label="Zenith TeleHealth Home">
-                <?= $this->Html->image('zenith_logo-transparent.png', [
+                <!-- <?= $this->Html->image('zenith_logo-transparent.png', [
                     'alt' => 'Zenith TeleHealth',
                     'style' => 'height:65px;width:auto;display:block;'
-                ]) ?>
+                ]) ?> -->
+                <?= $this->ContentBlock->image('logo', ['alt' => 'Zenith Telehealth', 'style' => 'height:65px;width:auto;']); ?>
             </a>
 
 

@@ -102,9 +102,10 @@ class UsersController extends AppController
 
             $user = $this->Users->patchEntity($user, $data);
             if ($this->Users->save($user)) {
+                $this->Authentication->setIdentity($user);
                 $this->Flash->success(__('The user has been saved.'));
 
-                return $this->redirect($this->referer());
+                return $this->redirect(['action' => 'dashboard']);
             }
             $this->Flash->error(__('The user could not be saved. Please, try again.'));
         }
@@ -419,6 +420,8 @@ class UsersController extends AppController
         } else {
             return $this->redirect(['action' => 'patientDashboard']);
         }
+
+        $this->set(compact('user'));
     }
 
     /**
