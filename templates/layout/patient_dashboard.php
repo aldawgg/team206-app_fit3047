@@ -41,10 +41,11 @@
             <a class="sidebar-brand d-flex align-items-center justify-content-center py-3"
                href="<?= $this->Url->build('/') ?>"
                aria-label="Zenith TeleHealth Home">
-                <?= $this->Html->image('zenith_logo-transparent.png', [
+                <!-- <?= $this->Html->image('zenith_logo-transparent.png', [
                     'alt' => 'Zenith TeleHealth',
                     'style' => 'height:65px;width:auto;display:block;'
-                ]) ?>
+                ]) ?> -->
+                <?= $this->ContentBlock->image('logo', ['alt' => 'Zenith Telehealth', 'style' => 'height:65px;width:auto;']); ?>
             </a>
 
 
@@ -85,7 +86,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="<?= $this->Url->build([ 'controller' => 'HealthReadings', 'action' => 'patientReadings'])?>"
                     aria-expanded="true" aria-controls="collapseUtilities">
-                    <i class="fas fa-fw fa-wrench"></i>
+                    <i class="fas fa-fw fa-heartbeat"></i>
                     <span>Health Readings</span>
                 </a>
             </li>
@@ -246,6 +247,7 @@
     <?= $this->Html->script('/vendor/jquery-easing/jquery.easing.min.js') ?>
     <?= $this->Html->script('/js/sb-admin-2.min.js') ?>
 
+    <?= $this->Html->script("/js/password-strength.js") ?>
     <!-- Page level plugins -->
     <script src="vendor/chart.js/Chart.min.js"></script>
 

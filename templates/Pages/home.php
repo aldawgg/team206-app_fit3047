@@ -84,10 +84,11 @@ endif;
                 <div class="container px-5">
                     <a class="navbar-brand fw-semibold d-flex align-items-center"
                        href="<?= $this->Url->build(['controller' => 'Pages', 'action' => 'display', 'home']) ?>">
-                        <?= $this->Html->image('zenith_logo-transparent.png', [
+                        <!-- <?= $this->Html->image('zenith_logo-transparent.png', [
                             'alt' => 'Zenith TeleHealth',
                             'style' => 'height:100px;width:auto;display:block;'
-                        ]) ?>
+                        ]) ?> -->
+                        <?= $this->ContentBlock->image('logo', ['alt' => 'Zenith Telehealth', 'style' => 'height:100px;width:auto;display:block;']); ?>
                     </a>
 
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
@@ -124,7 +125,8 @@ endif;
                             <div class="my-5 text-center text-xl-start">
                                 <!-- <h1 class="display-5 fw-bolder text-white mb-2">We care for those affected by COPD</h1>
                                 <p class="lead fw-normal text-white-50 mb-4">The #1 leading clinic in COPD research</p> -->
-                                <?= $this->ContentBlock->html('header-content'); ?>
+                                <h1 class="display-5 fw-bolder text-white mb-2"><?= $this->ContentBlock->text('header-content'); ?></h1>
+                                <p class="lead fw-normal text-white-50 mb-4"><?= $this->ContentBlock->text('header-content-msg'); ?></p>
                                 <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
                                     <a class="btn btn-primary btn-lg px-4 me-sm-3" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'add'])?>">Get Started</a>
                                     <a class="btn btn-outline-light btn-lg px-4" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'about'])?>">Learn More</a>
@@ -262,12 +264,14 @@ endif;
                              <?= $this->ContentBlock->text('copyright-message'); ?>
                         </div>
                     </div>
+                    <!-- Redirect to Privacy and Terms Page !-->
                     <div class="col-auto">
-                        <a class="link-light small" href="#!">Privacy</a>
+                        <a class="link-light small" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'privacy'])?>">Privacy</a>
                         <span class="text-white mx-1">&middot;</span>
-                        <a class="link-light small" href="#!">Terms</a>
+                        <a class="link-light small" href="<?= $this->Url->build([ 'controller' => 'Pages', 'action' => 'display', 'terms'])?>">Terms</a>
                         <span class="text-white mx-1">&middot;</span>
-                        <a class="link-light small" href="#!">Contact</a>
+                        <a class="link-light small" href="<?= $this->Url->build([ 'controller' => 'Enquiries', 'action' => 'add'])?>">Contact</a>
+
                     </div>
                 </div>
             </div>

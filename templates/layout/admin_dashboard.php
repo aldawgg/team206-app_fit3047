@@ -37,10 +37,12 @@
         <a class="sidebar-brand d-flex align-items-center justify-content-center py-3"
            href="<?= $this->Url->build('/') ?>"
            aria-label="Zenith TeleHealth Home">
-            <?= $this->Html->image('zenith_logo-transparent.png', [
+            <!-- <?= $this->Html->image('zenith_logo-transparent.png', [
                 'alt' => 'Zenith TeleHealth',
                 'style' => 'height:65px;width:auto;'
-            ]) ?>
+            ]) ?> -->
+            <?= $this->ContentBlock->image('logo', ['alt' => 'Zenith Telehealth', 'style' => 'height:65px;width:auto;']); ?>
+
         </a>
 
         <!-- Divider -->
@@ -79,6 +81,13 @@
             <a class="nav-link collapsed" href="<?= $this->Url->build(['plugin' => false, 'controller' => 'Enquiries', 'action' => 'index'])?>">
                 <i class="bi bi-inbox-fill"></i>
                 <span>View Enquiries</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="<?= $this->Url->build(['plugin' => 'ContentBlocks', 'controller' => 'ContentBlocks', 'action' => 'index'])?>">
+                <i class="fas fa-tools"></i>
+                <span>Content Blocks</span>
             </a>
         </li>
 
@@ -145,8 +154,8 @@
                     </li>
 
                     <!-- Logout -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'logout']) ?>">
+                    <li>
+                        <a  href="<?= $this->Url->build(['plugin' => false, 'controller' => 'Users', 'action' => 'logout']) ?>">
                             <i class="fas fa-door-open"></i>Logout
                         </a>
                     </li>
