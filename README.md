@@ -67,7 +67,7 @@ This project uses the MVC structure (Model-View-Controller) with the CakePHP fra
 * Controller: Handles connection between the Model and View. You can it under src/Controller
 * View: Displays visual data to users. You can find them in the templates folder
 
-### Keep in mind when adding a new file or making changes to follow [CakePHP's naming conventions](https://book.cakephp.org/5/en/intro/conventions.html).
+### Keep in mind when adding a new file or making changes to follow [CakePHP's conventions](https://book.cakephp.org/5/en/intro/conventions.html).
 
 ## Authors and acknowledgment
 ### Alden Rumampouw
