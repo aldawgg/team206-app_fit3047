@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://git.infotech.monash.edu/UGIE/ugie-2025/team206/team206-app_fit3047.git
+git remote add origin https://github.com/aldawgg/team206-app_fit3047.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-- [ ] [Set up project integrations](https://git.infotech.monash.edu/UGIE/ugie-2025/team206/team206-app_fit3047/-/settings/integrations)
+- [ ] [Set up project integrations](https://github.com/aldawgg/team206-app_fit3047.git/-/settings/integrations)
 
 ## Collaborate with your team
 
@@ -52,11 +52,11 @@ To make sure that you have access to all the repo's commits and history, we reco
 * Click on the **Code** button and select clone with HTTPS.
 * Run this command inside your terminal:
 ```
-git clone https://git.infotech.monash.edu/UGIE/ugie-2025/team206/team206-app_fit3047.git
+git clone https://github.com/aldawgg/team206-app_fit3047.git
 ```
 * To make sure the fork is in sync and avoid merge conflicts:
 ```
-git remote add upstream https://git.infotech.monash.edu/UGIE/ugie-2025/team206/team206-app_fit3047.git
+git remote add upstream https://github.com/aldawgg/team206-app_fit3047.git
 git fetch upstream
 git pull upstream master
 git push
